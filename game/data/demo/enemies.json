@@ -1,0 +1,20 @@
+{
+  "placeholder": true,
+  "note": "占位，不是正式规则。五场战斗的敌人分配还没定。",
+  "setups": [
+    {
+      "chapterId": "demo-theme-1",
+      "fightIndex": 0,
+      "units": [
+        { "id": "demo-enemy", "slot": { "row": "back", "index": 0 }, "side": "enemy" }
+      ]
+    },
+    {
+      "chapterId": "demo-theme-1",
+      "fightIndex": 1,
+      "units": [
+        { "id": "demo-enemy", "slot": { "row": "back", "index": 0 }, "side": "enemy" }
+      ]
+    }
+  ]
+}

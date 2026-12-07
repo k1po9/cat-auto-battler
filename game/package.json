@@ -1,0 +1,15 @@
+{
+  "name": "cat-auto-battler",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/run-tests.mjs",
+    "test:ready": "node tools/run-tests.mjs --ready",
+    "check-imports": "node tools/check-imports.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -22,6 +22,11 @@ cookies.json
 
 # Dependencies, build output, and editor caches
 node_modules/
+/game/library/
+/game/temp/
+/game/build/
+/game/local/
+/game/profiles/
 .venv/
 venv/
 __pycache__/

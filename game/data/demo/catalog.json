@@ -1,0 +1,40 @@
+{
+  "placeholder": true,
+  "note": "占位，不是正式规则。正式值见简报。",
+  "cats": [
+    {
+      "id": "demo-cat-a",
+      "name": "占位甲",
+      "tags": ["outline-round"],
+      "portraitPath": "art/cats/demo-cat-a/portrait.png",
+      "boardPath": "art/cats/demo-cat-a/board.png",
+      "iconPath": "art/cats/demo-cat-a/icon.png"
+    },
+    {
+      "id": "demo-cat-b",
+      "name": "占位乙",
+      "tags": ["outline-long"],
+      "portraitPath": "art/cats/demo-cat-b/portrait.png",
+      "boardPath": "art/cats/demo-cat-b/board.png",
+      "iconPath": "art/cats/demo-cat-b/icon.png"
+    },
+    {
+      "id": "demo-cat-c",
+      "name": "占位丙",
+      "tags": ["outline-tall"],
+      "portraitPath": "art/cats/demo-cat-c/portrait.png",
+      "boardPath": "art/cats/demo-cat-c/board.png",
+      "iconPath": "art/cats/demo-cat-c/icon.png"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "demo-theme-1",
+      "kind": "theme",
+      "mainSynergyId": "demo-main",
+      "auxiliarySynergyId": "demo-aux",
+      "catIds": ["demo-cat-a", "demo-cat-b", "demo-cat-c"],
+      "fightCount": 2
+    }
+  ]
+}
