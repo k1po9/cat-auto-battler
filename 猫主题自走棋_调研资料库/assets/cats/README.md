@@ -1,9 +1,44 @@
-# 猫咪视觉素材目录
+# 猫咪照片
 
-- 研究对象：22种固定猫咪类型。
-- 主视觉候选：80条，来自猫咪视觉图鉴 V1.11。
-- 补充参考：14条，保留旧版猫咪品种/行为研究 V1.2 仍引用、但未被新版80条覆盖的图片。
-- 合计：94条猫咪图片来源。
-- 统一清单：`image_manifest.json`；来源索引：`IMAGE_SOURCES.md`。
+图片原样保存。文件与 Wikimedia Commons 来源记录逐一核对。
 
-20/94 条已下载并解码，74 条未落盘。逐条状态与来源见 [来源索引](IMAGE_SOURCES.md)。
+| 文件 | 标题和来源 | 作者或署名 | 许可 |
+| --- | --- | --- | --- |
+| [abyssinian/abyssinian_fullbody_cutout.jpg](<abyssinian/abyssinian_fullbody_cutout.jpg>) | [Abyssin.jpg](<https://commons.wikimedia.org/wiki/File:Abyssin.jpg>) | Desaix83, d'après le travail de Martin Bahmann | [CC BY-SA 3.0](<https://creativecommons.org/licenses/by-sa/3.0/>) |
+| [abyssinian/abyssinian_kitten_studio.jpg](<abyssinian/abyssinian_kitten_studio.jpg>) | [Abyssinian cat 01.jpg](<https://commons.wikimedia.org/wiki/File:Abyssinian_cat_01.jpg>) | Valerius Geng | [CC BY 3.0](<https://creativecommons.org/licenses/by/3.0/>) |
+| [abyssinian/abyssinian_ruddy_face_portrait.jpg](<abyssinian/abyssinian_ruddy_face_portrait.jpg>) | [Abyssinian 05.jpg](<https://commons.wikimedia.org/wiki/File:Abyssinian_05.jpg>) | Valerius Geng | [CC BY 3.0](<https://creativecommons.org/licenses/by/3.0/>) |
+| [abyssinian/abyssinian_ticked_hair_macro.jpg](<abyssinian/abyssinian_ticked_hair_macro.jpg>) | [Ticking makro.jpg](<https://commons.wikimedia.org/wiki/File:Ticking_makro.jpg>) | Martin Bahmann | [CC BY-SA 3.0](<https://creativecommons.org/licenses/by-sa/3.0/>) |
+| [american_shorthair/american_shorthair_black_tabby_head.jpg](<american_shorthair/american_shorthair_black_tabby_head.jpg>) | [Black tabby American Shorthair cat head.jpg](<https://commons.wikimedia.org/wiki/File:Black_tabby_American_Shorthair_cat_head.jpg>) | Takashi Hososhima from Tokyo, Japan | [CC BY-SA 2.0](<https://creativecommons.org/licenses/by-sa/2.0/>) |
+| [american_shorthair/american_shorthair_black_white_male.jpg](<american_shorthair/american_shorthair_black_white_male.jpg>) | [美國短毛貓.jpeg](<https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E5%9C%8B%E7%9F%AD%E6%AF%9B%E8%B2%93.jpeg>) | Luke12345678901 | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [american_shorthair/american_shorthair_brown_classic_tabby_profile.jpg](<american_shorthair/american_shorthair_brown_classic_tabby_profile.jpg>) | [American shorthair cat Portrait (cropped).jpg](<https://commons.wikimedia.org/wiki/File:American_shorthair_cat_Portrait_(cropped).jpg>) | lisa cee (Lisa Campeau) | [CC BY 2.0](<https://creativecommons.org/licenses/by/2.0/>) |
+| [american_shorthair/american_shorthair_mocmuk_portrait.jpg](<american_shorthair/american_shorthair_mocmuk_portrait.jpg>) | [Американская короткошёрстная кошка, МСХА.jpg](<https://commons.wikimedia.org/wiki/File:%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D1%88%D1%91%D1%80%D1%81%D1%82%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BE%D1%88%D0%BA%D0%B0,_%D0%9C%D0%A1%D0%A5%D0%90.jpg>) | Mocmuk | [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) |
+| [behaviors/cat_climbing_tree.jpg](<behaviors/cat_climbing_tree.jpg>) | [Cairo-climbing-tree-cat.jpg](<https://commons.wikimedia.org/wiki/File:Cairo-climbing-tree-cat.jpg>) | GaylaLin | 公有领域 |
+| [behaviors/cat_defensive_posture.jpg](<behaviors/cat_defensive_posture.jpg>) | [Scared cat2.jpg](<https://commons.wikimedia.org/wiki/File:Scared_cat2.jpg>) | Ambo100 | 公有领域 |
+| [behaviors/cat_hunting.jpg](<behaviors/cat_hunting.jpg>) | [Cat hunting.jpg](<https://commons.wikimedia.org/wiki/File:Cat_hunting.jpg>) | Antabus at English Wikipedia | 公有领域 |
+| [behaviors/cat_jumping.png](<behaviors/cat_jumping.png>) | [Cat Jumping.png](<https://commons.wikimedia.org/wiki/File:Cat_Jumping.png>) | Tylerevan21 | [CC0 1.0](<https://creativecommons.org/publicdomain/zero/1.0/>) |
+| [behaviors/cat_scratching.jpg](<behaviors/cat_scratching.jpg>) | [Cat Scratching.jpg](<https://commons.wikimedia.org/wiki/File:Cat_Scratching.jpg>) | Asabae2752 | [CC0 1.0](<https://creativecommons.org/publicdomain/zero/1.0/>) |
+| [bengal/bengal_brown_rosetted_standing.jpg](<bengal/bengal_brown_rosetted_standing.jpg>) | [Paintedcats Red Star standing.jpg](<https://commons.wikimedia.org/wiki/File:Paintedcats_Red_Star_standing.jpg>) | User:Lightburst | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [bengal/bengal_snow_marble_blue_eyes.jpg](<bengal/bengal_snow_marble_blue_eyes.jpg>) | [Snow Marble Bengal Cat Male 18 Months sitting.jpg](<https://commons.wikimedia.org/wiki/File:Snow_Marble_Bengal_Cat_Male_18_Months_sitting.jpg>) | Hadal | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [bengal/bengal_stella_spotted_rosetted_side.jpg](<bengal/bengal_stella_spotted_rosetted_side.jpg>) | [BengalCat Stella 2.jpg](<https://commons.wikimedia.org/wiki/File:BengalCat_Stella_2.jpg>) | Seduisant at English Wikipedia | 公有领域 |
+| [breeds/abyssinian.png](<breeds/abyssinian.png>) | [Abyssinian cat.png](<https://commons.wikimedia.org/wiki/File:Abyssinian_cat.png>) | Quentin Baker ( Bakerq at English Wikipedia ) | 公有领域 |
+| [breeds/american_shorthair.jpg](<breeds/american_shorthair.jpg>) | [AmericanShorthairCat.JPG](<https://commons.wikimedia.org/wiki/File:AmericanShorthairCat.JPG>) | 350z33 at English Wikipedia | [CC BY-SA 3.0](<https://creativecommons.org/licenses/by-sa/3.0/>) |
+| [breeds/bengal.jpg](<breeds/bengal.jpg>) | [A Bengal cat.jpg](<https://commons.wikimedia.org/wiki/File:A_Bengal_cat.jpg>) | Cybje | [CC BY-SA 3.0](<https://creativecommons.org/licenses/by-sa/3.0/>) |
+| [breeds/british_shorthair.jpg](<breeds/british_shorthair.jpg>) | [British Shorthair cat.jpg](<https://commons.wikimedia.org/wiki/File:British_Shorthair_cat.jpg>) | George E. Koronaios | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [coat_patterns/brown_tabby_fullbody.jpg](<coat_patterns/brown_tabby_fullbody.jpg>) | [DomesticTabbyCat.JPG](<https://commons.wikimedia.org/wiki/File:DomesticTabbyCat.JPG>) | Filmingnz ( talk ) | 公有领域 |
+| [coat_patterns/calico.jpg](<coat_patterns/calico.jpg>) | [CalicoCat.jpg](<https://commons.wikimedia.org/wiki/File:CalicoCat.jpg>) | Ellisn95 | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [coat_patterns/calico_examples.jpg](<coat_patterns/calico_examples.jpg>) | [Calico cats.jpg](<https://commons.wikimedia.org/wiki/File:Calico_cats.jpg>) | Attila Tormuş | 公有领域 |
+| [coat_patterns/calico_female_face.jpg](<coat_patterns/calico_female_face.jpg>) | [Calico cat female 001.jpg](<https://commons.wikimedia.org/wiki/File:Calico_cat_female_001.jpg>) | Julián Monge-Nájera | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [coat_patterns/orange_tabby.jpg](<coat_patterns/orange_tabby.jpg>) | [Orange tabby cat closeup.jpg](<https://commons.wikimedia.org/wiki/File:Orange_tabby_cat_closeup.jpg>) | Miscellaneous contributor | [CC0 1.0](<https://creativecommons.org/publicdomain/zero/1.0/>) |
+| [coat_patterns/orange_tabby_full_body.jpg](<coat_patterns/orange_tabby_full_body.jpg>) | [Orange Tabby Full Body.JPG](<https://commons.wikimedia.org/wiki/File:Orange_Tabby_Full_Body.JPG>) | Brian Adler 10:10, 3 July 2007 (UTC) | 公有领域 |
+| [coat_patterns/orange_tabby_profile.jpg](<coat_patterns/orange_tabby_profile.jpg>) | [Orange Tabby.jpg](<https://commons.wikimedia.org/wiki/File:Orange_Tabby.jpg>) | Miscellaneous contributor | [CC0 1.0](<https://creativecommons.org/publicdomain/zero/1.0/>) |
+| [coat_patterns/tortoiseshell.jpg](<coat_patterns/tortoiseshell.jpg>) | [Tortoiseshell Cat.jpg](<https://commons.wikimedia.org/wiki/File:Tortoiseshell_Cat.jpg>) | Gnissah | [CC BY-SA 3.0](<https://creativecommons.org/licenses/by-sa/3.0/>) |
+| [coat_patterns/tortoiseshell_profile.jpg](<coat_patterns/tortoiseshell_profile.jpg>) | [Tortoiseshell cat in profile.jpg](<https://commons.wikimedia.org/wiki/File:Tortoiseshell_cat_in_profile.jpg>) | Yoshyoshyoshyosh | [CC0 1.0](<https://creativecommons.org/publicdomain/zero/1.0/>) |
+| [coat_patterns/tortoiseshell_resting.jpg](<coat_patterns/tortoiseshell_resting.jpg>) | [Tortoiseshell cat photo.jpg](<https://commons.wikimedia.org/wiki/File:Tortoiseshell_cat_photo.jpg>) | Fred7668 | [CC0 1.0](<https://creativecommons.org/publicdomain/zero/1.0/>) |
+| [coat_patterns/tuxedo.png](<coat_patterns/tuxedo.png>) | [TuxedoCat.png](<https://commons.wikimedia.org/wiki/File:TuxedoCat.png>) | HDeckard | 公有领域 |
+| [coat_patterns/tuxedo_portrait.jpg](<coat_patterns/tuxedo_portrait.jpg>) | [Tuxedo cat.jpg](<https://commons.wikimedia.org/wiki/File:Tuxedo_cat.jpg>) | Orbiture | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [coat_patterns/white_cat_front.jpg](<coat_patterns/white_cat_front.jpg>) | [Domestic Cat White.JPG](<https://commons.wikimedia.org/wiki/File:Domestic_Cat_White.JPG>) | JMG2JMG | 公有领域 |
+| [domestic/dragon_li_housecat_pipi.jpg](<domestic/dragon_li_housecat_pipi.jpg>) | [Cat named Pipi.jpg](<https://commons.wikimedia.org/wiki/File:Cat_named_Pipi.jpg>) | Painjet | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [domestic/dragon_li_taiga_kitten.jpg](<domestic/dragon_li_taiga_kitten.jpg>) | [Dragon Li Named Taiga 20150829.jpg](<https://commons.wikimedia.org/wiki/File:Dragon_Li_Named_Taiga_20150829.jpg>) | Hal 0005 | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [exotic_shorthair/exotic_shorthair_ginger_face.jpg](<exotic_shorthair/exotic_shorthair_ginger_face.jpg>) | [Ginger Exotic Shorthair.jpg](<https://commons.wikimedia.org/wiki/File:Ginger_Exotic_Shorthair.jpg>) | Tcm1707 | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| [sphynx/sphynx_standing_side.jpg](<sphynx/sphynx_standing_side.jpg>) | [Sphynx.jpg](<https://commons.wikimedia.org/wiki/File:Sphynx.jpg>) | Gytis Navickas（sphynx.ie） | 公有领域 |
+| [wildlife/leopard_cat_species.jpg](<wildlife/leopard_cat_species.jpg>) | [Prionailurus bengalensis bengalensis 345157735.jpg](<https://commons.wikimedia.org/wiki/File:Prionailurus_bengalensis_bengalensis_345157735.jpg>) | Theo Busschau | [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) |
