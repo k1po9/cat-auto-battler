@@ -1,0 +1,532 @@
+{
+  "status": "design-sample",
+  "note": "演算示例。二十一只名册角色。纯色、临清狮猫、四川简州猫不在内。不是正式猫表，不关闭 U-010、U-012、U-016。",
+  "cats": [
+    {
+      "id": "lihua",
+      "name": "狸花猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 108, "atk": 18, "def": 9, "spd": 11, "range": 1 },
+      "skills": [
+        {
+          "id": "lihua.crouch_pounce",
+          "name": "蹲好再扑",
+          "desc": "蹲低之后扑向够得到的一名敌人，造成 1.5 倍伤害。只打得到前排正中。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "damage", "multiplier": 1.5, "hits": 1 }],
+          "cooldownRounds": 2,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "橘猫",
+      "placementNote": "前排",
+      "stats": { "maxHp": 110, "atk": 16, "def": 8, "spd": 8, "range": 1 },
+      "skills": [
+        {
+          "id": "orange.stretch",
+          "name": "伸懒腰",
+          "desc": "攻击提高 25%，持续两个全局回合，然后照常普攻。只打得到前排正中。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "self" },
+          "effects": [{ "type": "stat_mod", "stat": "atk", "op": "add_percent", "value": 25, "duration": { "unit": "rounds", "value": 2 } }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "A",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "calico",
+      "name": "三花猫",
+      "placementNote": "远程",
+      "stats": { "maxHp": 100, "atk": 16, "def": 8, "spd": 10, "range": 1 },
+      "skills": [
+        {
+          "id": "calico.tilt",
+          "name": "偏过头",
+          "desc": "对前排正中先打 0.6 倍，再打 1.0 倍。第一段收掉目标时，第二段不结算。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [
+            { "type": "damage", "multiplier": 0.6, "hits": 1, "stopIfTargetFainted": true },
+            { "type": "damage", "multiplier": 1.0, "hits": 1, "stopIfTargetFainted": true }
+          ],
+          "cooldownRounds": 2,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "tuxedo",
+      "name": "奶牛猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 90, "atk": 16, "def": 6, "spd": 12, "range": 1 },
+      "skills": [
+        {
+          "id": "tuxedo.peek",
+          "name": "探出头",
+          "desc": "接下来两个全局回合攻击距离 +1。打得到战士位，打不到远程位。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "self" },
+          "effects": [{ "type": "stat_mod", "stat": "range", "op": "add_flat", "value": 1, "duration": { "unit": "rounds", "value": 2 } }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "A",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "british",
+      "name": "英国短毛猫",
+      "placementNote": "前排",
+      "stats": { "maxHp": 128, "atk": 15, "def": 12, "spd": 8, "range": 1 },
+      "skills": [
+        {
+          "id": "british.shoulder",
+          "name": "肩撞",
+          "desc": "坐着短撞一下，造成 1.6 倍伤害。身子不离地，仍然只打前排正中。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "damage", "multiplier": 1.6, "hits": 1 }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "ragdoll",
+      "name": "布偶猫",
+      "placementNote": "远程",
+      "stats": { "maxHp": 120, "atk": 14, "def": 6, "spd": 9, "range": 1 },
+      "skills": [
+        {
+          "id": "ragdoll.drape",
+          "name": "把尾巴铺开",
+          "desc": "给另一名生命比例最低的友军 18 点护盾，持续 2 个全局回合。铺完后自己仍会出爪。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": false },
+          "effects": [{ "type": "shield", "flat": 18, "durationRounds": 2 }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "maine",
+      "name": "缅因猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 136, "atk": 18, "def": 12, "spd": 10, "range": 2 },
+      "skills": [
+        {
+          "id": "maine.press",
+          "name": "沉掌",
+          "desc": "对够得到的一名敌人造成攻击力 × 2.5 的一段伤害。打不到远程位。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "damage", "multiplier": 2.5, "hits": 1 }],
+          "cooldownRounds": 4,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        },
+        {
+          "id": "maine.cover",
+          "name": "罩一下",
+          "desc": "自己生命不高于一半时，给生命比例最低的一名友军套上其最大生命 12% 的护盾，持续 2 回合。每场一次，不代替出掌。",
+          "kind": "passive",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "condition": { "type": "hp_ratio_at_most", "value": 0.5 },
+          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": true },
+          "effects": [{ "type": "shield", "maxHpPercent": 12, "durationRounds": 2 }],
+          "limit": { "perBattle": 1 },
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "siamese",
+      "name": "暹罗猫",
+      "placementNote": "远程",
+      "stats": { "maxHp": 90, "atk": 14, "def": 5, "spd": 12, "range": 2 },
+      "skills": [
+        {
+          "id": "siamese.neck",
+          "name": "伸脖子",
+          "desc": "两个全局回合攻击距离 +1。这段时间远程位也够得到。前排或战士还有人时仍先打他们。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "self" },
+          "effects": [{ "type": "stat_mod", "stat": "range", "op": "add_flat", "value": 1, "duration": { "unit": "rounds", "value": 2 } }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "A",
+          "v1": "do"
+        },
+        {
+          "id": "siamese.call",
+          "name": "叫一声",
+          "desc": "给另一名生命比例最低的友军一层相当于其生命上限 12% 的护盾，持续两个全局回合。不造成伤害。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": false },
+          "effects": [{ "type": "shield", "maxHpPercent": 12, "durationRounds": 2, "percentOf": "target" }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "bengal",
+      "name": "孟加拉猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 90, "atk": 22, "def": 6, "spd": 11, "range": 2 },
+      "skills": [
+        {
+          "id": "bengal.spot_leap",
+          "name": "斑纹纵跳",
+          "desc": "对同一名够得到的敌人先打 0.5 倍，再落地打 1.0 倍。打不到远程位。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [
+            { "type": "damage", "multiplier": 0.5, "hits": 1, "stopIfTargetFainted": true },
+            { "type": "damage", "multiplier": 1.0, "hits": 1, "stopIfTargetFainted": true }
+          ],
+          "cooldownRounds": 2,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        },
+        {
+          "id": "bengal.perch",
+          "name": "先上高处",
+          "desc": "开战给自己最大生命 12% 的护盾，持续 2 回合。不换格子，距离仍是 2。",
+          "kind": "passive",
+          "trigger": "on_battle_start",
+          "target": { "selector": "self" },
+          "effects": [{ "type": "shield", "maxHpPercent": 12, "durationRounds": 2 }],
+          "limit": { "perBattle": 1 },
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "abyssinian",
+      "name": "阿比西尼亚猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 85, "atk": 18, "def": 5, "spd": 12, "range": 2 },
+      "skills": [
+        {
+          "id": "abyssinian.press",
+          "name": "踮步按住",
+          "desc": "对同一名够得到的敌人用两只前爪各按 0.8 倍。第一下打倒则第二下取消。打不到远程位。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "damage", "multiplier": 0.8, "hits": 2 }],
+          "cooldownRounds": 2,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "russian",
+      "name": "俄罗斯蓝猫",
+      "placementNote": "远程",
+      "stats": { "maxHp": 92, "atk": 15, "def": 6, "spd": 10, "range": 3 },
+      "skills": [
+        {
+          "id": "russian.stare",
+          "name": "盯着",
+          "desc": "一名够得到的敌人攻击降低 20%，持续 2 个全局回合。技能不造成伤害，之后仍普攻。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "stat_mod", "stat": "atk", "op": "add_percent", "value": -20, "duration": { "unit": "rounds", "value": 2 } }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "A",
+          "v1": "do"
+        },
+        {
+          "id": "russian.paws",
+          "name": "并爪",
+          "desc": "自己生命不高于一半时，给自己最大生命 15% 的护盾，持续 2 回合。每场一次。攻击不提高。",
+          "kind": "passive",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "condition": { "type": "hp_ratio_at_most", "value": 0.5 },
+          "target": { "selector": "self" },
+          "effects": [{ "type": "shield", "maxHpPercent": 15, "durationRounds": 2 }],
+          "limit": { "perBattle": 1 },
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "sphynx",
+      "name": "斯芬克斯猫",
+      "placementNote": "远程",
+      "stats": { "maxHp": 110, "atk": 16, "def": 8, "spd": 12, "range": 3 },
+      "skills": [
+        {
+          "id": "sphynx.cling",
+          "name": "贴上来",
+          "desc": "自己生命不高于一半时，给另一名生命比例最低的友军 20 点护盾，持续 2 回合。每场一次，之后照常攻击。",
+          "kind": "passive",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "condition": { "type": "hp_ratio_at_most", "value": 0.5 },
+          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": false },
+          "effects": [{ "type": "shield", "flat": 20, "durationRounds": 2 }],
+          "limit": { "perBattle": 1 },
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "tortoiseshell",
+      "name": "玳瑁猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 94, "atk": 17, "def": 7, "spd": 11, "range": 1 },
+      "skills": [
+        {
+          "id": "tortoiseshell.turn",
+          "name": "侧过身",
+          "desc": "够得到的一名敌人防御降低 25%，持续 2 个全局回合。看完仍普攻。只打得到前排正中。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "stat_mod", "stat": "def", "op": "add_percent", "value": -25, "duration": { "unit": "rounds", "value": 2 } }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "A",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "american",
+      "name": "美国短毛猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 106, "atk": 19, "def": 8, "spd": 10, "range": 2 },
+      "skills": [
+        {
+          "id": "american.bullseye",
+          "name": "旋涡",
+          "desc": "对够得到的一名敌人造成 1.4 倍伤害。打得到前排和战士位，打不到远程位。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "damage", "multiplier": 1.4, "hits": 1 }],
+          "cooldownRounds": 2,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "persian",
+      "name": "波斯猫",
+      "placementNote": "前排",
+      "stats": { "maxHp": 122, "atk": 12, "def": 9, "spd": 7, "range": 1 },
+      "skills": [
+        {
+          "id": "persian.groom",
+          "name": "梳理",
+          "desc": "给自己回复最大生命的 16%。这一回合用来理毛，不普攻。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "self" },
+          "effects": [{ "type": "heal", "maxHpPercent": 16 }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "exotic",
+      "name": "异国短毛猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 116, "atk": 15, "def": 10, "spd": 8, "range": 1 },
+      "skills": [
+        {
+          "id": "exotic.sit",
+          "name": "坐直",
+          "desc": "防御提高 30%，持续 2 个全局回合，然后仍出爪。距离仍是 1。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "self" },
+          "effects": [{ "type": "stat_mod", "stat": "def", "op": "add_percent", "value": 30, "duration": { "unit": "rounds", "value": 2 } }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "A",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "fold",
+      "name": "苏格兰折耳猫",
+      "placementNote": "远程",
+      "stats": { "maxHp": 102, "atk": 12, "def": 8, "spd": 9, "range": 1 },
+      "skills": [
+        {
+          "id": "fold.beside",
+          "name": "坐在旁边",
+          "desc": "治疗另一名生命比例最低的友军，回复其最大生命的 14%，然后自己仍出爪。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": false },
+          "effects": [{ "type": "heal", "maxHpPercent": 14 }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "devon",
+      "name": "德文卷毛猫",
+      "placementNote": "远程",
+      "stats": { "maxHp": 78, "atk": 17, "def": 4, "spd": 13, "range": 2 },
+      "skills": [
+        {
+          "id": "devon.tap",
+          "name": "挠三下",
+          "desc": "对同一名够得到的敌人连续轻挠三下，每下 0.5 倍。打不到远程位。前面的一下打倒，后面取消。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "damage", "multiplier": 0.5, "hits": 3 }],
+          "cooldownRounds": 2,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "norwegian",
+      "name": "挪威森林猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 122, "atk": 19, "def": 10, "spd": 9, "range": 2 },
+      "skills": [
+        {
+          "id": "norwegian.rise",
+          "name": "垫高一掌",
+          "desc": "后腿垫高，对够得到的一名敌人造成 1.55 倍伤害。打不到远程位。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "damage", "multiplier": 1.55, "hits": 1 }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "munchkin",
+      "name": "曼基康猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 98, "atk": 16, "def": 8, "spd": 10, "range": 1 },
+      "skills": [
+        {
+          "id": "munchkin.low",
+          "name": "贴着地",
+          "desc": "这一下按 1 倍攻击结算，再加 8 点固定伤害。距离仍是 1，只打得到前排正中。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "replace_basic",
+          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "effects": [{ "type": "damage", "multiplier": 1.0, "flat": 8, "hits": 1 }],
+          "cooldownRounds": 2,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    },
+    {
+      "id": "siberian",
+      "name": "西伯利亚猫",
+      "placementNote": "战士",
+      "stats": { "maxHp": 130, "atk": 16, "def": 11, "spd": 9, "range": 2 },
+      "skills": [
+        {
+          "id": "siberian.ruff",
+          "name": "围一圈",
+          "desc": "给自己 26 点护盾，持续 2 个全局回合，然后照常出爪。打得到前排和战士位，打不到远程位。",
+          "kind": "active",
+          "trigger": "on_action_start",
+          "useMode": "before_basic",
+          "target": { "selector": "self" },
+          "effects": [{ "type": "shield", "flat": 26, "durationRounds": 2 }],
+          "cooldownRounds": 3,
+          "stack": "refresh",
+          "implClass": "B",
+          "v1": "do"
+        }
+      ]
+    }
+  ]
+}
