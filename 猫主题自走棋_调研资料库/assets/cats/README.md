@@ -1,6 +1,10 @@
 # 猫咪照片
 
-图片原样保存。文件与 Wikimedia Commons 来源记录逐一核对。
+按品种和用途分了文件夹。怎么看这些猫，写在 [猫咪](../../02_猫咪.md)。
+
+## 图片来源和许可
+
+下表记录仓库内 93 张原图的标题、作者和许可。原文件校验值与 Wikimedia Commons 来源记录一致，图片原样归档。
 
 | 文件 | 标题和来源 | 作者或署名 | 许可 |
 | --- | --- | --- | --- |
@@ -97,3 +101,7 @@
 | [sphynx/sphynx_mink_face_closeup.jpg](<sphynx/sphynx_mink_face_closeup.jpg>) | [A Sphynx cat.jpg](<https://commons.wikimedia.org/wiki/File:A_Sphynx_cat.jpg>) | Dropdeadpretty | [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>) |
 | [sphynx/sphynx_standing_side.jpg](<sphynx/sphynx_standing_side.jpg>) | [Sphynx.jpg](<https://commons.wikimedia.org/wiki/File:Sphynx.jpg>) | Gytis Navickas（sphynx.ie） | 公有领域 |
 | [wildlife/leopard_cat_species.jpg](<wildlife/leopard_cat_species.jpg>) | [Prionailurus bengalensis bengalensis 345157735.jpg](<https://commons.wikimedia.org/wiki/File:Prionailurus_bengalensis_bengalensis_345157735.jpg>) | Theo Busschau | [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) |
+
+## 仅保留在本地的图片
+
+`scottish_fold/scottish_fold_marija_portrait.jpg` 由 Marija Yurlagina 摄影。Commons 的上传者登记了 CC BY 4.0，CFA 来源网站另有转载许可要求，目前未核实权利方是否单独授权这张图。仓库保留 [Commons 文件页](https://commons.wikimedia.org/wiki/File:Scottish-Fold.jpg)、[CFA 来源页](https://cfa.org/breed/scottish-fold/)和 [CFA 使用条款](https://cfa.org/terms-of-use/)。
