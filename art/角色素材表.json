@@ -1,0 +1,1060 @@
+{
+  "pathBase": "relative to this JSON file",
+  "coordinates": "像素，以原图左上角为原点，Y 向下。groundY 是棋盘地面基线，visibleBottomY 是可见像素下缘（最后一行 + 1），腾空时保持 groundY 对齐。待机 durationMs 为 null 表示保持到状态切换。",
+  "battleCanvasPx": [
+    704,
+    512
+  ],
+  "characters": [
+    {
+      "id": "01",
+      "name": "狸花猫",
+      "fullBody": "角色单图/01_狸花猫/fullBody.png",
+      "portrait": "角色单图/01_狸花猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/01_狸花猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/01_狸花猫/attack_01_coil.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/01_狸花猫/attack_02_swipe.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/01_狸花猫/attack_03_retract.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/01_狸花猫/hit_01_flinch.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/01_狸花猫/hit_02_settle.png",
+            "durationMs": 140,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "name": "橘猫",
+      "fullBody": "角色单图/02_橘猫/fullBody.png",
+      "portrait": "角色单图/02_橘猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/02_橘猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/02_橘猫/attack_01_coil.png",
+            "durationMs": 140,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/02_橘猫/attack_02_swipe.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/02_橘猫/attack_03_retract.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/02_橘猫/hit_01_flinch.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/02_橘猫/hit_02_settle.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "03",
+      "name": "三花猫",
+      "fullBody": "角色单图/03_三花猫/fullBody.png",
+      "portrait": "角色单图/03_三花猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/03_三花猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/03_三花猫/attack_01_coil.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/03_三花猫/attack_02_swipe.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/03_三花猫/attack_03_retract.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/03_三花猫/hit_01_flinch.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/03_三花猫/hit_02_settle.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "name": "玳瑁猫",
+      "fullBody": "角色单图/04_玳瑁猫/fullBody.png",
+      "portrait": "角色单图/04_玳瑁猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/04_玳瑁猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/04_玳瑁猫/attack_01_coil.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/04_玳瑁猫/attack_02_swipe.png",
+            "durationMs": 70,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/04_玳瑁猫/attack_03_retract.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/04_玳瑁猫/hit_01_flinch.png",
+            "durationMs": 80,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/04_玳瑁猫/hit_02_settle.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "name": "奶牛猫",
+      "fullBody": "角色单图/05_奶牛猫/fullBody.png",
+      "portrait": "角色单图/05_奶牛猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/05_奶牛猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/05_奶牛猫/attack_01_coil.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/05_奶牛猫/attack_02_swipe.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/05_奶牛猫/attack_03_retract.png",
+            "durationMs": 130,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/05_奶牛猫/hit_01_flinch.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/05_奶牛猫/hit_02_settle.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "name": "英国短毛猫",
+      "fullBody": "角色单图/06_英国短毛猫/fullBody.png",
+      "portrait": "角色单图/06_英国短毛猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/06_英国短毛猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/06_英国短毛猫/attack_01_coil.png",
+            "durationMs": 160,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/06_英国短毛猫/attack_02_swipe.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/06_英国短毛猫/attack_03_retract.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/06_英国短毛猫/hit_01_flinch.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/06_英国短毛猫/hit_02_settle.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "07",
+      "name": "美国短毛猫",
+      "fullBody": "角色单图/07_美国短毛猫/fullBody.png",
+      "portrait": "角色单图/07_美国短毛猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/07_美国短毛猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/07_美国短毛猫/attack_01_coil.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/07_美国短毛猫/attack_02_swipe.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/07_美国短毛猫/attack_03_retract.png",
+            "durationMs": 130,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/07_美国短毛猫/hit_01_flinch.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/07_美国短毛猫/hit_02_settle.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "08",
+      "name": "布偶猫",
+      "fullBody": "角色单图/08_布偶猫/fullBody.png",
+      "portrait": "角色单图/08_布偶猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/08_布偶猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/08_布偶猫/attack_01_coil.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/08_布偶猫/attack_02_swipe.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/08_布偶猫/attack_03_retract.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/08_布偶猫/hit_01_flinch.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/08_布偶猫/hit_02_settle.png",
+            "durationMs": 160,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "09",
+      "name": "缅因猫",
+      "fullBody": "角色单图/09_缅因猫/fullBody.png",
+      "portrait": "角色单图/09_缅因猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/09_缅因猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/09_缅因猫/attack_01_coil.png",
+            "durationMs": 170,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/09_缅因猫/attack_02_swipe.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/09_缅因猫/attack_03_retract.png",
+            "durationMs": 160,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/09_缅因猫/hit_01_flinch.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/09_缅因猫/hit_02_settle.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "name": "暹罗猫",
+      "fullBody": "角色单图/10_暹罗猫/fullBody.png",
+      "portrait": "角色单图/10_暹罗猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/10_暹罗猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/10_暹罗猫/attack_01_coil.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/10_暹罗猫/attack_02_swipe.png",
+            "durationMs": 70,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/10_暹罗猫/attack_03_retract.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/10_暹罗猫/hit_01_flinch.png",
+            "durationMs": 80,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/10_暹罗猫/hit_02_settle.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "11",
+      "name": "波斯猫",
+      "fullBody": "角色单图/11_波斯猫/fullBody.png",
+      "portrait": "角色单图/11_波斯猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/11_波斯猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/11_波斯猫/attack_01_coil.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/11_波斯猫/attack_02_swipe.png",
+            "durationMs": 80,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/11_波斯猫/attack_03_retract.png",
+            "durationMs": 140,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/11_波斯猫/hit_01_flinch.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/11_波斯猫/hit_02_settle.png",
+            "durationMs": 160,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "name": "异国短毛猫",
+      "fullBody": "角色单图/12_异国短毛猫/fullBody.png",
+      "portrait": "角色单图/12_异国短毛猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/12_异国短毛猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/12_异国短毛猫/attack_01_coil.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/12_异国短毛猫/attack_02_swipe.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/12_异国短毛猫/attack_03_retract.png",
+            "durationMs": 130,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/12_异国短毛猫/hit_01_flinch.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/12_异国短毛猫/hit_02_settle.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "13",
+      "name": "孟加拉猫",
+      "fullBody": "角色单图/13_孟加拉猫/fullBody.png",
+      "portrait": "角色单图/13_孟加拉猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/13_孟加拉猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/13_孟加拉猫/attack_01_coil.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/13_孟加拉猫/attack_02_swipe.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 421
+          },
+          {
+            "image": "战斗素材/13_孟加拉猫/attack_03_retract.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/13_孟加拉猫/hit_01_flinch.png",
+            "durationMs": 80,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/13_孟加拉猫/hit_02_settle.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "14",
+      "name": "俄罗斯蓝猫",
+      "fullBody": "角色单图/14_俄罗斯蓝猫/fullBody.png",
+      "portrait": "角色单图/14_俄罗斯蓝猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/14_俄罗斯蓝猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/14_俄罗斯蓝猫/attack_01_coil.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/14_俄罗斯蓝猫/attack_02_swipe.png",
+            "durationMs": 70,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/14_俄罗斯蓝猫/attack_03_retract.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/14_俄罗斯蓝猫/hit_01_flinch.png",
+            "durationMs": 80,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/14_俄罗斯蓝猫/hit_02_settle.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "15",
+      "name": "斯芬克斯猫",
+      "fullBody": "角色单图/15_斯芬克斯猫/fullBody.png",
+      "portrait": "角色单图/15_斯芬克斯猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/15_斯芬克斯猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/15_斯芬克斯猫/attack_01_coil.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/15_斯芬克斯猫/attack_02_swipe.png",
+            "durationMs": 80,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/15_斯芬克斯猫/attack_03_retract.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/15_斯芬克斯猫/hit_01_flinch.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/15_斯芬克斯猫/hit_02_settle.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "16",
+      "name": "苏格兰折耳猫",
+      "fullBody": "角色单图/16_苏格兰折耳猫/fullBody.png",
+      "portrait": "角色单图/16_苏格兰折耳猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/16_苏格兰折耳猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/16_苏格兰折耳猫/attack_01_coil.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/16_苏格兰折耳猫/attack_02_swipe.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/16_苏格兰折耳猫/attack_03_retract.png",
+            "durationMs": 130,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/16_苏格兰折耳猫/hit_01_flinch.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/16_苏格兰折耳猫/hit_02_settle.png",
+            "durationMs": 150,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "name": "德文卷毛猫",
+      "fullBody": "角色单图/17_德文卷毛猫/fullBody.png",
+      "portrait": "角色单图/17_德文卷毛猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/17_德文卷毛猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/17_德文卷毛猫/attack_01_coil.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/17_德文卷毛猫/attack_02_swipe.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 421
+          },
+          {
+            "image": "战斗素材/17_德文卷毛猫/attack_03_retract.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/17_德文卷毛猫/hit_01_flinch.png",
+            "durationMs": 80,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/17_德文卷毛猫/hit_02_settle.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "18",
+      "name": "挪威森林猫",
+      "fullBody": "角色单图/18_挪威森林猫/fullBody.png",
+      "portrait": "角色单图/18_挪威森林猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/18_挪威森林猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/18_挪威森林猫/attack_01_coil.png",
+            "durationMs": 130,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/18_挪威森林猫/attack_02_swipe.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/18_挪威森林猫/attack_03_retract.png",
+            "durationMs": 140,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/18_挪威森林猫/hit_01_flinch.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/18_挪威森林猫/hit_02_settle.png",
+            "durationMs": 140,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "name": "曼基康猫",
+      "fullBody": "角色单图/19_曼基康猫/fullBody.png",
+      "portrait": "角色单图/19_曼基康猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/19_曼基康猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/19_曼基康猫/attack_01_coil.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/19_曼基康猫/attack_02_swipe.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/19_曼基康猫/attack_03_retract.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/19_曼基康猫/hit_01_flinch.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/19_曼基康猫/hit_02_settle.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "name": "西伯利亚猫",
+      "fullBody": "角色单图/20_西伯利亚猫/fullBody.png",
+      "portrait": "角色单图/20_西伯利亚猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/20_西伯利亚猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/20_西伯利亚猫/attack_01_coil.png",
+            "durationMs": 170,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/20_西伯利亚猫/attack_02_swipe.png",
+            "durationMs": 120,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/20_西伯利亚猫/attack_03_retract.png",
+            "durationMs": 170,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/20_西伯利亚猫/hit_01_flinch.png",
+            "durationMs": 110,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/20_西伯利亚猫/hit_02_settle.png",
+            "durationMs": 160,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    },
+    {
+      "id": "21",
+      "name": "阿比西尼亚猫",
+      "fullBody": "角色单图/21_阿比西尼亚猫/fullBody.png",
+      "portrait": "角色单图/21_阿比西尼亚猫/portrait.png",
+      "states": {
+        "idle": [
+          {
+            "image": "战斗素材/21_阿比西尼亚猫/idle.png",
+            "durationMs": null,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "attack": [
+          {
+            "image": "战斗素材/21_阿比西尼亚猫/attack_01_coil.png",
+            "durationMs": 90,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/21_阿比西尼亚猫/attack_02_swipe.png",
+            "durationMs": 70,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/21_阿比西尼亚猫/attack_03_retract.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ],
+        "hit": [
+          {
+            "image": "战斗素材/21_阿比西尼亚猫/hit_01_flinch.png",
+            "durationMs": 80,
+            "groundY": 445,
+            "visibleBottomY": 445
+          },
+          {
+            "image": "战斗素材/21_阿比西尼亚猫/hit_02_settle.png",
+            "durationMs": 100,
+            "groundY": 445,
+            "visibleBottomY": 445
+          }
+        ]
+      }
+    }
+  ]
+}
