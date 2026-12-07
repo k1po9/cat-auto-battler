@@ -53,8 +53,8 @@ CODEX_*下载任务*.md
 *.zip
 
 # Local-only third-party screenshots; keep the folder note.
-/猫主题自走棋_调研资料库/assets/games/*
-!/猫主题自走棋_调研资料库/assets/games/README.md
+/docs/assets/games/*
+!/docs/assets/games/README.md
 
 # Local-only photo pending redistribution permission.
-/猫主题自走棋_调研资料库/assets/cats/scottish_fold/scottish_fold_marija_portrait.jpg
+/docs/assets/cats/scottish_fold/scottish_fold_marija_portrait.jpg
