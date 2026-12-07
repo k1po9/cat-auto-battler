@@ -6,7 +6,17 @@
       "id": "lihua",
       "name": "狸花猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 108, "atk": 18, "def": 9, "spd": 11, "range": 1 },
+      "synergy": {
+        "primary": "hunt",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 108,
+        "atk": 18,
+        "def": 9,
+        "spd": 11,
+        "range": 1
+      },
       "skills": [
         {
           "id": "lihua.crouch_pounce",
@@ -15,8 +25,17 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "damage", "multiplier": 1.5, "hits": 1 }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "multiplier": 1.5,
+              "hits": 1
+            }
+          ],
           "cooldownRounds": 2,
           "stack": "refresh",
           "implClass": "B",
@@ -28,7 +47,17 @@
       "id": "orange",
       "name": "橘猫",
       "placementNote": "前排",
-      "stats": { "maxHp": 110, "atk": 16, "def": 8, "spd": 8, "range": 1 },
+      "synergy": {
+        "primary": "guard",
+        "secondary": "hunt"
+      },
+      "stats": {
+        "maxHp": 110,
+        "atk": 16,
+        "def": 8,
+        "spd": 8,
+        "range": 1
+      },
       "skills": [
         {
           "id": "orange.stretch",
@@ -37,8 +66,21 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "self" },
-          "effects": [{ "type": "stat_mod", "stat": "atk", "op": "add_percent", "value": 25, "duration": { "unit": "rounds", "value": 2 } }],
+          "target": {
+            "selector": "self"
+          },
+          "effects": [
+            {
+              "type": "stat_mod",
+              "stat": "atk",
+              "op": "add_percent",
+              "value": 25,
+              "duration": {
+                "unit": "rounds",
+                "value": 2
+              }
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "A",
@@ -50,7 +92,17 @@
       "id": "calico",
       "name": "三花猫",
       "placementNote": "远程",
-      "stats": { "maxHp": 100, "atk": 16, "def": 8, "spd": 10, "range": 1 },
+      "synergy": {
+        "primary": "hunt",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 100,
+        "atk": 16,
+        "def": 8,
+        "spd": 10,
+        "range": 1
+      },
       "skills": [
         {
           "id": "calico.tilt",
@@ -59,10 +111,23 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
           "effects": [
-            { "type": "damage", "multiplier": 0.6, "hits": 1, "stopIfTargetFainted": true },
-            { "type": "damage", "multiplier": 1.0, "hits": 1, "stopIfTargetFainted": true }
+            {
+              "type": "damage",
+              "multiplier": 0.6,
+              "hits": 1,
+              "stopIfTargetFainted": true
+            },
+            {
+              "type": "damage",
+              "multiplier": 1.0,
+              "hits": 1,
+              "stopIfTargetFainted": true
+            }
           ],
           "cooldownRounds": 2,
           "stack": "refresh",
@@ -75,7 +140,17 @@
       "id": "tuxedo",
       "name": "奶牛猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 90, "atk": 16, "def": 6, "spd": 12, "range": 1 },
+      "synergy": {
+        "primary": "explore",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 90,
+        "atk": 16,
+        "def": 6,
+        "spd": 12,
+        "range": 1
+      },
       "skills": [
         {
           "id": "tuxedo.peek",
@@ -84,8 +159,21 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "self" },
-          "effects": [{ "type": "stat_mod", "stat": "range", "op": "add_flat", "value": 1, "duration": { "unit": "rounds", "value": 2 } }],
+          "target": {
+            "selector": "self"
+          },
+          "effects": [
+            {
+              "type": "stat_mod",
+              "stat": "range",
+              "op": "add_flat",
+              "value": 1,
+              "duration": {
+                "unit": "rounds",
+                "value": 2
+              }
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "A",
@@ -97,7 +185,17 @@
       "id": "british",
       "name": "英国短毛猫",
       "placementNote": "前排",
-      "stats": { "maxHp": 128, "atk": 15, "def": 12, "spd": 8, "range": 1 },
+      "synergy": {
+        "primary": "guard",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 128,
+        "atk": 15,
+        "def": 12,
+        "spd": 8,
+        "range": 1
+      },
       "skills": [
         {
           "id": "british.shoulder",
@@ -106,8 +204,17 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "damage", "multiplier": 1.6, "hits": 1 }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "multiplier": 1.6,
+              "hits": 1
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "B",
@@ -119,7 +226,17 @@
       "id": "ragdoll",
       "name": "布偶猫",
       "placementNote": "远程",
-      "stats": { "maxHp": 120, "atk": 14, "def": 6, "spd": 9, "range": 1 },
+      "synergy": {
+        "primary": "affinity",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 120,
+        "atk": 14,
+        "def": 6,
+        "spd": 9,
+        "range": 1
+      },
       "skills": [
         {
           "id": "ragdoll.drape",
@@ -128,8 +245,17 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": false },
-          "effects": [{ "type": "shield", "flat": 18, "durationRounds": 2 }],
+          "target": {
+            "selector": "ally_lowest_hp_ratio",
+            "includeSelf": false
+          },
+          "effects": [
+            {
+              "type": "shield",
+              "flat": 18,
+              "durationRounds": 2
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "B",
@@ -141,7 +267,17 @@
       "id": "maine",
       "name": "缅因猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 136, "atk": 18, "def": 12, "spd": 10, "range": 2 },
+      "synergy": {
+        "primary": "affinity",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 136,
+        "atk": 18,
+        "def": 12,
+        "spd": 10,
+        "range": 2
+      },
       "skills": [
         {
           "id": "maine.press",
@@ -150,8 +286,17 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "damage", "multiplier": 2.5, "hits": 1 }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "multiplier": 2.5,
+              "hits": 1
+            }
+          ],
           "cooldownRounds": 4,
           "stack": "refresh",
           "implClass": "B",
@@ -164,10 +309,24 @@
           "kind": "passive",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "condition": { "type": "hp_ratio_at_most", "value": 0.5 },
-          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": true },
-          "effects": [{ "type": "shield", "maxHpPercent": 12, "durationRounds": 2 }],
-          "limit": { "perBattle": 1 },
+          "condition": {
+            "type": "hp_ratio_at_most",
+            "value": 0.5
+          },
+          "target": {
+            "selector": "ally_lowest_hp_ratio",
+            "includeSelf": true
+          },
+          "effects": [
+            {
+              "type": "shield",
+              "maxHpPercent": 12,
+              "durationRounds": 2
+            }
+          ],
+          "limit": {
+            "perBattle": 1
+          },
           "stack": "refresh",
           "implClass": "B",
           "v1": "do"
@@ -178,7 +337,17 @@
       "id": "siamese",
       "name": "暹罗猫",
       "placementNote": "远程",
-      "stats": { "maxHp": 90, "atk": 14, "def": 5, "spd": 12, "range": 2 },
+      "synergy": {
+        "primary": "explore",
+        "secondary": "affinity"
+      },
+      "stats": {
+        "maxHp": 90,
+        "atk": 14,
+        "def": 5,
+        "spd": 12,
+        "range": 2
+      },
       "skills": [
         {
           "id": "siamese.neck",
@@ -187,8 +356,21 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "self" },
-          "effects": [{ "type": "stat_mod", "stat": "range", "op": "add_flat", "value": 1, "duration": { "unit": "rounds", "value": 2 } }],
+          "target": {
+            "selector": "self"
+          },
+          "effects": [
+            {
+              "type": "stat_mod",
+              "stat": "range",
+              "op": "add_flat",
+              "value": 1,
+              "duration": {
+                "unit": "rounds",
+                "value": 2
+              }
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "A",
@@ -201,8 +383,18 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": false },
-          "effects": [{ "type": "shield", "maxHpPercent": 12, "durationRounds": 2, "percentOf": "target" }],
+          "target": {
+            "selector": "ally_lowest_hp_ratio",
+            "includeSelf": false
+          },
+          "effects": [
+            {
+              "type": "shield",
+              "maxHpPercent": 12,
+              "durationRounds": 2,
+              "percentOf": "target"
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "B",
@@ -214,7 +406,17 @@
       "id": "bengal",
       "name": "孟加拉猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 90, "atk": 22, "def": 6, "spd": 11, "range": 2 },
+      "synergy": {
+        "primary": "hunt",
+        "secondary": "guard"
+      },
+      "stats": {
+        "maxHp": 90,
+        "atk": 22,
+        "def": 6,
+        "spd": 11,
+        "range": 2
+      },
       "skills": [
         {
           "id": "bengal.spot_leap",
@@ -223,10 +425,23 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
           "effects": [
-            { "type": "damage", "multiplier": 0.5, "hits": 1, "stopIfTargetFainted": true },
-            { "type": "damage", "multiplier": 1.0, "hits": 1, "stopIfTargetFainted": true }
+            {
+              "type": "damage",
+              "multiplier": 0.5,
+              "hits": 1,
+              "stopIfTargetFainted": true
+            },
+            {
+              "type": "damage",
+              "multiplier": 1.0,
+              "hits": 1,
+              "stopIfTargetFainted": true
+            }
           ],
           "cooldownRounds": 2,
           "stack": "refresh",
@@ -239,9 +454,19 @@
           "desc": "开战给自己最大生命 12% 的护盾，持续 2 回合。不换格子，距离仍是 2。",
           "kind": "passive",
           "trigger": "on_battle_start",
-          "target": { "selector": "self" },
-          "effects": [{ "type": "shield", "maxHpPercent": 12, "durationRounds": 2 }],
-          "limit": { "perBattle": 1 },
+          "target": {
+            "selector": "self"
+          },
+          "effects": [
+            {
+              "type": "shield",
+              "maxHpPercent": 12,
+              "durationRounds": 2
+            }
+          ],
+          "limit": {
+            "perBattle": 1
+          },
           "stack": "refresh",
           "implClass": "B",
           "v1": "do"
@@ -252,7 +477,17 @@
       "id": "abyssinian",
       "name": "阿比西尼亚猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 85, "atk": 18, "def": 5, "spd": 12, "range": 2 },
+      "synergy": {
+        "primary": "hunt",
+        "secondary": "explore"
+      },
+      "stats": {
+        "maxHp": 85,
+        "atk": 18,
+        "def": 5,
+        "spd": 12,
+        "range": 2
+      },
       "skills": [
         {
           "id": "abyssinian.press",
@@ -261,8 +496,17 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "damage", "multiplier": 0.8, "hits": 2 }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "multiplier": 0.8,
+              "hits": 2
+            }
+          ],
           "cooldownRounds": 2,
           "stack": "refresh",
           "implClass": "B",
@@ -274,7 +518,17 @@
       "id": "russian",
       "name": "俄罗斯蓝猫",
       "placementNote": "远程",
-      "stats": { "maxHp": 92, "atk": 15, "def": 6, "spd": 10, "range": 3 },
+      "synergy": {
+        "primary": "explore",
+        "secondary": "affinity"
+      },
+      "stats": {
+        "maxHp": 92,
+        "atk": 15,
+        "def": 6,
+        "spd": 10,
+        "range": 3
+      },
       "skills": [
         {
           "id": "russian.stare",
@@ -283,8 +537,22 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "stat_mod", "stat": "atk", "op": "add_percent", "value": -20, "duration": { "unit": "rounds", "value": 2 } }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "stat_mod",
+              "stat": "atk",
+              "op": "add_percent",
+              "value": -20,
+              "duration": {
+                "unit": "rounds",
+                "value": 2
+              }
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "A",
@@ -297,10 +565,23 @@
           "kind": "passive",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "condition": { "type": "hp_ratio_at_most", "value": 0.5 },
-          "target": { "selector": "self" },
-          "effects": [{ "type": "shield", "maxHpPercent": 15, "durationRounds": 2 }],
-          "limit": { "perBattle": 1 },
+          "condition": {
+            "type": "hp_ratio_at_most",
+            "value": 0.5
+          },
+          "target": {
+            "selector": "self"
+          },
+          "effects": [
+            {
+              "type": "shield",
+              "maxHpPercent": 15,
+              "durationRounds": 2
+            }
+          ],
+          "limit": {
+            "perBattle": 1
+          },
           "stack": "refresh",
           "implClass": "B",
           "v1": "do"
@@ -311,7 +592,17 @@
       "id": "sphynx",
       "name": "斯芬克斯猫",
       "placementNote": "远程",
-      "stats": { "maxHp": 110, "atk": 16, "def": 8, "spd": 12, "range": 3 },
+      "synergy": {
+        "primary": "affinity",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 110,
+        "atk": 16,
+        "def": 8,
+        "spd": 12,
+        "range": 3
+      },
       "skills": [
         {
           "id": "sphynx.cling",
@@ -320,10 +611,24 @@
           "kind": "passive",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "condition": { "type": "hp_ratio_at_most", "value": 0.5 },
-          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": false },
-          "effects": [{ "type": "shield", "flat": 20, "durationRounds": 2 }],
-          "limit": { "perBattle": 1 },
+          "condition": {
+            "type": "hp_ratio_at_most",
+            "value": 0.5
+          },
+          "target": {
+            "selector": "ally_lowest_hp_ratio",
+            "includeSelf": false
+          },
+          "effects": [
+            {
+              "type": "shield",
+              "flat": 20,
+              "durationRounds": 2
+            }
+          ],
+          "limit": {
+            "perBattle": 1
+          },
           "stack": "refresh",
           "implClass": "B",
           "v1": "do"
@@ -334,7 +639,17 @@
       "id": "tortoiseshell",
       "name": "玳瑁猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 94, "atk": 17, "def": 7, "spd": 11, "range": 1 },
+      "synergy": {
+        "primary": "affinity",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 94,
+        "atk": 17,
+        "def": 7,
+        "spd": 11,
+        "range": 1
+      },
       "skills": [
         {
           "id": "tortoiseshell.turn",
@@ -343,8 +658,22 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "stat_mod", "stat": "def", "op": "add_percent", "value": -25, "duration": { "unit": "rounds", "value": 2 } }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "stat_mod",
+              "stat": "def",
+              "op": "add_percent",
+              "value": -25,
+              "duration": {
+                "unit": "rounds",
+                "value": 2
+              }
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "A",
@@ -356,7 +685,17 @@
       "id": "american",
       "name": "美国短毛猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 106, "atk": 19, "def": 8, "spd": 10, "range": 2 },
+      "synergy": {
+        "primary": "hunt",
+        "secondary": "explore"
+      },
+      "stats": {
+        "maxHp": 106,
+        "atk": 19,
+        "def": 8,
+        "spd": 10,
+        "range": 2
+      },
       "skills": [
         {
           "id": "american.bullseye",
@@ -365,8 +704,17 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "damage", "multiplier": 1.4, "hits": 1 }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "multiplier": 1.4,
+              "hits": 1
+            }
+          ],
           "cooldownRounds": 2,
           "stack": "refresh",
           "implClass": "B",
@@ -378,7 +726,17 @@
       "id": "persian",
       "name": "波斯猫",
       "placementNote": "前排",
-      "stats": { "maxHp": 122, "atk": 12, "def": 9, "spd": 7, "range": 1 },
+      "synergy": {
+        "primary": "guard",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 122,
+        "atk": 12,
+        "def": 9,
+        "spd": 7,
+        "range": 1
+      },
       "skills": [
         {
           "id": "persian.groom",
@@ -387,8 +745,15 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "self" },
-          "effects": [{ "type": "heal", "maxHpPercent": 16 }],
+          "target": {
+            "selector": "self"
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "maxHpPercent": 16
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "B",
@@ -400,7 +765,17 @@
       "id": "exotic",
       "name": "异国短毛猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 116, "atk": 15, "def": 10, "spd": 8, "range": 1 },
+      "synergy": {
+        "primary": "guard",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 116,
+        "atk": 15,
+        "def": 10,
+        "spd": 8,
+        "range": 1
+      },
       "skills": [
         {
           "id": "exotic.sit",
@@ -409,8 +784,21 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "self" },
-          "effects": [{ "type": "stat_mod", "stat": "def", "op": "add_percent", "value": 30, "duration": { "unit": "rounds", "value": 2 } }],
+          "target": {
+            "selector": "self"
+          },
+          "effects": [
+            {
+              "type": "stat_mod",
+              "stat": "def",
+              "op": "add_percent",
+              "value": 30,
+              "duration": {
+                "unit": "rounds",
+                "value": 2
+              }
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "A",
@@ -422,7 +810,17 @@
       "id": "fold",
       "name": "苏格兰折耳猫",
       "placementNote": "远程",
-      "stats": { "maxHp": 102, "atk": 12, "def": 8, "spd": 9, "range": 1 },
+      "synergy": {
+        "primary": "affinity",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 102,
+        "atk": 12,
+        "def": 8,
+        "spd": 9,
+        "range": 1
+      },
       "skills": [
         {
           "id": "fold.beside",
@@ -431,8 +829,16 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "ally_lowest_hp_ratio", "includeSelf": false },
-          "effects": [{ "type": "heal", "maxHpPercent": 14 }],
+          "target": {
+            "selector": "ally_lowest_hp_ratio",
+            "includeSelf": false
+          },
+          "effects": [
+            {
+              "type": "heal",
+              "maxHpPercent": 14
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "B",
@@ -444,7 +850,17 @@
       "id": "devon",
       "name": "德文卷毛猫",
       "placementNote": "远程",
-      "stats": { "maxHp": 78, "atk": 17, "def": 4, "spd": 13, "range": 2 },
+      "synergy": {
+        "primary": "explore",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 78,
+        "atk": 17,
+        "def": 4,
+        "spd": 13,
+        "range": 2
+      },
       "skills": [
         {
           "id": "devon.tap",
@@ -453,8 +869,17 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "damage", "multiplier": 0.5, "hits": 3 }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "multiplier": 0.5,
+              "hits": 3
+            }
+          ],
           "cooldownRounds": 2,
           "stack": "refresh",
           "implClass": "B",
@@ -466,7 +891,17 @@
       "id": "norwegian",
       "name": "挪威森林猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 122, "atk": 19, "def": 10, "spd": 9, "range": 2 },
+      "synergy": {
+        "primary": "explore",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 122,
+        "atk": 19,
+        "def": 10,
+        "spd": 9,
+        "range": 2
+      },
       "skills": [
         {
           "id": "norwegian.rise",
@@ -475,8 +910,17 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "damage", "multiplier": 1.55, "hits": 1 }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "multiplier": 1.55,
+              "hits": 1
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "B",
@@ -488,7 +932,17 @@
       "id": "munchkin",
       "name": "曼基康猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 98, "atk": 16, "def": 8, "spd": 10, "range": 1 },
+      "synergy": {
+        "primary": "hunt",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 98,
+        "atk": 16,
+        "def": 8,
+        "spd": 10,
+        "range": 1
+      },
       "skills": [
         {
           "id": "munchkin.low",
@@ -497,8 +951,18 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "replace_basic",
-          "target": { "selector": "enemy_in_range", "rangeMode": "useEffective" },
-          "effects": [{ "type": "damage", "multiplier": 1.0, "flat": 8, "hits": 1 }],
+          "target": {
+            "selector": "enemy_in_range",
+            "rangeMode": "useEffective"
+          },
+          "effects": [
+            {
+              "type": "damage",
+              "multiplier": 1.0,
+              "flat": 8,
+              "hits": 1
+            }
+          ],
           "cooldownRounds": 2,
           "stack": "refresh",
           "implClass": "B",
@@ -510,7 +974,17 @@
       "id": "siberian",
       "name": "西伯利亚猫",
       "placementNote": "战士",
-      "stats": { "maxHp": 130, "atk": 16, "def": 11, "spd": 9, "range": 2 },
+      "synergy": {
+        "primary": "guard",
+        "secondary": null
+      },
+      "stats": {
+        "maxHp": 130,
+        "atk": 16,
+        "def": 11,
+        "spd": 9,
+        "range": 2
+      },
       "skills": [
         {
           "id": "siberian.ruff",
@@ -519,8 +993,16 @@
           "kind": "active",
           "trigger": "on_action_start",
           "useMode": "before_basic",
-          "target": { "selector": "self" },
-          "effects": [{ "type": "shield", "flat": 26, "durationRounds": 2 }],
+          "target": {
+            "selector": "self"
+          },
+          "effects": [
+            {
+              "type": "shield",
+              "flat": 26,
+              "durationRounds": 2
+            }
+          ],
           "cooldownRounds": 3,
           "stack": "refresh",
           "implClass": "B",

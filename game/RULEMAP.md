@@ -12,7 +12,7 @@
 | D-010 D-011 倾斜但其他猫仍在 | `recruit/weights.ts`。当前权重恒为 1 |
 | D-013 失败从本章重来 | `settleFight` 在失败时把 run 置空 |
 | D-014 局内清空、解锁留下 | `settleFight` 与 `run` 的存储 |
-| D-015 2×2 与攻击距离 | 格子在 `contracts/board.ts`。`selectTargetByRange` 在距离或优先级未定时空返回 |
+| D-015 2×3 与三种站位 | 简报已改。代码仍是 `formal-2x2`，`selectTargetByRange` 在距离或优先级未定时空返回。实现任务再改格子 |
 | D-016 三份图片路径 | `CatDefinition` 的三个路径字段。画面目录以后再填 |
 | D-022 商店价格 | `purchaseCost` 与 `REFRESH_PRICE`。刷新的 +1 还没有累计方式 |
 | D-023 每章 5 场 | `FORMAL_FIGHT_COUNT`。Demo 章是 `DEMO_FIGHT_COUNT` |
@@ -24,7 +24,8 @@
 | U-003 刷新 +1 与战后奖励 | 不在价格函数里发明累计。`reward` 不发奖 |
 | U-004 换位 | `formation` 只有放入空位 |
 | U-006 重复招募、强化种类 | `addOwnedCat` 对重复 id 返回 `duplicate-undecided` |
-| U-007 羁绊人数和效果 | `synergy` 的 `evaluate` 返回空数组 |
+| D-028 四系与 2/3/4 | 设计在 `docs/06_羁绊.md`。`synergy` 的 `evaluate` 仍返回空数组，不写待定数字 |
+| U-007 羁绊各档数字 | 同上。数字未定前不要写进 `evaluate` |
 | U-008 倾斜倍率 | `recruit/weights.ts` |
 | U-009 五场敌人 | `data/formal/enemies.json` 保持空表 |
 | U-010 属性、伤害、距离 | 猫的定义里没有这些字段 |
