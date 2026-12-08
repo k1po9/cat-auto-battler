@@ -51,13 +51,13 @@
 
 ## 本阶段的临时闸门
 
-这些不是新的玩法决定，只是为了让并行结果一致：
+以下记录核心骨架阶段的占位行为。后续正式商店接入见 [商店与招募改造清单](RULEMAP.md#商店与招募改造清单)。
 
 - 同一局里第二次加入同一只猫，返回 `duplicate-undecided`，不合成。
 - 正式回合结算器一律抛出 `ActionOrderUndecided`，不编行动顺序。
 - 攻击距离缺失或优先级未定时，`selectTargetByRange` 返回 `null`。
 - 刷新价格只暴露 `{ base: 1, increment: 1 }`，不累计、不重置、不扣金币。
-- 羁绊表即使收到标签也返回空数组。四系和 2/3/4 档见简报 D-028，数字未定，不在这里实现。
+- 羁绊表在本阶段作为占位，收到标签仍返回空数组。正式机制见 D-028、D-029，首轮测试参数见 [羁绊](../docs/06_羁绊.md)。
 - 奖励策略不修改局内状态。
 - 正式猫表和正式敌人表保持为空。
 
@@ -71,7 +71,7 @@
 - `offer()`：没有当前局就抛出 `RunMissing`。候选猫是本章 `catIds`，再加上已解锁且目录里存在的猫，按 id 去重，保持先章节、后解锁的顺序。调用 `recruit.offer`，权重用依赖里的 `weighting`，随机源用依赖里的 `random`。记住这次候选。
 - `take(catId)`：不在上一次候选里，返回 `not-offered`。否则调用 `addOwnedCat`。成功时再 `recordPurchase`，写入存储并返回新局。重复猫不增加购买次数。
 - `place(command)`：没有当前局就抛出 `RunMissing`。调用 `place`。成功时写入返回的局。
-- `fight()`：没有当前局就抛出 `RunMissing`。`enemies.get` 为空就抛出 `EnemyConfigMissing`。玩家单位来自当前站位，`side` 为 `player`。调用战斗结算，再调用奖励策略，再用场上猫的标签调用羁绊表。然后调用 `settleFight`。保存返回的 meta。`run` 为空就清空存储，否则写入。返回 `{ outcome, record }`。
+- `fight()`：没有当前局就抛出 `RunMissing`。`enemies.get` 为空就抛出 `EnemyConfigMissing`。玩家单位来自当前站位，`side` 为 `player`。调用战斗结算、奖励策略和占位羁绊表，然后调用 `settleFight`。保存返回的 meta。`run` 为空就清空存储，否则写入。返回 `{ outcome, record }`。正式羁绊改在开战时按部署阵容计算并锁定，见 D-028。
 
 `scripts/core/bootstrap.ts` 导出 `createDemoApp()` 和 `createFormalApp()`，两个都返回 `ChapterFlow`。
 

@@ -2,7 +2,7 @@
 
 只能创建或修改 `scripts/core/synergy/**` 和 `tests/synergy.test.ts`。
 
-禁止修改 contracts。简报 D-028 已经定了捕猎、探索、警戒、亲和和 2/3/4 累积。各档百分比、护盾量、治疗量和减伤比例还没定，写在 `docs/06_羁绊.md`。本任务不要把这些待定数字写进代码。`evaluate` 只接收场上标签，不能另加“是否选中”的参数。在数字定下来之前，无论标签是什么，都返回空数组。
+禁止修改 contracts。本任务书对应工程骨架阶段。`evaluate` 接收平铺的场上标签，返回空数组。正式规则见 D-028、D-029 和 [羁绊](../../docs/06_羁绊.md)，V0.1 参数用于首轮平衡测试。正式接入需按实际部署单位计数并在开战时锁档。
 
 导出 `createSynergyTable(definitions: readonly SynergyDefinition[]): SynergyTable`。本阶段无论定义和标签是什么，都返回空数组。
 

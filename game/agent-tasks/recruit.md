@@ -2,7 +2,7 @@
 
 只能创建或修改 `scripts/core/recruit/**` 和 `tests/recruit.test.ts`。
 
-禁止修改 contracts。价格用 `purchaseCost` 和 `REFRESH_PRICE`。抽选用 `pickWeighted` 和 `SHOP_OFFER_SIZE`。不要扣金币，不要发明刷新累计。
+本任务书记录核心骨架阶段。该阶段冻结 contracts，价格只做预览，抽选使用 `pickWeighted` 和 `SHOP_OFFER_SIZE`。正式扣费、刷新累计和分层抽样见 [商店与招募改造清单](../RULEMAP.md#商店与招募改造清单)。
 
 导出：
 

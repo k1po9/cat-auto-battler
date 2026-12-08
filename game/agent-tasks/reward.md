@@ -2,7 +2,7 @@
 
 只能创建或修改 `scripts/core/reward/**` 和 `tests/reward.test.ts`。
 
-禁止修改 contracts。不要发放临时强化，不要改金币或购买次数。
+本任务书记录冻结 contracts 的核心骨架阶段，策略返回原局内数据的副本。正式的金币、强化三选一和效果接入见 [战后奖励与临时强化接入](../RULEMAP.md#战后奖励与临时强化接入)。
 
 导出 `createEmptyRewardPolicy(): RewardPolicy`。`apply` 返回新的局对象和 `tempBuffs` 副本，不修改入参。
 
