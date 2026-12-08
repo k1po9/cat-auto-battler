@@ -2,7 +2,7 @@
 
 只能创建或修改 `scripts/core/formation/**` 和 `tests/formation.test.ts`。
 
-禁止修改 contracts。不要判断攻击目标，也不要提供换位。
+本任务书记录冻结 contracts 的骨架阶段，当时只实现空位放置。正式换位和候补接入见 [布阵与阵容管理待改造](../../docs/04_开发准备.md#45-布阵与阵容管理待改造)。
 
 导出 `placeUnit: PlaceUnit`。检查顺序必须是：
 
