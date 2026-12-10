@@ -16,6 +16,7 @@ export {
 } from "./ids.ts";
 
 export type {
+  Rarity,
   CatalogFile,
   CatDefinition,
   ChapterDefinition,
@@ -24,52 +25,59 @@ export type {
   ThemeChapterDefinition,
 } from "./catalog.ts";
 
-export type { BoardKind, BoardLayout, BoardSlot, RowId } from "./board.ts";
+export type { BoardKind, BoardLayout, BoardSlot, RowId, TacticalSlot } from "./board.ts";
 export { createBoardLayout, sameSlot } from "./board.ts";
 
 export type { MetaState, MetaStore } from "./meta.ts";
 export { emptyMeta } from "./meta.ts";
 
-export type { AddOwnedCatResult, Placement, RunState, RunStore, TempBuff } from "./run.ts";
-export { addOwnedCat, createInitialRun, recordPurchase } from "./run.ts";
+export type { OfferGroup, RunState, RunStore, TempBuff } from "./run.ts";
+export { createInitialRun } from "./run.ts";
 
-export type { RefreshPrice } from "./shop.ts";
-export { REFRESH_PRICE, purchaseCost } from "./shop.ts";
+export type { EconomyConfig, ShopPrices } from "./shop.ts";
 
 export type {
   RandomSource,
   RecruitContext,
   RecruitPolicy,
-  SynergyWeighting,
-  TaggedCat,
+  RefreshFailure,
+  ShopResult,
+  ShopView,
+  TakeFailure,
   WeightedCat,
 } from "./recruit.ts";
 export { pickWeighted } from "./recruit.ts";
 
 export type {
-  ActionOrder,
+  BattleEndReason,
   BattleEvent,
+  BattleEventDetail,
   BattleInput,
   BattleRecord,
   BattleResolver,
-  BattleUnitSnapshot,
+  BattleStats,
+  BattleUnitDefinition,
+  BattleUnitPlacement,
+  BattleUnitState,
   BattleWinner,
+  BattleSkillDefinition,
+  BattleRules,
+  ScriptedBattleRecord,
   Side,
-  Targeting,
+  TurnBattleRecord,
 } from "./battle.ts";
-export { actionOrderUndecided, selectTargetByRange } from "./battle.ts";
 
-export type { FormationCommand, FormationFailure, FormationResult, PlaceUnit } from "./formation.ts";
+export type { FormationCommand, FormationFailure, FormationResult, FormationSlot, PlaceUnit } from "./formation.ts";
 
 export type { SynergyDefinition, SynergyEffect, SynergyTable } from "./synergy.ts";
 
-export type { RewardPolicy } from "./reward.ts";
+export type { EnhancementDefinition, EnhancementId, RewardConfig, RewardPolicy } from "./reward.ts";
 
-export type { EnemyFile, EnemySetup, EnemySource } from "./enemy.ts";
+export type { EncounterKind, EnemyFile, EnemySetup, EnemySource, FormalEnemyFile } from "./enemy.ts";
 
 export type { FightOutcome, SettleFightInput } from "./settle.ts";
 export { settleFight } from "./settle.ts";
 
-export type { ChapterFlow, ChapterFlowDeps, FightResult, TakeResult } from "./chapter-flow.ts";
+export type { ChapterAvailability, ChapterFlow, ChapterFlowDeps, FightResult, PreparationState, TakeResult } from "./chapter-flow.ts";
 
 export type { PlayerCommand } from "./commands.ts";

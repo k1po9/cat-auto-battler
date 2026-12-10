@@ -1,23 +1,26 @@
-/** D-004, D-010, D-011, D-022. Numeric tilt stays out. U-008. */
-
-import type { CatId, SynergyId } from "./ids.ts";
-import type { RefreshPrice } from "./shop.ts";
+import type { CatDefinition, ChapterDefinition } from "./catalog.ts";
+import type { RecruitPlacementFailure } from "./formation.ts";
+import type { CatId } from "./ids.ts";
+import type { OfferGroup, RunState } from "./run.ts";
 
 export type RandomSource = () => number;
 
-export interface TaggedCat {
-  id: CatId;
-  tags: readonly string[];
-}
-
 export interface RecruitContext {
-  eligible: readonly TaggedCat[];
-  selectedSynergyIds: readonly SynergyId[];
+  run: RunState;
+  chapter: ChapterDefinition;
+  roster: readonly CatDefinition[];
+  unlockedCatIds: readonly CatId[];
   random: RandomSource;
 }
 
-export interface SynergyWeighting {
-  weightFor(cat: TaggedCat, selectedSynergyIds: readonly SynergyId[]): number;
+export type RefreshFailure = "not-preparing" | "no-candidates" | "no-new-candidates" | "insufficient-gold";
+export type TakeFailure = RecruitPlacementFailure | "not-preparing" | "not-offered" | "insufficient-gold";
+export type ShopResult<Reason extends string> = { ok: true; run: RunState } | { ok: false; reason: Reason };
+
+export interface ShopView {
+  purchasePrice: number;
+  refreshPrice: number;
+  refreshFailure: RefreshFailure | null;
 }
 
 export interface WeightedCat {
@@ -26,9 +29,10 @@ export interface WeightedCat {
 }
 
 export interface RecruitPolicy {
-  offer(ctx: RecruitContext, weighting: SynergyWeighting): CatId[];
-  previewPurchase(priorPurchaseCount: number): number | null;
-  previewRefresh(): RefreshPrice | null;
+  open(ctx: RecruitContext): OfferGroup;
+  inspect(ctx: RecruitContext): ShopView;
+  refresh(ctx: RecruitContext): ShopResult<RefreshFailure>;
+  buy(run: RunState, catId: CatId, replaceCatId?: CatId): ShopResult<TakeFailure>;
 }
 
 export function pickWeighted(

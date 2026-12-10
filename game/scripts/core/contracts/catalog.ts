@@ -1,14 +1,18 @@
-/** Identity only. No attack, health, cost, or range. D-016, D-006, D-023, U-010. */
-
+import type { BattleUnitDefinition } from "./battle.ts";
 import type { CatId, ChapterId, SynergyId } from "./ids.ts";
 
 export interface CatDefinition {
   id: CatId;
   name: string;
   tags: readonly string[];
-  portraitPath: string;
-  boardPath: string;
-  iconPath: string;
+  rarity?: Rarity;
+}
+
+export type Rarity = "common" | "rare" | "precious";
+
+export interface FormalCatDefinition extends CatDefinition, BattleUnitDefinition {
+  rarity: Rarity;
+  tags: readonly string[];
 }
 
 export interface ThemeChapterDefinition {
@@ -18,6 +22,7 @@ export interface ThemeChapterDefinition {
   auxiliarySynergyId: SynergyId;
   catIds: readonly CatId[];
   fightCount: number;
+  giftCatId?: CatId;
 }
 
 export interface FreeChapterDefinition {
@@ -25,14 +30,15 @@ export interface FreeChapterDefinition {
   kind: "free";
   catIds: readonly CatId[];
   fightCount: number;
+  giftCatId?: CatId;
 }
 
 export type ChapterDefinition = ThemeChapterDefinition | FreeChapterDefinition;
 
-export interface CatalogFile {
+export interface CatalogFile<Cat extends CatDefinition = CatDefinition> {
   placeholder?: boolean;
   note?: string;
-  cats: readonly CatDefinition[];
+  cats: readonly Cat[];
   chapters: readonly ChapterDefinition[];
 }
 

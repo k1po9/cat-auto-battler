@@ -1,0 +1,15 @@
+{
+  "startingGold": { "formal": 4, "trial": 5 },
+  "firstPurchasePrice": 0,
+  "purchasePrice": 2,
+  "refresh": { "base": 1, "increment": 1 },
+  "offerSize": 3,
+  "rarityByFight": [
+    { "common": 75, "rare": 25, "precious": 0 },
+    { "common": 75, "rare": 25, "precious": 0 },
+    { "common": 55, "rare": 35, "precious": 10 },
+    { "common": 55, "rare": 35, "precious": 10 },
+    { "common": 40, "rare": 40, "precious": 20 }
+  ],
+  "synergyWeight": { "main": 1.5, "auxiliary": 1.25, "free": 1.5 }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "bengal-one",
+    "name": "斑纹纵跳 · 一段",
+    "players": ["bengal"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 10, "def": 0 } }]
+  },
+  {
+    "id": "bengal-two",
+    "name": "斑纹纵跳 · 两段",
+    "players": ["bengal"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 35, "def": 0 } }]
+  },
+  {
+    "id": "feedback",
+    "name": "治疗、护盾与标记",
+    "players": ["bengal", "american", "fold", "lihua", "russian", "sphynx"],
+    "enemies": [{ "id": "elite" }, { "id": "king" }, { "id": "medic" }, { "id": "sling" }],
+    "enhancements": ["openingShield", "lowHpShield", "roundHeal"]
+  }
+]

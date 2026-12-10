@@ -7,7 +7,8 @@ import {
   DEMO_FIGHT_COUNT,
   DEMO_MAIN_SYNERGY_ID,
 } from "../scripts/core/contracts/index.ts";
-import { createCatalog, readDemoCatalog, readFormalCatalog } from "../scripts/core/content/index.ts";
+import { createCatalog } from "../scripts/core/content/index.ts";
+import { readDemoCatalog } from "./fixtures.ts";
 import type { CatalogFile } from "../scripts/core/contracts/index.ts";
 
 const cat = {
@@ -49,12 +50,6 @@ test("demo file matches the frozen placeholder ids", () => {
   assert.deepEqual(chapter.catIds, [...DEMO_CAT_IDS]);
 });
 
-test("formal catalog stays empty until the roster is chosen", () => {
-  const catalog = readFormalCatalog();
-  assert.deepEqual(catalog.cats, []);
-  assert.deepEqual(catalog.chapters, []);
-});
-
 test("catalog rejects broken identity data", () => {
   assert.equal(thrown(file({ cats: [cat, cat] })), "DuplicateCatId");
   const chapter = file().chapters[0];
@@ -90,7 +85,7 @@ test("catalog rejects broken identity data", () => {
       fightCount: 0,
     }],
   })), "InvalidFightCount");
-  assert.equal(thrown(file({ cats: [{ ...cat, iconPath: "" }] })), "InvalidCat");
+  assert.equal(thrown(file({ cats: [{ ...cat, name: "" }] })), "InvalidCat");
 });
 
 function thrown(data: CatalogFile): string {

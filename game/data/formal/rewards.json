@@ -1,0 +1,21 @@
+{
+  "victoryGold": 2,
+  "enhancements": [
+    { "id": "teamHp", "name": "全队生命", "category": "general" },
+    { "id": "teamAtk", "name": "全队攻击", "category": "general" },
+    { "id": "teamDef", "name": "全队防御", "category": "general" },
+    { "id": "openingShield", "name": "开场护盾", "category": "general" },
+    { "id": "coreHp", "name": "前排生命", "category": "position", "depth": 1 },
+    { "id": "middleAtk", "name": "战士位攻击", "category": "position", "depth": 2 },
+    { "id": "backAtk", "name": "远程位攻击", "category": "position", "depth": 3 },
+    { "id": "backDef", "name": "远程位防御", "category": "position", "depth": 3 },
+    { "id": "huntAtk", "name": "捕猎攻击", "category": "synergy", "tag": "hunt" },
+    { "id": "exploreOffense", "name": "探索强化", "category": "synergy", "tag": "explore" },
+    { "id": "guardDef", "name": "警戒防御", "category": "synergy", "tag": "guard" },
+    { "id": "affinityHp", "name": "亲和生命", "category": "synergy", "tag": "affinity" },
+    { "id": "earlyOffense", "name": "前段攻势", "category": "tactical" },
+    { "id": "roundHeal", "name": "回合末治疗", "category": "tactical" },
+    { "id": "lowHpShield", "name": "首次低血护盾", "category": "tactical" },
+    { "id": "highestBaseAtk", "name": "最高基础攻击强化", "category": "tactical" }
+  ]
+}

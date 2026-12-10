@@ -1,0 +1,19 @@
+[
+  { "id": "lihua.crouch_pounce", "name": "蹲好再扑", "kind": "damage", "multipliers": [1.7], "cooldownRounds": 2 },
+  { "id": "orange.stretch", "name": "伸懒腰", "kind": "atk-change", "target": "self", "percent": 0.25, "rounds": 2, "cooldownRounds": 3 },
+  { "id": "american.bullseye", "name": "旋涡", "kind": "damage", "multipliers": [1.4], "cooldownRounds": 2 },
+  { "id": "russian.stare", "name": "盯着", "kind": "atk-change", "target": "enemy", "percent": -0.20, "rounds": 2, "cooldownRounds": 3 },
+  { "id": "russian.paws", "name": "并爪", "kind": "low-hp-shield", "hpPercent": 0.15, "threshold": 0.50, "rounds": 2 },
+  { "id": "siamese.neck", "name": "伸脖子", "kind": "range", "bonus": 1, "rounds": 2, "cooldownRounds": 3 },
+  { "id": "bengal.spot_leap", "name": "斑纹纵跳", "kind": "damage", "multipliers": [0.5, 1.2], "cooldownRounds": 2 },
+  { "id": "bengal.perch", "name": "先上高处", "kind": "opening-shield", "hpPercent": 0.12, "rounds": 2 },
+  { "id": "sphynx.cling", "name": "贴上来", "kind": "shield", "target": "ally", "amount": 18, "rounds": 2, "cooldownRounds": 3 },
+  { "id": "fold.beside", "name": "坐在旁边", "kind": "heal", "hpPercent": 0.16, "includeSelf": false, "replacesAttack": false, "cooldownRounds": 3 },
+  { "id": "british.shoulder", "name": "肩撞", "kind": "damage", "multipliers": [1.6], "cooldownRounds": 3 },
+  { "id": "siberian.ruff", "name": "围一圈", "kind": "shield", "target": "self", "amount": 26, "rounds": 2, "cooldownRounds": 3 },
+  { "id": "tuxedo.peek", "name": "探出头", "kind": "range", "bonus": 1, "rounds": 2, "cooldownRounds": 3 },
+  { "id": "norwegian.rise", "name": "垫高一掌", "kind": "damage", "multipliers": [1.55], "cooldownRounds": 3 },
+  { "id": "medic.heal", "name": "鼠医治疗", "kind": "heal", "hpPercent": 0.14, "includeSelf": true, "replacesAttack": true, "cooldownRounds": 2 },
+  { "id": "elite.opening_shield", "name": "开场护盾", "kind": "opening-shield", "hpPercent": 0.15, "rounds": 2 },
+  { "id": "king.heavy_strike", "name": "国王重击", "kind": "damage", "multipliers": [1.8], "cooldownRounds": 2 }
+]

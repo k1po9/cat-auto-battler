@@ -7,12 +7,12 @@ test("run store starts empty and clears without keeping a copy", () => {
   const store = createRunStore();
   assert.equal(store.current(), null);
   const run = createInitialRun("demo-theme-1");
-  run.ownedCatIds = ["demo-cat-a"];
+  run.board[0] = "demo-cat-a";
   store.replace(run);
   const loaded = store.current();
-  assert.deepEqual(loaded?.ownedCatIds, ["demo-cat-a"]);
-  loaded?.ownedCatIds.push("demo-cat-b");
-  assert.deepEqual(store.current()?.ownedCatIds, ["demo-cat-a"]);
+  assert.equal(loaded?.board[0], "demo-cat-a");
+  loaded?.board.push("demo-cat-b");
+  assert.equal(store.current()?.board.length, 6);
   store.clear();
   assert.equal(store.current(), null);
   const seeded = createInitialRun("demo-theme-1");

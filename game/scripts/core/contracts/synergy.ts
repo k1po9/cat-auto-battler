@@ -1,5 +1,3 @@
-/** D-012 can trigger without being selected. Thresholds and effects are U-007. */
-
 import type { SynergyId } from "./ids.ts";
 
 export interface SynergyDefinition {
@@ -8,8 +6,9 @@ export interface SynergyDefinition {
 
 export interface SynergyEffect {
   synergyId: SynergyId;
+  tier: 2 | 3 | 4;
 }
 
 export interface SynergyTable {
-  evaluate(boardTags: readonly string[]): SynergyEffect[];
+  evaluate(deployedTags: readonly (readonly string[])[]): SynergyEffect[];
 }

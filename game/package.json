@@ -6,7 +6,10 @@
     "test": "node tools/run-tests.mjs",
     "test:ready": "node tools/run-tests.mjs --ready",
     "check-imports": "node tools/check-imports.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "play:local": "node tools/serve-local.mjs",
+    "regress:rc1": "node tools/rc1-regression.mjs",
+    "sync:cocos": "tsc -p tsconfig.cocos-core.json && node tools/sync-cocos-assets.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

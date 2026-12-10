@@ -21,7 +21,7 @@ export interface SettleFightInput {
 }
 
 function union(left: readonly string[], right: readonly string[]): string[] {
-  return [...new Set([...left, ...right])];
+  return Array.from(new Set([...left, ...right]));
 }
 
 export function settleFight(input: SettleFightInput): FightOutcome {
@@ -32,7 +32,7 @@ export function settleFight(input: SettleFightInput): FightOutcome {
   if (!Number.isInteger(run.fightIndex) || run.fightIndex < 0 || run.fightIndex >= fightCount) {
     throw new Error("fight index is outside this chapter");
   }
-  if (winner === "enemy") {
+  if (winner !== "player") {
     return { meta, run: null, chapterCleared: false };
   }
   const nextIndex = run.fightIndex + 1;

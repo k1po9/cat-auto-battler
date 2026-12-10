@@ -12,7 +12,7 @@ export const DEMO_ENEMY_ID = "demo-enemy";
 
 export const DEMO_FIGHT_COUNT = 2;
 export const FORMAL_FIGHT_COUNT = 5;
-export const FORMAL_SLOTS_PER_ROW = 2;
+export const FORMAL_SLOTS_PER_ROW = 3;
 export const DEMO_SLOTS_PER_ROW = 3;
 export const FORMAL_ROSTER_TARGET = 12;
 export const THEME_CHAPTERS_BEFORE_FREE = 3;

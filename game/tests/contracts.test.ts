@@ -5,42 +5,25 @@ import {
   DEMO_SLOTS_PER_ROW,
   FORMAL_FIGHT_COUNT,
   FORMAL_SLOTS_PER_ROW,
-  REFRESH_PRICE,
   SHOP_OFFER_SIZE,
-  addOwnedCat,
   createBoardLayout,
   createInitialRun,
   emptyMeta,
   pickWeighted,
-  purchaseCost,
-  recordPurchase,
-  selectTargetByRange,
   settleFight,
 } from "../scripts/core/contracts/index.ts";
 
-test("purchase cost is free once, then 2 gold", () => {
-  assert.equal(purchaseCost(0), 0);
-  assert.equal(purchaseCost(1), 2);
-  assert.equal(purchaseCost(4), 2);
-  assert.throws(() => purchaseCost(-1));
-  assert.throws(() => purchaseCost(1.5));
-});
-
-test("refresh price keeps the decided base and increment only", () => {
-  assert.deepEqual(REFRESH_PRICE, { base: 1, increment: 1 });
-});
-
-test("formal board is 2 by 2 and demo board is 2 by 3", () => {
-  const formal = createBoardLayout("formal-2x2");
+test("both boards expose six slots with distinct grid coordinates", () => {
+  const formal = createBoardLayout("formal-2x3");
   const demo = createBoardLayout("demo-2x3");
   assert.equal(formal.slotsPerRow, FORMAL_SLOTS_PER_ROW);
-  assert.equal(formal.slots.length, 4);
+  assert.equal(formal.slots.length, 6);
   assert.equal(demo.slotsPerRow, DEMO_SLOTS_PER_ROW);
   assert.equal(demo.slots.length, 6);
   assert.deepEqual(formal.rows, ["back", "front"]);
   assert.deepEqual(
     formal.slots.map((slot) => `${slot.row}:${slot.index}`),
-    ["back:0", "back:1", "front:0", "front:1"],
+    ["front:1", "front:0", "front:2", "back:0", "back:1", "back:2"],
   );
 });
 
@@ -55,17 +38,10 @@ test("weighted pick keeps every positive-weight cat reachable", () => {
   assert.throws(() => pickWeighted(items, 1, () => 1));
 });
 
-test("a missing attack range selects nobody", () => {
-  const actor = { id: "a", slot: { row: "back" as const, index: 0 }, side: "player" as const };
-  const target = { id: "b", slot: { row: "front" as const, index: 0 }, side: "enemy" as const };
-  assert.equal(selectTargetByRange(actor, [target], undefined), null);
-  assert.equal(selectTargetByRange(actor, [target], 1), null);
-});
-
 test("failure clears the run and keeps the unlocks", () => {
   const meta = { unlockedCatIds: ["kept"], clearedChapterIds: ["old"] };
   const run = createInitialRun("chapter");
-  run.ownedCatIds = ["owned"];
+  run.bench[0] = "owned";
   run.tempBuffs = [{ id: "buff" }];
   const outcome = settleFight({
     meta,
@@ -78,7 +54,7 @@ test("failure clears the run and keeps the unlocks", () => {
   assert.equal(outcome.run, null);
   assert.equal(outcome.chapterCleared, false);
   assert.deepEqual(outcome.meta, meta);
-  assert.deepEqual(run.ownedCatIds, ["owned"]);
+  assert.equal(run.bench[0], "owned");
 });
 
 test("a win before the last fight advances the index", () => {
@@ -110,14 +86,4 @@ test("clearing the last fight unlocks the chapter cats once", () => {
   assert.equal(outcome.chapterCleared, true);
   assert.deepEqual(outcome.meta.unlockedCatIds, ["demo-cat-a", "demo-cat-b"]);
   assert.deepEqual(outcome.meta.clearedChapterIds, ["chapter"]);
-});
-
-test("owning the same cat twice is rejected without a merge", () => {
-  const first = addOwnedCat(createInitialRun("chapter"), "demo-cat-a");
-  assert.equal(first.ok, true);
-  if (!first.ok) return;
-  const second = addOwnedCat(first.run, "demo-cat-a");
-  assert.deepEqual(second, { ok: false, reason: "duplicate-undecided" });
-  assert.equal(recordPurchase(first.run).purchaseCount, 1);
-  assert.deepEqual(first.run.ownedCatIds, ["demo-cat-a"]);
 });

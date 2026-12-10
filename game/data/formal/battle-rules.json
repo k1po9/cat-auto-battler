@@ -1,0 +1,17 @@
+{
+  "synergy": {
+    "hunt": { "atkPercent": 0.20, "markDamage": 0.25 },
+    "explore": { "speed": 2, "range": 1 },
+    "guard": { "defense": 15, "firstHitShield": 0.25, "coreReduction": 0.15 },
+    "affinity": { "hpPercent": 0.10, "healPercent": 0.05, "shieldFromHeal": 0.50 }
+  },
+  "enhancements": {
+    "teamHp": 0.10, "teamAtk": 0.08, "teamDef": 10, "openingShield": 0.08,
+    "coreHp": 0.40, "middleAtk": 0.25, "backAtk": 0.15, "backDef": 14,
+    "huntAtk": 0.18, "exploreOffense": { "speed": 2, "atkPercent": 0.14 }, "guardDef": 22, "affinityHp": 0.22,
+    "earlyOffense": { "rounds": 2, "atkPercent": 0.24 },
+    "roundHeal": { "round": 2, "hpPercent": 0.35 },
+    "lowHpShield": { "threshold": 0.50, "hpPercent": 0.10 },
+    "highestBaseAtk": 0.40
+  }
+}

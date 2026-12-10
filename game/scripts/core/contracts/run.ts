@@ -1,58 +1,41 @@
-/**
- * D-014 run shape.
- * Duplicate recruitment is U-006. This phase rejects a second copy instead of inventing a merge.
- */
-
-import type { BoardSlot } from "./board.ts";
 import type { CatId, ChapterId, SynergyId } from "./ids.ts";
 
 export interface TempBuff {
   id: string;
 }
 
-export interface Placement {
-  catId: CatId;
-  slot: BoardSlot;
+export interface OfferGroup {
+  status: "open" | "closed";
+  catIds: CatId[];
+  refreshCount: number;
 }
 
 export interface RunState {
   chapterId: ChapterId;
-  ownedCatIds: CatId[];
-  placements: Placement[];
+  board: (CatId | null)[];
+  bench: (CatId | null)[];
+  phase: "prepare" | "result";
+  gold: number;
+  shop: OfferGroup;
   selectedSynergyIds: SynergyId[];
   tempBuffs: TempBuff[];
   purchaseCount: number;
   fightIndex: number;
 }
 
-export function createInitialRun(chapterId: ChapterId): RunState {
+export function createInitialRun(chapterId: ChapterId, gold = 0): RunState {
   return {
     chapterId,
-    ownedCatIds: [],
-    placements: [],
+    board: Array<CatId | null>(6).fill(null),
+    bench: Array<CatId | null>(3).fill(null),
+    phase: "prepare",
+    gold,
+    shop: { status: "open", catIds: [], refreshCount: 0 },
     selectedSynergyIds: [],
     tempBuffs: [],
     purchaseCount: 0,
     fightIndex: 0,
   };
-}
-
-export type AddOwnedCatResult =
-  | { ok: true; run: RunState }
-  | { ok: false; reason: "duplicate-undecided" };
-
-export function addOwnedCat(run: RunState, catId: CatId): AddOwnedCatResult {
-  if (run.ownedCatIds.includes(catId)) {
-    return { ok: false, reason: "duplicate-undecided" };
-  }
-  return {
-    ok: true,
-    run: { ...run, ownedCatIds: [...run.ownedCatIds, catId] },
-  };
-}
-
-export function recordPurchase(run: RunState): RunState {
-  return { ...run, purchaseCount: run.purchaseCount + 1 };
 }
 
 export interface RunStore {

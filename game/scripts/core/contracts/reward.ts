@@ -1,8 +1,32 @@
-/** D-024 reserves temporary buffs. Kinds, numbers, and post-battle rewards are open. */
+import type { BattleRules } from "./battle.ts";
+import type { TacticalSlot } from "./board.ts";
+import type { SynergyId } from "./ids.ts";
+import type { RandomSource } from "./recruit.ts";
 
-import type { BattleRecord } from "./battle.ts";
-import type { RunState } from "./run.ts";
+export type EnhancementId = keyof BattleRules["enhancements"];
+
+export type EnhancementDefinition = { id: EnhancementId; name: string } & (
+  | { category: "general" | "tactical" }
+  | { category: "position"; depth: number }
+  | { category: "synergy"; tag: SynergyId }
+);
+
+export interface RewardConfig {
+  victoryGold: number;
+  enhancements: readonly EnhancementDefinition[];
+}
+
+export interface RewardContext {
+  deployed: readonly { slot: TacticalSlot; tags: readonly string[] }[];
+  acquiredIds: readonly string[];
+  random: RandomSource;
+}
+
+export interface VictoryReward {
+  gold: number;
+  choices: readonly EnhancementDefinition[];
+}
 
 export interface RewardPolicy {
-  apply(record: BattleRecord, run: RunState): RunState;
+  victory(context: RewardContext): VictoryReward;
 }

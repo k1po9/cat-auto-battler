@@ -3,7 +3,14 @@
 import type { RunState, RunStore } from "../contracts/index.ts";
 
 function copyRun(state: RunState): RunState {
-  return structuredClone(state);
+  return {
+    ...state,
+    board: [...state.board],
+    bench: [...state.bench],
+    shop: { ...state.shop, catIds: [...state.shop.catIds] },
+    selectedSynergyIds: [...state.selectedSynergyIds],
+    tempBuffs: state.tempBuffs.map((buff) => ({ ...buff })),
+  };
 }
 
 export function createRunStore(initial?: RunState | null): RunStore {

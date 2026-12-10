@@ -1,32 +1,40 @@
-/** D-015. Formal board is 2×2. Demo board is 2×3 and stays in demo data. */
-
 import { DEMO_SLOTS_PER_ROW, FORMAL_SLOTS_PER_ROW } from "./ids.ts";
 
 export type RowId = "back" | "front";
-export type BoardKind = "formal-2x2" | "demo-2x3";
+export type BoardKind = "formal-2x3" | "demo-2x3";
 
 export interface BoardSlot {
   row: RowId;
   index: number;
 }
 
+export interface TacticalSlot extends BoardSlot {
+  id: number;
+  rangeRequired: number;
+}
+
 export interface BoardLayout {
   id: BoardKind;
   rows: readonly RowId[];
   slotsPerRow: number;
-  slots: readonly BoardSlot[];
+  slots: readonly TacticalSlot[];
 }
 
 export function createBoardLayout(kind: BoardKind): BoardLayout {
-  const slotsPerRow = kind === "formal-2x2" ? FORMAL_SLOTS_PER_ROW : DEMO_SLOTS_PER_ROW;
-  const rows = ["back", "front"] as const;
-  const slots: BoardSlot[] = [];
-  for (const row of rows) {
-    for (let index = 0; index < slotsPerRow; index += 1) {
-      slots.push({ row, index });
-    }
-  }
-  return { id: kind, rows: [...rows], slotsPerRow, slots };
+  const [core, left, right, ...back] = [
+    { id: 0, row: "front", index: 1, rangeRequired: 1 },
+    { id: 1, row: "front", index: 0, rangeRequired: 2 },
+    { id: 2, row: "front", index: 2, rangeRequired: 2 },
+    { id: 3, row: "back", index: 0, rangeRequired: 3 },
+    { id: 4, row: "back", index: 1, rangeRequired: 3 },
+    { id: 5, row: "back", index: 2, rangeRequired: 3 },
+  ] satisfies TacticalSlot[];
+  return {
+    id: kind,
+    rows: ["back", "front"],
+    slotsPerRow: kind === "formal-2x3" ? FORMAL_SLOTS_PER_ROW : DEMO_SLOTS_PER_ROW,
+    slots: kind === "formal-2x3" ? [core, left, right, ...back] : [...back, left, core, right],
+  };
 }
 
 export function sameSlot(left: BoardSlot, right: BoardSlot): boolean {

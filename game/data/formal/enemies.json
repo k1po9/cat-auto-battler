@@ -1,5 +1,37 @@
 {
-  "placeholder": false,
-  "note": "首版使用固定配置。五场各自的敌人还没定，所以这里是空表。",
-  "setups": []
+  "archetypes": [
+    {
+      "id": "guard",
+      "name": "老鼠侍卫",
+      "role": "前排护卫",
+      "stats": { "maxHp": 120, "atk": 13, "def": 11, "spd": 8, "range": 1 }
+    },
+    { "id": "thug", "name": "老鼠恶徒", "role": "近战打手", "stats": { "maxHp": 100, "atk": 18, "def": 7, "spd": 10, "range": 2 } },
+    { "id": "sling", "name": "老鼠投石手", "role": "后排火力", "basicTargeting": "back-first", "stats": { "maxHp": 82, "atk": 16, "def": 5, "spd": 11, "range": 3 } },
+    { "id": "medic", "name": "老鼠医师", "role": "治疗支援", "activeSkillId": "medic.heal", "stats": { "maxHp": 92, "atk": 11, "def": 6, "spd": 9, "range": 3 } },
+    { "id": "elite", "name": "老鼠侍卫长", "role": "精英护卫", "passiveSkillId": "elite.opening_shield", "stats": { "maxHp": 150, "atk": 14, "def": 13, "spd": 8, "range": 1 } },
+    { "id": "king", "name": "老鼠国王", "role": "首领", "activeSkillId": "king.heavy_strike", "stats": { "maxHp": 200, "atk": 20, "def": 12, "spd": 9, "range": 2 } }
+  ],
+  "setups": [
+    { "chapterId": "chapter-1", "fightIndex": 0, "kind": "normal", "hpMultiplier": 1.00, "atkMultiplier": 1.00, "units": [{ "id": "guard", "slotId": 0 }] },
+    { "chapterId": "chapter-1", "fightIndex": 1, "kind": "normal", "hpMultiplier": 1.10, "atkMultiplier": 1.10, "units": [{ "id": "guard", "slotId": 0 }, { "id": "thug", "slotId": 1 }] },
+    { "chapterId": "chapter-1", "fightIndex": 2, "kind": "normal", "hpMultiplier": 1.15, "atkMultiplier": 1.25, "units": [{ "id": "guard", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "sling", "slotId": 2 }] },
+    { "chapterId": "chapter-1", "fightIndex": 3, "kind": "elite", "hpMultiplier": 1.28, "atkMultiplier": 1.60, "units": [{ "id": "elite", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "medic", "slotId": 2 }, { "id": "sling", "slotId": 3 }] },
+    { "chapterId": "chapter-1", "fightIndex": 4, "kind": "boss", "hpMultiplier": 1.55, "atkMultiplier": 1.90, "units": [{ "id": "king", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "medic", "slotId": 2 }, { "id": "sling", "slotId": 3 }] },
+    { "chapterId": "chapter-2", "fightIndex": 0, "kind": "normal", "hpMultiplier": 1.06, "atkMultiplier": 1.04, "units": [{ "id": "guard", "slotId": 0 }] },
+    { "chapterId": "chapter-2", "fightIndex": 1, "kind": "normal", "hpMultiplier": 1.15, "atkMultiplier": 1.15, "units": [{ "id": "guard", "slotId": 0 }, { "id": "thug", "slotId": 1 }] },
+    { "chapterId": "chapter-2", "fightIndex": 2, "kind": "normal", "hpMultiplier": 1.25, "atkMultiplier": 1.40, "units": [{ "id": "guard", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "sling", "slotId": 2 }] },
+    { "chapterId": "chapter-2", "fightIndex": 3, "kind": "elite", "hpMultiplier": 1.53, "atkMultiplier": 2.30, "units": [{ "id": "elite", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "sling", "slotId": 2 }] },
+    { "chapterId": "chapter-2", "fightIndex": 4, "kind": "boss", "hpMultiplier": 1.85, "atkMultiplier": 2.65, "units": [{ "id": "king", "slotId": 0 }, { "id": "sling", "slotId": 1 }, { "id": "medic", "slotId": 2 }] },
+    { "chapterId": "chapter-3", "fightIndex": 0, "kind": "normal", "hpMultiplier": 1.12, "atkMultiplier": 1.08, "units": [{ "id": "guard", "slotId": 0 }] },
+    { "chapterId": "chapter-3", "fightIndex": 1, "kind": "normal", "hpMultiplier": 1.20, "atkMultiplier": 1.20, "units": [{ "id": "guard", "slotId": 0 }, { "id": "thug", "slotId": 1 }] },
+    { "chapterId": "chapter-3", "fightIndex": 2, "kind": "normal", "hpMultiplier": 1.22, "atkMultiplier": 1.35, "units": [{ "id": "guard", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "sling", "slotId": 2 }] },
+    { "chapterId": "chapter-3", "fightIndex": 3, "kind": "elite", "hpMultiplier": 1.38, "atkMultiplier": 1.65, "units": [{ "id": "elite", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "medic", "slotId": 2 }, { "id": "sling", "slotId": 3 }] },
+    { "chapterId": "chapter-3", "fightIndex": 4, "kind": "boss", "hpMultiplier": 1.60, "atkMultiplier": 2.37, "units": [{ "id": "king", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "medic", "slotId": 2 }, { "id": "sling", "slotId": 3 }] },
+    { "chapterId": "chapter-4", "fightIndex": 0, "kind": "normal", "hpMultiplier": 1.12, "atkMultiplier": 1.08, "units": [{ "id": "guard", "slotId": 0 }] },
+    { "chapterId": "chapter-4", "fightIndex": 1, "kind": "normal", "hpMultiplier": 1.22, "atkMultiplier": 1.25, "units": [{ "id": "guard", "slotId": 0 }, { "id": "thug", "slotId": 1 }] },
+    { "chapterId": "chapter-4", "fightIndex": 2, "kind": "normal", "hpMultiplier": 1.25, "atkMultiplier": 1.38, "units": [{ "id": "guard", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "sling", "slotId": 2 }] },
+    { "chapterId": "chapter-4", "fightIndex": 3, "kind": "elite", "hpMultiplier": 1.40, "atkMultiplier": 1.70, "units": [{ "id": "elite", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "medic", "slotId": 2 }, { "id": "sling", "slotId": 3 }] },
+    { "chapterId": "chapter-4", "fightIndex": 4, "kind": "boss", "hpMultiplier": 1.65, "atkMultiplier": 2.34, "units": [{ "id": "king", "slotId": 0 }, { "id": "thug", "slotId": 1 }, { "id": "medic", "slotId": 2 }, { "id": "sling", "slotId": 3 }] }
+  ]
 }

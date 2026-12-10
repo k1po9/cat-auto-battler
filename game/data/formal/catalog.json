@@ -1,6 +1,38 @@
 {
-  "placeholder": false,
-  "note": "正式名册未定。这里不填 12 只猫，也不填章节分配。",
-  "cats": [],
-  "chapters": []
+  "configVersion": "V1.0-RC1",
+  "cats": [
+    { "id": "lihua", "name": "狸花猫", "tags": ["hunt"], "rarity": "common", "activeSkillId": "lihua.crouch_pounce", "stats": { "maxHp": 108, "atk": 18, "def": 9, "spd": 11, "range": 1 } },
+    { "id": "orange", "name": "橘猫", "tags": ["guard", "hunt"], "rarity": "common", "activeSkillId": "orange.stretch", "stats": { "maxHp": 110, "atk": 16, "def": 12, "spd": 8, "range": 1 } },
+    {
+      "id": "american",
+      "name": "美国短毛猫",
+      "tags": ["hunt", "explore"],
+      "rarity": "common",
+      "stats": { "maxHp": 106, "atk": 19, "def": 8, "spd": 10, "range": 2 },
+      "activeSkillId": "american.bullseye"
+    },
+    { "id": "russian", "name": "俄罗斯蓝猫", "tags": ["explore", "affinity"], "rarity": "common", "activeSkillId": "russian.stare", "passiveSkillId": "russian.paws", "stats": { "maxHp": 92, "atk": 15, "def": 6, "spd": 10, "range": 3 } },
+    { "id": "siamese", "name": "暹罗猫", "tags": ["explore", "affinity"], "rarity": "rare", "activeSkillId": "siamese.neck", "stats": { "maxHp": 90, "atk": 14, "def": 5, "spd": 12, "range": 2 } },
+    { "id": "bengal", "name": "孟加拉猫", "tags": ["hunt", "guard"], "rarity": "precious", "activeSkillId": "bengal.spot_leap", "passiveSkillId": "bengal.perch", "stats": { "maxHp": 90, "atk": 22, "def": 6, "spd": 11, "range": 2 } },
+    { "id": "sphynx", "name": "斯芬克斯猫", "tags": ["affinity"], "rarity": "rare", "activeSkillId": "sphynx.cling", "stats": { "maxHp": 110, "atk": 16, "def": 8, "spd": 12, "range": 3 } },
+    { "id": "fold", "name": "苏格兰折耳猫", "tags": ["affinity"], "rarity": "common", "activeSkillId": "fold.beside", "stats": { "maxHp": 102, "atk": 12, "def": 8, "spd": 9, "range": 1 } },
+    { "id": "british", "name": "英国短毛猫", "tags": ["guard"], "rarity": "common", "activeSkillId": "british.shoulder", "stats": { "maxHp": 128, "atk": 15, "def": 16, "spd": 8, "range": 1 } },
+    { "id": "siberian", "name": "西伯利亚猫", "tags": ["guard"], "rarity": "precious", "activeSkillId": "siberian.ruff", "stats": { "maxHp": 130, "atk": 16, "def": 11, "spd": 9, "range": 2 } },
+    { "id": "tuxedo", "name": "奶牛猫", "tags": ["explore"], "rarity": "rare", "activeSkillId": "tuxedo.peek", "stats": { "maxHp": 90, "atk": 16, "def": 6, "spd": 12, "range": 1 } },
+    { "id": "norwegian", "name": "挪威森林猫", "tags": ["explore"], "rarity": "common", "activeSkillId": "norwegian.rise", "stats": { "maxHp": 122, "atk": 19, "def": 10, "spd": 9, "range": 2 } }
+  ],
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "kind": "theme",
+      "mainSynergyId": "hunt",
+      "auxiliarySynergyId": "affinity",
+      "catIds": ["lihua", "orange", "american", "russian", "siamese", "bengal", "sphynx", "fold"],
+      "giftCatId": "american",
+      "fightCount": 5
+    },
+    { "id": "chapter-2", "kind": "theme", "mainSynergyId": "guard", "auxiliarySynergyId": "explore", "catIds": ["british", "siberian"], "giftCatId": "siberian", "fightCount": 5 },
+    { "id": "chapter-3", "kind": "theme", "mainSynergyId": "explore", "auxiliarySynergyId": "affinity", "catIds": ["tuxedo", "norwegian"], "giftCatId": "tuxedo", "fightCount": 5 },
+    { "id": "chapter-4", "kind": "free", "catIds": [], "giftCatId": "russian", "fightCount": 5 }
+  ]
 }
