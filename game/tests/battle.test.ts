@@ -175,6 +175,11 @@ test("explore prioritizes the farthest target for basic attacks even after a ran
   assert.equal(record.initial[0].stats.spd, 14);
   assert.equal(record.initial[0].stats.range, 3);
   assert.equal(record.events.find((event) => event.type === "attack")?.targetId, "enemy:3");
+  assert.deepEqual(record.events.find((event) => event.type === "attack")?.synergyTriggers, ["explore"]);
+  const oneFoe = fixedFight([cat("siamese")], [unit("core", 100, 0, 1)], {
+    synergies: [{ synergyId: "explore", tier: 4 }],
+  });
+  assert.equal(oneFoe.events.find((event) => event.type === "attack")?.synergyTriggers, undefined);
   const sniper = fixedFight([cat("american")], ["core", "middle", "right", "back"].map((id) => unit(id, 100, 0, 1)), {
     synergies: [{ synergyId: "explore", tier: 4 }],
   });
@@ -211,6 +216,7 @@ test("hunt transfers a first-hit kill, excludes its marker, and retains its tier
     actorId.startsWith("player") && targetId === "enemy:1",
   );
   assert.deepEqual(hits.slice(0, 2).map(({ actorId, amount }) => [actorId, amount]), [["player:1", 30], ["player:0", 24]]);
+  assert.deepEqual(hits.slice(0, 2).map(({ synergyTriggers }) => synergyTriggers), [["hunt"], undefined]);
   const death = record.events.find((event) => event.type === "death" && event.unitId === "player:0");
   assert.ok(death && record.events.some((event) => event.type === "damage" && event.sequence > death.sequence &&
     event.actorId === "player:1" && event.targetId === "enemy:2" && event.amount === 30));
@@ -245,6 +251,7 @@ test("guard protects other allies only while the deployed core lives", () => {
   assert.deepEqual(hits.slice(0, 3).map(({ targetId, amount }) => [targetId, amount]), [
     ["player:1", 17], ["player:0", 10], ["player:1", 20],
   ]);
+  assert.deepEqual(hits.slice(0, 3).map(({ synergyTriggers }) => synergyTriggers), [["guard"], undefined, undefined]);
 });
 
 test("range buffs reopen targeting, and additive attack modifiers expire at round end", () => {

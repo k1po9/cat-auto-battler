@@ -69,7 +69,7 @@ export type {
 
 export type { FormationCommand, FormationFailure, FormationResult, FormationSlot, PlaceUnit } from "./formation.ts";
 
-export type { SynergyDefinition, SynergyEffect, SynergyTable } from "./synergy.ts";
+export type { SynergyDefinition, SynergyEffect, SynergyProgress, SynergyTable } from "./synergy.ts";
 
 export type { EnhancementDefinition, EnhancementId, RewardConfig, RewardPolicy } from "./reward.ts";
 

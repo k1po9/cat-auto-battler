@@ -1,9 +1,11 @@
-import { BlockInputEvents, Button, Color, Graphics, Node, UITransform } from "cc";
+import { BlockInputEvents, Button, Color, Graphics, Label, Node, UITransform } from "cc";
 import type { FightResult } from "../../generated/core/contracts/index.js";
+import type { SkillHighlight } from "../../generated/replay/index.js";
 import type { GameAssets } from "../BattleAssets";
+import { battleNumber } from "../replay/UnitView";
 import { chapterOrdinal } from "./ChapterLabels";
 import { enhancementText } from "./EnhancementText";
-import { button, clickTarget, fitPortrait, image, INK, leftText, LIGHT, text, uiNode } from "./Nodes";
+import { BATTLE_BUTTON_HIT_HEIGHT, button, clickTarget, fitPortrait, image, INK, leftText, LIGHT, text, uiNode } from "./Nodes";
 
 interface ResultActions {
   choose(id: string): void;
@@ -14,7 +16,18 @@ interface ResultActions {
   report(): void;
 }
 
-export function drawResult(root: Node, assets: GameAssets, result: FightResult, actions: ResultActions): void {
+function highlightText({ actorName, targetName, skillName, kind, amount }: SkillHighlight): string {
+  const value = amount === undefined ? "" : battleNumber(amount);
+  switch (kind) {
+    case "absorb": return `${actorName}替${targetName}共挡下 ${value} 点伤害`;
+    case "shield": return `${actorName}为${targetName}提供了 ${value} 点护盾`;
+    case "heal": return `${actorName}为${targetName}回复了 ${value} 点生命`;
+    case "damage": return `${actorName}用「${skillName}」对${targetName}造成 ${value} 点伤害`;
+    case "cast": return `${actorName}发动了「${skillName}」`;
+  }
+}
+
+export function drawResult(root: Node, assets: GameAssets, result: FightResult, actions: ResultActions, highlight?: SkillHighlight): void {
   root.addComponent(UITransform).setContentSize(720, 1280);
   root.addComponent(BlockInputEvents);
   const dim = root.addComponent(Graphics);
@@ -32,9 +45,13 @@ export function drawResult(root: Node, assets: GameAssets, result: FightResult, 
   const banner = cleared ? "clear" : won ? "victory" : "defeat";
   image(panel, "ResultBanner", assets.sprites.get(`ui/result/${banner}`), 0, 265, 604, 92);
   text(panel, "ResultTitle", title, 0, 268, 39, LIGHT);
+  if (highlight) {
+    const line = leftText(panel, "BattleHighlight", highlightText(highlight), -290, 206, 580, 25, INK);
+    line.horizontalAlign = Label.HorizontalAlign.CENTER;
+  }
 
-  function action(name: string, label: string, x: number, y: number, run: () => void, primary = false, width = 212): void {
-    const control = button(panel, assets, name, label, x, y, primary ? "primary" : "secondary", width, 53).control;
+  function action(name: string, label: string, x: number, y: number, run: () => void, primary = false, width = 212, hitHeight = 53): void {
+    const control = button(panel, assets, name, label, x, y, primary ? "primary" : "secondary", width, 53, hitHeight).control;
     control.node.on(Button.EventType.CLICK, run);
   }
 
@@ -77,6 +94,6 @@ export function drawResult(root: Node, assets: GameAssets, result: FightResult, 
     action("RetryChapter", "重新挑战", 0, -115, actions.retry, true, 330);
     action("BackToChapters", "返回章节选择", 0, -198, actions.chapters, false, 278);
   }
-  action("ReplayFight", "重播", -125, -306, actions.replay);
-  action("ShowReport", "战报", 125, -306, actions.report);
+  action("ReplayFight", "重播", -125, -306, actions.replay, false, 212, BATTLE_BUTTON_HIT_HEIGHT);
+  action("ShowReport", "战报", 125, -306, actions.report, false, 212, BATTLE_BUTTON_HIT_HEIGHT);
 }

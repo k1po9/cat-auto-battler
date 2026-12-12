@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node tools/run-tests.mjs",
     "test:ready": "node tools/run-tests.mjs --ready",
+    "test:web:first-fight": "node tools/test-web-first-fight.mjs",
     "check-imports": "node tools/check-imports.mjs",
     "typecheck": "tsc --noEmit",
     "play:local": "node tools/serve-local.mjs",
@@ -13,6 +14,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
+    "playwright-core": "1.62.1",
     "typescript": "^5.9.3"
   }
 }

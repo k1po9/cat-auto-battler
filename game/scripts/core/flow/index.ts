@@ -138,6 +138,12 @@ export function createChapterFlow<Record extends BattleRecord>(deps: ChapterFlow
       const run = requireRun();
       return { run, shop: deps.recruit.inspect(context(run)), canFight: run.phase === "prepare" && run.board.some(Boolean) };
     },
+    previewSynergies(placement) {
+      const run = requireRun();
+      const placed = placement ? deps.place(run, placement) : undefined;
+      const board = placed?.ok ? placed.run.board : run.board;
+      return deps.synergy.progress(board.flatMap((id) => id === null ? [] : [deps.catalog.getCat(id)?.tags ?? []]));
+    },
     previewEnemies() {
       const run = requireRun();
       return deps.enemies.get(run.chapterId, run.fightIndex);

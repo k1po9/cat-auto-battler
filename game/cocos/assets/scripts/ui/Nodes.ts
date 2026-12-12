@@ -3,6 +3,7 @@ import type { GameAssets } from "../BattleAssets";
 
 export const LIGHT = new Color(255, 242, 207);
 export const INK = new Color(65, 42, 25);
+export const BATTLE_BUTTON_HIT_HEIGHT = 100;
 
 export function uiNode(parent: Node, name: string, x: number, y: number): Node {
   const node = new Node(name);
@@ -47,16 +48,19 @@ export function clickTarget(node: Node, click: () => void): Button {
 }
 
 export function button(parent: Node, assets: GameAssets, name: string, label: string, x: number, y: number,
-  style: "primary" | "secondary", width = 208, height = 60) {
+  style: "primary" | "secondary", width = 208, height = 60, hitHeight = height) {
   const normal = assets.sprites.get(`ui/${style}/normal`);
-  const face = image(parent, name, normal, x, y, width, height);
-  const control = face.node.addComponent(Button);
+  const hitArea = hitHeight > height ? uiNode(parent, name, x, y) : undefined;
+  hitArea?.addComponent(UITransform).setContentSize(width, hitHeight);
+  const face = hitArea ? image(hitArea, "Face", normal, 0, 0, width, height) : image(parent, name, normal, x, y, width, height);
+  const node = hitArea ?? face.node;
+  const control = node.addComponent(Button);
   control.target = face.node;
   control.transition = Button.Transition.SPRITE;
   control.normalSprite = normal;
   control.pressedSprite = assets.sprites.get(`ui/${style}/pressed`);
   control.disabledSprite = assets.sprites.get(`ui/${style}/disabled`);
-  const caption = text(face.node, "Caption", label, 0, 0, 24, style === "primary" ? LIGHT : INK);
+  const caption = text(node, "Caption", label, 0, 0, 24, style === "primary" ? LIGHT : INK);
   return { control, caption };
 }
 

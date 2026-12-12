@@ -38,7 +38,13 @@ export function createStrike({ units, tiers, enhancements, rules, emit }: Battle
     const remaining = absorbDamage(target, damage, emit);
     const amount = Math.min(target.hp, remaining);
     target.hp -= amount;
-    emit({ type: "damage", actorId: actor.id, targetId: target.id, skillId, hit, amount, absorbed: damage - remaining, hpAfter: target.hp });
+    const synergyTriggers: string[] = [];
+    if (bonus > 0) synergyTriggers.push("hunt");
+    if (reduction > 0) synergyTriggers.push("guard");
+    emit({
+      type: "damage", actorId: actor.id, targetId: target.id, skillId, hit, amount, absorbed: damage - remaining, hpAfter: target.hp,
+      ...(synergyTriggers.length ? { synergyTriggers } : {}),
+    });
 
     if (target.hp === 0) {
       target.alive = false;

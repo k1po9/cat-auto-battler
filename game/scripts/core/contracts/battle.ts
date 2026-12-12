@@ -1,4 +1,5 @@
 import type { BoardLayout, BoardSlot, TacticalSlot } from "./board.ts";
+import type { SynergyId } from "./ids.ts";
 import type { SynergyEffect } from "./synergy.ts";
 
 export type Side = "player" | "enemy";
@@ -105,8 +106,9 @@ export type BattleEventDetail =
   | { type: "start" | "round-start" | "round-end" }
   | { type: "action-start"; actorId: string }
   | { type: "skill"; actorId: string; targetId: string; skillId: string; skillName: string; attacking: boolean }
-  | { type: "attack"; actorId: string; targetId: string }
-  | { type: "damage"; actorId: string; targetId: string; skillId?: string; hit: number; amount: number; absorbed: number; hpAfter: number }
+  | { type: "attack"; actorId: string; targetId: string; synergyTriggers?: readonly SynergyId[] }
+  | { type: "damage"; actorId: string; targetId: string; skillId?: string; hit: number; amount: number; absorbed: number; hpAfter: number;
+      synergyTriggers?: readonly SynergyId[] }
   | { type: "shield"; targetId: string; source: BattleEffectSource; change: "gain" | "refresh" | "expire"; amount: number; shieldAfter: number }
   | { type: "absorb"; targetId: string; source: BattleEffectSource; amount: number; shieldAfter: number }
   | { type: "heal"; actorId?: string; targetId: string; source: BattleEffectSource; amount: number; hpAfter: number }

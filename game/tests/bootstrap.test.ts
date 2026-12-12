@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createDemoApp, createFormalApp } from "../scripts/core/bootstrap.ts";
 import { readData, readFormalData as formalData } from "./fixtures.ts";
-import { ReplayPlayer } from "../scripts/replay/index.ts";
+import { firstSkillHighlight, ReplayPlayer } from "../scripts/replay/index.ts";
 
 test("demo app can recruit from the placeholder chapter", () => {
   const app = createDemoApp(readData("demo/catalog"), readData("demo/enemies"));
@@ -107,6 +107,67 @@ test("a full bench requires deployment and a full roster allows a paid replaceme
   assert.deepEqual(app.preparation().run.board, beforeBenchSwap.board);
 });
 
+test("formation synergy preview counts only the proposed deployed cats and matches the locked battle tiers", () => {
+  const app = createFormalApp(formalData(), { profile: "trial", random: () => 0.76 });
+  app.start("chapter-1");
+  assert.equal(app.take("sphynx").ok, true);
+  const deploy = { from: { zone: "bench", slotId: 0 }, to: { zone: "board", slotId: 4 } } as const;
+  const affinity = (command?: typeof deploy) => app.previewSynergies(command).find(({ synergyId }) => synergyId === "affinity");
+  assert.deepEqual(affinity(), { synergyId: "affinity", count: 0, tier: null, nextTier: 2 });
+  assert.deepEqual(affinity(deploy), { synergyId: "affinity", count: 1, tier: null, nextTier: 2 });
+  assert.deepEqual(app.preparation().run.bench, ["sphynx", null, null]);
+  assert.ok(app.place(deploy).ok);
+  assert.equal(affinity()?.count, 1);
+  const swap = { from: { zone: "board", slotId: 4 }, to: { zone: "board", slotId: 0 } } as const;
+  assert.deepEqual(app.previewSynergies(swap), app.previewSynergies());
+
+  assert.ok(app.refresh().ok);
+  const second = app.offer().find((id) => id === "siamese" || id === "russian" || id === "fold");
+  assert.ok(second && app.take(second).ok);
+  const next = { from: deploy.from, to: { zone: "board", slotId: 5 } } as const;
+  const forecast = app.previewSynergies(next);
+  assert.deepEqual(forecast.find(({ synergyId }) => synergyId === "affinity"),
+    { synergyId: "affinity", count: 2, tier: 2, nextTier: 3 });
+  assert.ok(app.place(next).ok);
+  assert.deepEqual(app.fight().record.synergies,
+    forecast.flatMap(({ synergyId, tier }) => tier ? [{ synergyId, tier }] : []));
+});
+
+test("the opening Sphynx highlight credits actual absorption to the caster and American shorthair", () => {
+  const app = createFormalApp(formalData(), { profile: "trial", random: () => 0.76 });
+  app.start("chapter-1");
+  assert.ok(app.take("sphynx").ok);
+  assert.ok(app.place({ from: { zone: "bench", slotId: 0 }, to: { zone: "board", slotId: 4 } }).ok);
+  const { record } = app.fight();
+  const sphynx = record.initial.find(({ definitionId }) => definitionId === "sphynx");
+  assert.ok(sphynx);
+  assert.equal(record.roundCount, 4);
+  assert.deepEqual(record.synergies, []);
+  assert.deepEqual(record.events.flatMap((event) => event.type === "absorb" && event.source.actorId === sphynx.id
+    ? [[event.round, event.amount]] : []), [[2, 12], [3, 6]]);
+  const skills = new Map([[sphynx.id, "sphynx.cling"]]);
+  assert.deepEqual(firstSkillHighlight(record, skills), {
+    actorName: "斯芬克斯猫", skillName: "贴上来", targetName: "美国短毛猫", kind: "absorb", amount: 18,
+  });
+  const noLastBlock = { ...record, events: record.events.filter((event) => event.type !== "absorb" || event.round !== 3) };
+  assert.equal(firstSkillHighlight(noLastBlock, skills)?.amount, 12);
+  assert.equal(firstSkillHighlight(record, new Map()), undefined);
+});
+
+test("the first recruit keeps the result highlight when a later recruit acts first", () => {
+  const app = createFormalApp(formalData(), { profile: "trial", random: () => 0.76 });
+  app.start("chapter-1");
+  assert.ok(app.take("sphynx").ok);
+  assert.ok(app.place({ from: { zone: "bench", slotId: 0 }, to: { zone: "board", slotId: 4 } }).ok);
+  assert.ok(app.refresh().ok);
+  assert.ok(app.take("siamese").ok);
+  assert.ok(app.place({ from: { zone: "bench", slotId: 0 }, to: { zone: "board", slotId: 5 } }).ok);
+  const { record } = app.fight();
+  const skills = new Map([["player:4", "sphynx.cling"], ["player:5", "siamese.neck"]]);
+  assert.ok(record.events.some((event) => event.type === "skill" && event.skillId === "siamese.neck" && event.round === 1));
+  assert.equal(firstSkillHighlight(record, skills)?.actorName, "斯芬克斯猫");
+});
+
 test("replay, skip, and replay again consume the same recorded result", () => {
   const { record } = firstBattle();
   const played: number[] = [];
@@ -133,6 +194,39 @@ test("replay, skip, and replay again consume the same recorded result", () => {
   assert.equal(replay.playing, false);
   assert.deepEqual(played, record.events.map(({ sequence }) => sequence));
   assert.deepEqual(terminal, [[34, 0], [34, 0]]);
+});
+
+test("a terminal hold begins after the end event is presented even on a long frame", () => {
+  const { record } = firstBattle();
+  const phases: string[] = [];
+  const results: (typeof record)[] = [];
+  const replay = new ReplayPlayer(record, {
+    initial: () => { phases.length = 0; },
+    event(event) {
+      if (event.type !== "end") return 0.05;
+      phases.push("board");
+      return { holdAfterEvent: 0.22 };
+    },
+    final(result) {
+      phases.push("result");
+      results.push(result);
+    },
+  });
+
+  replay.play();
+  replay.tick(30);
+  assert.deepEqual(phases, ["board"]);
+  assert.equal(replay.playing, true);
+  replay.tick(0.15);
+  assert.deepEqual(phases, ["board"]);
+  replay.tick(0.08);
+  assert.deepEqual(phases, ["board", "result"]);
+
+  replay.play();
+  replay.tick(30);
+  replay.skip();
+  assert.deepEqual(phases, ["board", "result"]);
+  assert.deepEqual(results, [record, record]);
 });
 
 test("replay and skip use the same terminal snapshot with active shields and a mid-round kill", () => {

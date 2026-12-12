@@ -17,5 +17,11 @@
     "players": ["bengal", "american", "fold", "lihua", "russian", "sphynx"],
     "enemies": [{ "id": "elite" }, { "id": "king" }, { "id": "medic" }, { "id": "sling" }],
     "enhancements": ["openingShield", "lowHpShield", "roundHeal"]
+  },
+  {
+    "id": "report-limit",
+    "name": "战报 · 25 回合",
+    "players": ["american"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 9999, "atk": 1 } }]
   }
 ]

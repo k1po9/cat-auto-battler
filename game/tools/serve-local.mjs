@@ -5,18 +5,12 @@ import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../cocos/build/web-mobile", import.meta.url));
-const port = 41736;
 const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
   ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".wasm": "application/wasm",
 };
 
-if (!(await stat(resolve(root, "index.html")).catch(() => null))?.isFile()) {
-  console.error("先在 Cocos Creator 中构建 Web Mobile，输出到 cocos/build/web-mobile。");
-  process.exit(1);
-}
-
-const server = createServer(async (request, response) => {
+async function serveBuild(request, response) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.writeHead(405, { Allow: "GET, HEAD" }).end();
     return;
@@ -45,9 +39,30 @@ const server = createServer(async (request, response) => {
   });
   if (request.method === "HEAD") response.end();
   else createReadStream(file).on("error", (error) => response.destroy(error)).pipe(response);
-});
-server.on("error", (error) => {
-  console.error(error.message);
-  process.exitCode = 1;
-});
-server.listen(port, "127.0.0.1", () => console.log(`本地试玩 http://127.0.0.1:${port}/`));
+}
+
+export async function startLocalServer(port = 41736) {
+  if (!(await stat(resolve(root, "index.html")).catch(() => null))?.isFile()) {
+    throw new Error("先在 Cocos Creator 中构建 Web Mobile，输出到 cocos/build/web-mobile。");
+  }
+
+  const server = createServer(serveBuild);
+  await new Promise((ready, reject) => {
+    server.once("error", reject);
+    server.listen(port, "127.0.0.1", () => {
+      server.off("error", reject);
+      ready();
+    });
+  });
+  return server;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const server = await startLocalServer();
+    console.log(`本地试玩 http://127.0.0.1:${server.address().port}/`);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

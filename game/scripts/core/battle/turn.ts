@@ -103,10 +103,13 @@ export function createTurnBattleResolver(data: TurnBattleData): BattleResolver<T
           emit({ type: "action-start", actorId: actor.id });
           actionPassive(actor, round, emit);
           if (!activeSkill(actor, units, round, strike, emit)) {
-            const backFirst = actor.definition.basicTargeting === "back-first" || (exploreBackFirst && hasTag(actor, "explore"));
-            const target = selectTarget(actor, units, backFirst);
+            const naturallyBackFirst = actor.definition.basicTargeting === "back-first";
+            const explores = exploreBackFirst && hasTag(actor, "explore");
+            const target = selectTarget(actor, units, naturallyBackFirst || explores);
             if (target) {
-              emit({ type: "attack", actorId: actor.id, targetId: target.id });
+              const redirected = explores && !naturallyBackFirst && target !== selectTarget(actor, units);
+              emit({ type: "attack", actorId: actor.id, targetId: target.id,
+                ...(redirected ? { synergyTriggers: ["explore"] } : {}) });
               strike(actor, target, 1);
             }
           }

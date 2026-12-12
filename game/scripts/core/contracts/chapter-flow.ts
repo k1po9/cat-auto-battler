@@ -11,7 +11,7 @@ import type { RandomSource, RecruitPolicy, RefreshFailure, ShopResult, ShopView,
 import type { EnhancementDefinition, RewardPolicy } from "./reward.ts";
 import type { RunState, RunStore } from "./run.ts";
 import type { FightOutcome } from "./settle.ts";
-import type { SynergyTable } from "./synergy.ts";
+import type { SynergyProgress, SynergyTable } from "./synergy.ts";
 
 export interface ChapterFlowDeps<Record extends BattleRecord = BattleRecord> {
   catalog: ContentCatalog;
@@ -64,6 +64,7 @@ export interface ChapterFlow<Record extends BattleRecord = BattleRecord> {
   chooseEnhancement(fightId: number, id: string): ShopResult<"result-unavailable" | "not-offered">;
   preparation(): PreparationState;
   previewEnemies(): EnemySetup | null;
+  previewSynergies(placement?: FormationCommand): SynergyProgress[];
   offer(): CatId[];
   refresh(): ShopResult<RefreshFailure>;
   take(catId: CatId, replaceCatId?: CatId): TakeResult;
