@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>狸花猫 · 普攻前后对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6eb;color:#462d23;font:16px/1.6 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:4vh 4vw}h1{font-size:clamp(24px,4vw,36px);margin:6px 0}
+p,small{color:#795d4e}button{border:1px solid #c7af93;border-radius:20px;padding:7px 16px;font:inherit;color:inherit;background:#fffaf0;cursor:pointer}
+button[aria-pressed=true],#play{background:#513529;color:white}nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+article{border:1px solid #e1d1b5;border-radius:16px;background:#fffcf5;overflow:hidden}
+header,aside{display:flex;justify-content:space-between;padding:12px 16px;gap:8px}
+.stage{position:relative;aspect-ratio:1.85;background:linear-gradient(#f6e7ca 80%,#eddbb5 80%);overflow:hidden;container-type:inline-size}
+img{position:absolute;bottom:11%;width:56%;transform-origin:50% 87%}img:first-child{left:-5%}img+img{right:-6%}
+b{position:absolute;top:26%;right:16%;font:bold 8cqw system-ui;color:#ffefd1;text-shadow:0 2px 2px #712d1e;-webkit-text-stroke:3px #853f25;paint-order:stroke fill}
+meter{width:100%;display:block;height:10px}input{flex:1;min-width:80px;accent-color:#a14a29}output{min-width:76px;font-variant-numeric:tabular-nums}
+@media(max-width:650px){section{grid-template-columns:1fr}article{max-width:410px;width:100%;margin:auto}header,aside{padding:5px 12px}}
+</style>
+<main>
+<small>7030b73　/　战斗表现</small>
+<h1>同一记扑击，两个节奏</h1>
+<p>狸花猫普攻 · 目标最大生命 108。选择扣血量后同步播放，也可拖动时间轴逐帧比较。</p>
+<nav aria-label="实际扣血量"></nav>
+<section></section>
+<footer><button id="play">同步播放</button><input type="range" min="0" max="1400" value="0" aria-label="毫秒"><output></output></footer>
+<p>按项目参数绘制的时序示意，使用本地猫咪素材。省略战场、光效和护盾，数字用浏览器字体。下方进度条表示到下一次行动的时间。</p>
+</main>
+<script>
+const $=s=>document.querySelector(s), slider=$('input'),play=$('#play');
+const base='../art/战斗素材/01_狸花猫/';
+const frames={'idle/1':'idle','attack/1':'attack_01_coil','attack/2':'attack_02_swipe',
+  'attack/3':'attack_03_retract','hit/1':'hit_01_flinch','hit/2':'hit_02_settle'};
+const cache={};
+for(const [key,file] of Object.entries(frames)){
+  cache[key]=new Image();cache[key].src=base+file+'.png';
+}
+const rows=['旧版','新版'].map(title=>{
+  const el=document.createElement('article');
+  el.innerHTML='<header><strong>'+title+'</strong><span></span></header><div class="stage"><img alt="攻击者"><img alt="受击者"><b></b></div><meter min="0" max="1"></meter><aside><em></em><small></small></aside>';
+  $('section').append(el);return el;
+});
+let index=1,frame;
+const values=[4,12,20,32,48],stops=[20,45,65,85,110];
+const clamp=n=>Math.max(0,Math.min(1,n)),out=n=>1-(1-clamp(n))**2;
+function draw(t){
+  slider.value=t;$('output').value=Math.round(t)+' ms';
+  rows.forEach((el,i)=>{
+    const age=t-(i?350:110),stop=i?stops[index]:90,r=age-stop,end=i?760+stop:470;
+    const pose=age<0?(i&&t<100?'idle/1':'attack/1'):r<0?'attack/2':r<(i?260:110)?'attack/3':'idle/1';
+    const [a,d]=el.querySelectorAll('img');
+    const hurt=age>=0&&age<(i?stop+235:240);
+    a.src=cache[pose].src;d.src=cache[hurt?(age<(i?stop+55:100)?'hit/1':'hit/2'):'idle/1'].src;
+    const load=clamp((t-100)/180)**2,rush=clamp((t-280)/70)**2,squash=i*load*(1-rush);
+    const x=age<0?-6*load+28*rush:22-17*out(r/140)-5*out((r-140)/120);
+    a.style.transform='translateX('+i*x/3+'%) scale('+(-1-.04*squash)+','+(1-.06*squash)+')';
+    d.style.transform='translateX('+i*[2,5,8,12,16][index]*(out(r/55)-out((r-55)/180))/3+'%)';
+    const num=el.querySelector('b'),hold=i?[250,400,500,600,700][index]:200,fade=i?[180,220,250,300,350][index]:180;
+    num.textContent='−'+values[index];num.style.opacity=age<0?0:1-clamp((age-hold)/fade);
+    num.style.color=i?['#ddd','#fff4dc','#ffdb58','#ff993e','#ff623c'][index]:'#ffefd1';
+    const size=i?[.82,1,1.18,1.38,1.6][index]*(1+[.05,.15,.25,.35,.45][index]*(out(age/65)-clamp((age-65)/95))):1;
+    num.style.transform='translateY(-'+(i?[24,36,44,50,56][index]*out(age/(hold+fade)):42*clamp(age/380))+'px) scale('+size+')';
+    el.querySelector('meter').value=clamp(t/end);
+    el.querySelector('span').textContent='周期 '+end+' ms';
+    el.querySelector('em').textContent=t>=end?'可换人':age<0?(i&&t<100?'提示':i&&t>=280?'扑出':'蓄力'):r<0?(i?'命中停顿':'接触姿势'):pose==='attack/3'?'收招':'间隔';
+    el.querySelector('small').textContent=(108-(age<0?0:values[index]))+' / 108 HP';
+  });
+}
+function pause(){cancelAnimationFrame(frame);frame=0;play.textContent='同步播放'}
+function start(t=0){
+  pause();play.textContent='暂停';const origin=performance.now()-t;
+  function tick(now){const ms=Math.min(1400,Math.max(0,now-origin));draw(ms);if(ms<1400)frame=requestAnimationFrame(tick);else pause()}
+  frame=requestAnimationFrame(tick);
+}
+values.forEach((value,i)=>{
+  const button=document.createElement('button');button.textContent='−'+value+' · L'+(i+1);
+  button.setAttribute('aria-pressed',i===index);
+  button.onclick=()=>{index=i;[...$('nav').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));start()};
+  $('nav').append(button);
+});
+slider.oninput=()=>{pause();draw(+slider.value)};
+play.onclick=()=>frame?pause():start(+slider.value%1400);
+draw(0);
+</script></html>

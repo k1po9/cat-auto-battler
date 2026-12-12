@@ -4,6 +4,7 @@ import type { TacticalSlot } from "../../generated/core/contracts/board.js";
 import type { ReplayDelay } from "../../generated/replay/index.js";
 import type { BattleFeedback, GameAssets, UnitArt } from "../BattleAssets";
 import { BattleAccents } from "../replay/BattleAccents";
+import { damageImpact } from "../replay/AttackFeel";
 import { battleNumber, UnitView } from "../replay/UnitView";
 import { drawField, slotPosition } from "./Battlefield";
 import { BattleReport, type BattleReportData } from "./BattleReport";
@@ -156,7 +157,8 @@ export class BattleView {
         if (!this.openingSynergies.children.length) return 0;
         this.status.string = "羁绊已激活";
         this.openingSynergies.active = true;
-        return this.openingShieldBatch ? 0.8 : 0.9;
+        // Leave room for the first windup when the opening shields also take a beat.
+        return this.openingShieldBatch ? 0.50 : 0.9;
       case "round-start":
         this.focus();
         if (this.openingSynergies.active) {
@@ -200,15 +202,17 @@ export class BattleView {
         } else if (event.synergyTriggers?.includes("explore")) {
           view.flashSynergy("explore");
         }
-        return view.prepareAttack(featured ? 0.23 : 0);
+        return view.prepareAttack(this.actors.get(event.targetId), event.type === "skill" ? event.skillId : undefined, featured);
       }
       case "damage": {
         this.focus(event.actorId, event.targetId);
         const target = this.units.get(event.targetId);
         const attacker = this.actors.get(event.actorId);
         const view = this.actors.get(target.id);
-        const distance = event.skillId === SPOT_LEAP ? (event.hit === 1 ? 18 : 36) : 0;
-        const recovery = attacker.strike(view, distance, this.followups.has(event.sequence));
+        const followup = this.followups.has(event.sequence);
+        const impact = damageImpact(event.amount, target.stats.maxHp);
+        const stop = followup ? .03 : impact?.stop ?? .025;
+        const delay = attacker.strike(view, stop, followup, event.skillId === SPOT_LEAP && event.hit > 1);
         if (event.skillId === WHORL) this.accents.showWhorl(this.accentPosition(target), this.unitScale);
         const block = this.featuredBlock?.targetId === target.id ? this.featuredBlock : undefined;
         this.featuredBlock = undefined;
@@ -227,9 +231,8 @@ export class BattleView {
         if (event.synergyTriggers?.includes("guard")) view.flashSynergy("guard");
         const multipleSources = Boolean(block && battleNumber(block.amount) !== battleNumber(event.absorbed));
         view.showAbsorption(event.absorbed, { featured: Boolean(block), multipleSources });
-        const hitLength = view.hit(event.amount, event.hpAfter);
-        const delay = Math.max(recovery, hitLength) + 0.12;
-        return block ? Math.max(delay, FEATURED_SHIELD_BEAT) : delay;
+        view.hit(attacker, event.amount, event.hpAfter, impact, stop, followup);
+        return block && !followup ? Math.max(delay, FEATURED_SHIELD_BEAT) : delay;
       }
       case "shield": {
         const view = this.actors.get(event.targetId);

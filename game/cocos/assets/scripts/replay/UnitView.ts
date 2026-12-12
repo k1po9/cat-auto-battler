@@ -3,6 +3,7 @@ import type { BattleUnitState } from "../../generated/core/contracts/battle.js";
 import type { BattleFeedback, FeedbackName, GameAssets, MotionFrame, UnitArt } from "../BattleAssets";
 import { pose, poseFrame } from "../ui/Battlefield";
 import { image, text, uiNode } from "../ui/Nodes";
+import { attackBeat, type Impact } from "./AttackFeel";
 
 export function battleNumber(value: number): string {
   return String(Number(value.toFixed(1)));
@@ -19,8 +20,10 @@ export class UnitView {
   private readonly shieldLabel;
   private readonly mark: Node;
   private readonly effect: Sprite;
-  private readonly floatingLabel;
-  private readonly floatingOpacity: UIOpacity;
+  private readonly amounts: ReturnType<typeof text>[] = [];
+  private readonly burst: Graphics;
+  private readonly rest: Vec3;
+  private beat = attackBeat(.11);
   private readonly focusMarkers?: Record<UnitFocus, Node>;
 
   constructor(
@@ -65,9 +68,14 @@ export class UnitView {
     this.mark = image(this.root, "HuntMark", assets.sprites.get("feedback/huntMark"), compact ? -77 : -82,
       compact ? 126 : 150, markSize, markSize).node;
     this.effect = image(this.root, "Effect", feedback.effects.get("skill")[0], 0, 98 * artScale, 156 * artScale, 156 * artScale);
-    this.floatingLabel = text(this.root, "FloatingAmount", "", 0, 0, compact ? 24 : 31, Color.WHITE);
-    this.floatingLabel.useSystemFont = false;
-    this.floatingOpacity = this.floatingLabel.node.addComponent(UIOpacity);
+    this.rest = this.body.node.scale.clone();
+    this.burst = uiNode(this.root, "Impact", 0, 76 * artScale).addComponent(Graphics);
+    for (const name of ["FloatingAmount", "PreviousAmount"]) {
+      const label = text(this.root, name, "", 0, 0, compact ? 24 : 31, Color.WHITE);
+      label.useSystemFont = false;
+      label.node.addComponent(UIOpacity);
+      this.amounts.push(label);
+    }
     const iconSize = compact ? 25 : 37;
     this.synergyIcon = image(this.root, "SynergyTrigger", assets.sprites.get("ui/icon/hunt"), -77,
       compact ? 99 : 126, iconSize, iconSize);
@@ -85,12 +93,17 @@ export class UnitView {
   reset(state: BattleUnitState): void {
     Tween.stopAllByTarget(this.body.node);
     Tween.stopAllByTarget(this.effect.node);
-    Tween.stopAllByTarget(this.floatingLabel.node);
-    Tween.stopAllByTarget(this.floatingOpacity);
+    for (const label of this.amounts) {
+      Tween.stopAllByTarget(label.node);
+      Tween.stopAllByTarget(label.node.getComponent(UIOpacity));
+      label.string = "";
+    }
+    Tween.stopAllByTarget(this.burst.node);
+    this.burst.clear();
+    this.body.node.setScale(this.rest);
     Tween.stopAllByTarget(this.synergyOpacity);
     Tween.stopAllByTarget(this.absorptionOpacity);
     this.body.node.setPosition(0, 0, 0);
-    this.floatingLabel.string = "";
     this.effect.node.active = false;
     this.synergyIcon.node.active = false;
     this.absorption.node.active = false;
@@ -111,31 +124,45 @@ export class UnitView {
     this.focusMarkers.target.active = role === "target";
   }
 
-  prepareAttack(hold = 0): number {
+  prepareAttack(target: UnitView, skill?: string, featured = false): number {
     const [windup] = this.art.attack;
-    Tween.stopAllByTarget(this.body.node);
-    this.body.node.setPosition(0, 0, 0);
-    this.setFrame(windup);
-    return windup.seconds + hold;
+    const beat = this.beat = attackBeat(windup.seconds, skill, featured);
+    const body = this.body.node;
+    Tween.stopAllByTarget(body);
+    body.setPosition(0, 0, 0);
+    body.setScale(this.rest);
+    tween(body).delay(beat.cue)
+      .call(() => this.setFrame(windup))
+      .to(beat.load, {
+        position: this.offsetToward(target, -beat.pull),
+        scale: new Vec3(this.rest.x * 1.04, .94, 1),
+      }, { easing: "quadIn" })
+      .to(beat.rush, { position: this.offsetToward(target, beat.reach), scale: this.rest.clone() }, { easing: "quadIn" })
+      .start();
+    return beat.cue + beat.load + beat.rush;
   }
 
-  strike(target: UnitView, distance: number, hasFollowup: boolean): number {
+  strike(target: UnitView, stop: number, followup: boolean, secondLeap: boolean): number {
     const [windup, contact, recovery] = this.art.attack;
-    Tween.stopAllByTarget(this.body.node);
-    this.body.node.setPosition(this.offsetToward(target, distance));
+    const body = this.body.node;
+    const beat = this.beat;
+    // Replay events own contact, even if the last tween tick was skipped.
+    Tween.stopAllByTarget(body);
+    body.setScale(this.rest);
+    body.setPosition(this.offsetToward(target, secondLeap ? 36 : beat.reach));
     this.setFrame(contact);
-
-    const motion = tween(this.body.node).delay(contact.seconds);
-    if (hasFollowup) {
+    const motion = tween(body).delay(stop);
+    if (followup) {
       motion.call(() => this.setFrame(windup))
-        .to(recovery.seconds, { position: this.offsetToward(target, -4) }, { easing: "quadOut" });
-    } else {
-      motion.call(() => this.setFrame(recovery))
-        .to(recovery.seconds, { position: new Vec3() }, { easing: "quadOut" })
-        .call(() => this.setFrame(this.art.idle));
+        .to(.10, { position: this.offsetToward(target, -4) }, { easing: "quadOut" })
+        .to(.06, { position: this.offsetToward(target, 36) }, { easing: "quadIn" }).start();
+      return stop + .16;
     }
-    motion.start();
-    return contact.seconds + recovery.seconds;
+    motion.call(() => this.setFrame(recovery))
+      .to(beat.recoil, { position: this.offsetToward(target, 5) }, { easing: "quadOut" })
+      .to(beat.settle, { position: new Vec3() }, { easing: "quadOut" })
+      .call(() => this.setFrame(this.art.idle)).start();
+    return stop + beat.recoil + beat.settle + beat.gap;
   }
 
   leanToward(target: UnitView, settleAt = 0.32): number {
@@ -173,16 +200,25 @@ export class UnitView {
       .call(() => { this.absorption.node.active = false; }).start();
   }
 
-  hit(amount: number, hpAfter: number): number {
+  hit(attacker: UnitView, amount: number, hpAfter: number, impact: Impact | undefined, stop: number, followup: boolean): void {
     this.setHp(hpAfter);
-    if (amount > 0) {
-      this.animate(this.art.hit);
-      this.floatAmount(amount, false);
-    } else {
-      this.floatingLabel.string = "";
+    if (!impact) {
+      this.amounts[0].string = "";
+      return;
     }
-    // Keep the impact beat for shield-only hits as well.
-    return this.art.hit.reduce((time, frame) => time + frame.seconds, 0);
+    this.floatAmount(amount, false, impact, followup);
+    this.showImpact(impact);
+    const body = this.body.node;
+    Tween.stopAllByTarget(body);
+    body.setPosition(0, 0, 0);
+    this.setFrame(this.art.hit[0]);
+    const squash = (impact.push / 180);
+    body.setScale(this.rest.x * (1 + squash), 1 - squash, 1);
+    tween(body).delay(stop)
+      .to(.055, { position: this.offsetToward(attacker, -impact.push) }, { easing: "quadOut" })
+      .call(() => this.setFrame(this.art.hit[1]))
+      .to(followup ? .075 : .18, { position: new Vec3(), scale: this.rest.clone() }, { easing: "quadOut" })
+      .call(() => this.setFrame(this.art.idle)).start();
   }
 
   heal(amount: number, hpAfter: number): number {
@@ -225,25 +261,58 @@ export class UnitView {
     this.hpLabel.string = `${battleNumber(hp)} / ${battleNumber(this.unit.stats.maxHp)}`;
   }
 
-  private floatAmount(amount: number, healing: boolean): void {
-    Tween.stopAllByTarget(this.floatingLabel.node);
-    Tween.stopAllByTarget(this.floatingOpacity);
-    this.floatingLabel.font = healing ? this.feedback.healFont : this.feedback.damageFont;
-    this.floatingLabel.string = `${healing ? "+" : "-"}${battleNumber(amount)}`;
-    const [x, startY, endY] = this.focusMarkers ? [72, 60, 81] : [86, 130, 172];
-    this.floatingLabel.node.setPosition(x, startY);
-    this.floatingOpacity.opacity = 255;
-    tween(this.floatingLabel.node).to(0.38, { position: new Vec3(x, endY, 0) }).start();
-    tween(this.floatingOpacity).delay(0.2).to(0.18, { opacity: 0 }).start();
+  private floatAmount(amount: number, healing: boolean, impact?: Impact, followup = false): void {
+    // Alternate two slots so the preceding number can finish fading.
+    const label = this.amounts.reverse()[0];
+    this.amounts[1].node.name = "PreviousAmount";
+    const node = label.node;
+    node.name = "FloatingAmount";
+    const opacity = node.getComponent(UIOpacity);
+    Tween.stopAllByTarget(node);
+    Tween.stopAllByTarget(opacity);
+    label.font = healing ? this.feedback.healFont : this.feedback.damageFont;
+    label.string = (healing ? "+" : "-") + battleNumber(amount);
+    const tint = impact?.tint ?? 0xffffff;
+    label.color = new Color(tint >> 16, (tint >> 8) & 255, tint & 255);
+    const size = impact?.size ?? 1;
+    const peak = size * (impact?.peak ?? 1);
+    const hold = impact?.hold ?? .20;
+    const fade = impact?.fade ?? .18;
+    const x = (this.focusMarkers ? 65 : 86) * (followup ? -1 : 1);
+    const y = this.focusMarkers ? 54 : 130;
+    node.setPosition(x, y);
+    node.setScale(size, size, 1);
+    opacity.opacity = 255;
+    tween(node).to(hold + fade, {
+      position: new Vec3(x, y + (impact?.rise ?? 42) * this.artScale, 0),
+    }, { easing: "quadOut" }).start();
+    tween(node).to(.065, { scale: new Vec3(peak, peak, 1) }, { easing: "quadOut" })
+      .to(.095, { scale: new Vec3(size, size, 1) }).start();
+    tween(opacity).delay(hold).to(fade, { opacity: 0 }).start();
   }
 
-  private animate([first, ...frames]: readonly MotionFrame[]): void {
-    Tween.stopAllByTarget(this.body.node);
-    this.body.node.setPosition(0, 0, 0);
-    this.setFrame(first);
-    const motion = tween(this.body.node).delay(first.seconds);
-    for (const frame of frames) motion.call(() => this.setFrame(frame)).delay(frame.seconds);
-    motion.call(() => this.setFrame(this.art.idle)).start();
+  private showImpact(impact: Impact): void {
+    const g = this.burst;
+    Tween.stopAllByTarget(g.node);
+    g.clear();
+    if (!impact.sparks) return;
+    g.fillColor = new Color(255, 247, 211, 125);
+    g.circle(0, 0, 25 * this.artScale);
+    g.fill();
+    tween(g.node).delay(impact.flash).call(() => {
+      g.clear();
+      g.strokeColor = new Color(255, 206, 86);
+      g.lineWidth = 4 * this.artScale;
+      for (let i = 0; i < impact.sparks; i++) {
+        const angle = i * Math.PI * 2 / impact.sparks + .4;
+        const x = Math.cos(angle) * this.artScale;
+        const y = Math.sin(angle) * this.artScale;
+        const radius = 42 + impact.push + (i % 2) * 10;
+        g.moveTo(x * 28, y * 28);
+        g.lineTo(x * radius, y * radius);
+      }
+      g.stroke();
+    }).delay(.09).call(() => g.clear()).start();
   }
 
   private offsetToward(target: UnitView, distance: number): Vec3 {
