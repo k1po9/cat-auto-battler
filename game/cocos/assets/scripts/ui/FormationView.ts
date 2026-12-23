@@ -1,15 +1,18 @@
 import { EventTouch, Node, Sprite, UITransform, Vec2 } from "cc";
+import { SheetPlayer } from "../replay/SheetPlayer";
 import type { EnemySetup, FormationCommand, FormationSlot, RunState, TacticalSlot } from "../../generated/core/contracts/index.js";
 import type { GameAssets } from "../BattleAssets";
-import { drawField, pose, slotPosition } from "./Battlefield";
+import { drawField, fieldScale, pose, slotPosition } from "./Battlefield";
 import { fitPortrait, image, LIGHT, text, uiNode } from "./Nodes";
 
 interface Target {
   location: FormationSlot;
   hitArea: UITransform;
   artworkHitArea?: UITransform;
+  slot?: TacticalSlot;
   tile: Sprite;
   portrait: Sprite;
+  motion?: SheetPlayer;
 }
 
 interface Gesture {
@@ -31,18 +34,24 @@ export class FormationView {
   private state: RunState;
   private recentCatId: string | null = null;
   private gesture?: Gesture;
+  private battleLoading = false;
 
   constructor(root: Node, private readonly assets: GameAssets, slots: readonly TacticalSlot[],
     enemy: EnemySetup, inspect: (id: string) => void, place: (command: FormationCommand) => void,
     private readonly preview: (command: FormationCommand | null) => void) {
-    const tiles = drawField(root, assets, slots, "prepare");
+    const enemies = enemy.units.map(unit => ({
+      unit, side: "enemy" as const,
+      slot: slots.find(cell => cell.row === unit.slot.row && cell.index === unit.slot.index),
+    }));
+    const tiles = drawField(root, assets, slots, "prepare", enemies);
     const slotFrame = assets.sprites.get("field/slot");
     const cats = new Map<number, Sprite>();
-    for (const unit of enemy.units) {
-      const slot = slots.find((cell) => cell.row === unit.slot.row && cell.index === unit.slot.index);
+    enemies.sort((a, b) => slotPosition("prepare", "enemy", b.slot)[1] - slotPosition("prepare", "enemy", a.slot)[1]);
+    for (const { unit, slot } of enemies) {
       const [x, y] = slotPosition("prepare", "enemy", slot);
       const pictured = image(root, `Enemy:${slot.id}`, slotFrame, x, y, 0, 0);
-      pose(pictured, assets.poses.get(unit.id), "enemy", 0.36);
+      const art = assets.poses.get(unit.id);
+      pose(pictured, art, "enemy", fieldScale("prepare", "enemy", slot, art));
     }
     const drawingOrder = [...slots].sort((a, b) => slotPosition("prepare", "player", b)[1] - slotPosition("prepare", "player", a)[1]);
     for (const slot of drawingOrder) {
@@ -51,12 +60,12 @@ export class FormationView {
     }
     for (const slot of drawingOrder) {
       const [x, y] = slotPosition("prepare", "player", slot);
-      const target = uiNode(root, `BoardSlot:${slot.id}`, x, y + 24);
+      const target = uiNode(root, `BoardSlot:${slot.id}`, x, y + 16);
       const hitArea = target.addComponent(UITransform);
-      hitArea.setContentSize(168, 96);
+      hitArea.setContentSize(148, 88);
       const portrait = cats.get(slot.id);
       const artworkHitArea = uiNode(portrait.node, "ArtworkHitArea", 0, 0).addComponent(UITransform);
-      this.targets.push({ location: { zone: "board", slotId: slot.id }, hitArea, artworkHitArea, tile: tiles.get(slot.id), portrait });
+      this.targets.push({ location: { zone: "board", slotId: slot.id }, slot, hitArea, artworkHitArea, tile: tiles.get(slot.id), portrait });
     }
 
     image(root, "Bench", assets.sprites.get("ui/header"), 0, -461, 672, 86);
@@ -79,6 +88,7 @@ export class FormationView {
       if (this.gesture) return;
       const source = this.pickupAt(event);
       if (source && this.catAt(source)) {
+        if (this.interruptible(this.catAt(source))) source.motion?.play("idle");
         this.gesture = { id: event.getID(), source, start: event.getUILocation(), dragging: false };
       }
     });
@@ -102,10 +112,23 @@ export class FormationView {
     this.recentCatId = recentCatId;
     for (const target of this.targets) {
       const id = this.catAt(target);
+      target.motion?.stop();
+      target.motion = undefined;
       if (!id) continue;
       if (target.artworkHitArea) {
         const art = this.assets.poses.get(id);
-        pose(target.portrait, art, "player", 0.36);
+        pose(target.portrait, art, "player", fieldScale("prepare", "player", target.slot, art));
+        if (art.motion) {
+          const initial = target.motion = new SheetPlayer(target.portrait, art.motion);
+          initial.play("idle");
+          art.formationMotion?.().then(clips => {
+            if (target.motion !== initial || !target.portrait.isValid) return;
+            initial.stop();
+            target.motion = new SheetPlayer(target.portrait, clips);
+            if (this.battleLoading && this.interruptible(id)) return;
+            target.motion.play("idle");
+          }).catch(error => console.warn("布阵动作加载失败，保留待机", error));
+        }
         const { rect, originalSize, offset } = art.idle.image;
         const { width, height, anchorX, anchorY } = target.portrait.node.getComponent(UITransform);
         const scaleX = width / originalSize.width;
@@ -125,6 +148,23 @@ export class FormationView {
   setInputEnabled(enabled: boolean): void {
     this.clearGesture();
     this.input.active = enabled;
+  }
+
+  pauseForBattle(loading: boolean): void {
+    this.battleLoading = loading;
+    for (const target of this.targets) {
+      const id = this.catAt(target);
+      if (!target.motion || !this.interruptible(id)) continue;
+      if (loading) {
+        target.motion.stop();
+        const art = this.assets.poses.get(id);
+        pose(target.portrait, art, "player", fieldScale("prepare", "player", target.slot, art));
+      } else target.motion.play("idle");
+    }
+  }
+
+  private interruptible(id: string | null): boolean {
+    return ["russian", "siamese", "bengal", "sphynx", "fold", "siberian", "tuxedo", "norwegian", "british", "calico"].includes(id);
   }
 
   private catAt(target: Target): string | null {
@@ -206,6 +246,10 @@ export class FormationView {
         ? "field/selected"
         : drag ? (id ? "field/swap" : "field/vacant") : idleFrame;
       target.tile.spriteFrame = this.assets.sprites.get(style);
+      if (target.location.zone === "board") {
+        target.tile.enabled = style !== idleFrame;
+        target.tile.node.getChildByName("Paw").active = !target.tile.enabled;
+      }
       target.portrait.node.active = Boolean(id && target !== drag?.source && !isDestination);
     }
   }

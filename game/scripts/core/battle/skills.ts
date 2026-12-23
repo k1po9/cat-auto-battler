@@ -30,6 +30,7 @@ export function actionPassive(actor: Combatant, round: number, emit: Emit): void
 
 function skillTarget(actor: Combatant, skill: ActiveSkillDefinition, units: readonly Combatant[]): Combatant | undefined {
   switch (skill.kind) {
+    case "def-change":
     case "damage":
       return selectTarget(actor, units);
     case "atk-change":
@@ -67,10 +68,11 @@ export function activeSkill(
     case "shield":
       grantShield(target, source, skill.amount, emit, round + skill.rounds - 1);
       return false;
+    case "def-change":
     case "atk-change":
     case "range": {
       const modifier: StatModifier = skill.kind === "range"
-        ? { stat: "range", flat: skill.bonus } : { stat: "atk", percent: skill.percent };
+        ? { stat: "range", flat: skill.bonus } : { stat: skill.kind === "def-change" ? "def" : "atk", percent: skill.percent };
       target.modifiers.push({ ...modifier, source, expiresAfter: round + skill.rounds - 1 });
       target.stats = effectiveStats(target);
       emit({ type: "stats", targetId: target.id, source, stats: target.stats, change: "apply" });

@@ -1,0 +1,78 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-british.png",
+      "ranges": {
+        "idle": [
+          0,
+          76
+        ]
+      }
+    },
+    {
+      "image": "listen-british.png",
+      "ranges": {
+        "listen": [
+          0,
+          56
+        ]
+      }
+    },
+    {
+      "image": "windup-british.png",
+      "ranges": {
+        "windup": [
+          0,
+          9
+        ],
+        "swipe": [
+          9,
+          11
+        ],
+        "hit": [
+          20,
+          16
+        ]
+      }
+    },
+    {
+      "image": "brace-british.png",
+      "ranges": {
+        "brace": [
+          0,
+          15
+        ],
+        "shoulder": [
+          15,
+          19
+        ]
+      }
+    },
+    {
+      "image": "cheer-british.png",
+      "ranges": {
+        "cheer": [
+          0,
+          38
+        ]
+      }
+    },
+    {
+      "image": "alert-british.png",
+      "ranges": {
+        "alert": [
+          0,
+          16
+        ],
+        "guard": [
+          16,
+          12
+        ]
+      }
+    }
+  ]
+}

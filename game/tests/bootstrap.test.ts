@@ -11,6 +11,39 @@ test("demo app can recruit from the placeholder chapter", () => {
   assert.equal(app.take("demo-cat-a").ok, true);
 });
 
+test("chapter one tortoiseshell lowers defense before exactly one basic hit", () => {
+  let draw = 0;
+  const app = createFormalApp(formalData(), { profile: "trial", random: () => draw++ % 2 ? .999 : 0 });
+  app.start("chapter-1");
+  assert.ok(app.offer().includes("tortoiseshell"));
+  assert.ok(app.take("tortoiseshell").ok);
+  assert.ok(app.place({ from: { zone: "bench", slotId: 0 }, to: { zone: "board", slotId: 1 } }).ok);
+  const events = app.fight().record.events;
+  const index = events.findIndex(e => e.type === "skill" && e.skillId === "tortoiseshell.turn");
+  assert.ok(index > 0);
+  const [cast, stats, attack, damage] = events.slice(index, index + 4);
+  assert.ok(cast.type === "skill" && cast.skillName === "灯下解千结" && !cast.attacking);
+  assert.ok(stats.type === "stats" && stats.targetId === "enemy:0" && stats.stats.def === 8.25);
+  assert.ok(attack.type === "attack" && attack.targetId === stats.targetId);
+  assert.ok(damage.type === "damage" && damage.targetId === stats.targetId && damage.amount === 15);
+  assert.equal(events.filter(e => e.round === 1 && e.type === "damage" && e.actorId === "player:1").length, 1);
+});
+
+test("chapter one recruits calico and resolves both paws on the same guard", () => {
+  const app = createFormalApp(formalData(), { profile: "trial", random: () => .7 });
+  app.start("chapter-1");
+  assert.ok(app.offer().includes("calico"));
+  assert.ok(app.take("calico").ok);
+  assert.ok(app.place({ from: { zone: "bench", slotId: 0 }, to: { zone: "board", slotId: 4 } }).ok);
+  const events = app.fight().record.events.filter(e => e.round === 1 && "actorId" in e && e.actorId === "player:4");
+  const cast = events.find(e => e.type === "skill");
+  assert.equal(cast?.skillName, "双蝶追花");
+  assert.deepEqual(events.filter(e => e.type === "damage").map(e => [e.skillId, e.targetId, e.hit, e.amount]), [
+    ["calico.tilt", "enemy:0", 1, 10], ["calico.tilt", "enemy:0", 2, 17],
+  ]);
+  assert.ok(!events.some(e => e.type === "attack"));
+});
+
 function firstBattle() {
   const app = createFormalApp(formalData());
   const run = app.start("chapter-1");
@@ -99,7 +132,7 @@ test("a full bench requires deployment and a full roster allows a paid replaceme
   assert.equal(app.preparation().run.board[0], candidate);
   assert.equal(app.preparation().run.gold, before.run.gold - 2);
   assert.equal(app.refresh().ok, true);
-  assert.deepEqual(app.offer(), ["american"]);
+  assert.deepEqual(app.offer(), ["american", "sphynx", "tuxedo"]);
   const beforeBenchSwap = app.preparation().run;
   assert.ok(beforeBenchSwap.bench[0]);
   assert.equal(app.take("american", beforeBenchSwap.bench[0]).ok, true);
@@ -147,7 +180,7 @@ test("the opening Sphynx highlight credits actual absorption to the caster and A
     ? [[event.round, event.amount]] : []), [[2, 12], [3, 6]]);
   const skills = new Map([[sphynx.id, "sphynx.cling"]]);
   assert.deepEqual(firstSkillHighlight(record, skills), {
-    actorName: "斯芬克斯猫", skillName: "贴上来", targetName: "美国短毛猫", kind: "absorb", amount: 18,
+    actorName: "斯芬克斯猫", skillName: "借你一暖", targetName: "美国短毛猫", kind: "absorb", amount: 18,
   });
   const noLastBlock = { ...record, events: record.events.filter((event) => event.type !== "absorb" || event.round !== 3) };
   assert.equal(firstSkillHighlight(noLastBlock, skills)?.amount, 12);

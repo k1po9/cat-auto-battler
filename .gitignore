@@ -63,3 +63,26 @@ CODEX_*下载任务*.md
 
 # Local-only photo pending redistribution permission.
 /docs/assets/cats/scottish_fold/scottish_fold_marija_portrait.jpg
+
+# Local review media and reference photos
+/版本对比/**/*.html
+!/版本对比/攻击对比.html
+/版本对比/**/*.gif
+/版本对比/标准照/原图/
+/版本对比/标准照/*.png
+/版本对比/标准照/*.jpg
+# Re-export inputs, browser captures and battle dumps are local to each release.
+/版本对比/*/*/透明/
+/版本对比/*/*/补帧/
+/版本对比/*/*/实机/
+/版本对比/*/*/实测/
+/版本对比/*/*/正式实测/
+/版本对比/*/*/接入/
+/版本对比/*/*/战报.json
+/版本对比/*/*/事件.json
+/版本对比/*/*/草案.json
+/版本对比/*/*/*.cjs
+/版本对比/*/*/*.js
+/版本对比/*/*/*.py
+/版本对比/*/*/*.mjs
+/版本对比/*/*/*-*.png

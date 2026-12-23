@@ -1,0 +1,65 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-fold.png",
+      "ranges": {
+        "idle": [
+          0,
+          68
+        ]
+      }
+    },
+    {
+      "image": "listen-fold.png",
+      "ranges": {
+        "listen": [
+          0,
+          46
+        ]
+      }
+    },
+    {
+      "image": "windup-fold.png",
+      "ranges": {
+        "windup": [
+          0,
+          7
+        ],
+        "swipe": [
+          7,
+          9
+        ],
+        "hit": [
+          16,
+          14
+        ]
+      }
+    },
+    {
+      "image": "approach-fold.png",
+      "ranges": {
+        "approach": [
+          0,
+          14
+        ],
+        "cling": [
+          14,
+          22
+        ]
+      }
+    },
+    {
+      "image": "cheer-fold.png",
+      "ranges": {
+        "cheer": [
+          0,
+          44
+        ]
+      }
+    }
+  ]
+}

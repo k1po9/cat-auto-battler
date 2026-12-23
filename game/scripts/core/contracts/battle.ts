@@ -33,6 +33,7 @@ export type ActiveSkillDefinition = SkillIdentity & {
   cooldownRounds: number;
 } & (
   | { kind: "damage"; multipliers: readonly number[] }
+  | { kind: "def-change"; target: "enemy"; percent: number; rounds: number }
   | { kind: "atk-change"; target: "self" | "enemy"; percent: number; rounds: number }
   | { kind: "range"; bonus: number; rounds: number }
   | { kind: "shield"; target: "self" | "ally"; amount: number; rounds: number }

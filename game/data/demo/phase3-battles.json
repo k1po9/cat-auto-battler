@@ -1,15 +1,210 @@
 [
+  {"id": "tortoiseshell-six", "name": "灯下解千结 · 首放", "players": ["british", "tortoiseshell", "siberian", "fold", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-repeat", "name": "灯下解千结 · 冷却与复放", "players": ["british", "tortoiseshell", "siberian", "fold", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"maxHp": 1400, "atk": 3}}, {"id": "thug", "slotId": 1, "stats": {"atk": 3}}, {"id": "sling", "slotId": 2, "stats": {"atk": 3}}], "enhancements": []},
+  {"id": "tortoiseshell-rest", "name": "灯下解千结 · 无目标", "players": ["british", "tortoiseshell", "siberian", "fold", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 1}, {"id": "thug", "slotId": 2}, {"id": "sling", "slotId": 3}], "enhancements": []},
+  {"id": "tortoiseshell-ko", "name": "灯下解千结 · 普攻击倒", "players": ["british", "tortoiseshell", "siberian", "fold", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"maxHp": 7}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-block", "name": "灯下解千结 · 全挡", "players": ["british", "tortoiseshell", "siberian", "fold", "orange", "norwegian"], "enemies": [{"id": "elite", "slotId": 0, "stats": {"maxHp": 400}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-break", "name": "灯下解千结 · 破盾", "players": ["british", "tortoiseshell", "siberian", "fold", "orange", "norwegian"], "enemies": [{"id": "elite", "slotId": 0, "stats": {"maxHp": 60}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-four", "name": "灯下解千结 · 四亲和", "players": ["british", "tortoiseshell", "fold", "sphynx", "russian", "siberian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-boost", "name": "灯下解千结 · 强化", "players": ["british", "tortoiseshell", "fold", "sphynx", "russian", "siberian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": ["affinityHp"]},
+  {"id": "tortoiseshell-solo", "name": "灯下解千结 · 单亲和", "players": ["british", "tortoiseshell", "siberian", "american", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-high", "name": "灯下解千结 · 高防", "players": ["british", "tortoiseshell", "siberian", "fold", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"def": 60}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-zero", "name": "灯下解千结 · 零防", "players": ["british", "tortoiseshell", "siberian", "fold", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"def": 0}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-0", "name": "灯下解千结 · 站位0", "players": ["tortoiseshell", "british", "siberian", "fold", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-2", "name": "灯下解千结 · 站位2", "players": ["british", "siberian", "tortoiseshell", "fold", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-3", "name": "灯下解千结 · 站位3", "players": ["british", "fold", "siberian", "tortoiseshell", "orange", "norwegian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-4", "name": "灯下解千结 · 站位4", "players": ["british", "orange", "siberian", "fold", "tortoiseshell", "norwegian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tortoiseshell-5", "name": "灯下解千结 · 站位5", "players": ["british", "norwegian", "siberian", "fold", "orange", "tortoiseshell"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "calico-six", "name": "双蝶追花 · six", "players": ["british", "siberian", "fold", "orange", "calico", "norwegian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "calico-ko", "name": "双蝶追花 · ko", "players": ["british", "siberian", "fold", "orange", "calico", "norwegian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"maxHp": 6}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "calico-finish", "name": "双蝶追花 · finish", "players": ["british", "siberian", "fold", "orange", "calico", "norwegian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"maxHp": 18}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "calico-repeat", "name": "双蝶追花 · repeat", "players": ["british", "siberian", "fold", "orange", "calico", "norwegian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"maxHp": 700, "atk": 4}}, {"id": "thug", "slotId": 1, "stats": {"atk": 4}}, {"id": "sling", "slotId": 2, "stats": {"atk": 4}}], "enhancements": []},
+  {"id": "calico-block", "name": "双蝶追花 · block", "players": ["british", "siberian", "fold", "orange", "calico", "norwegian"], "enemies": [{"id": "elite", "slotId": 0, "stats": {"maxHp": 400}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "calico-break", "name": "双蝶追花 · break", "players": ["british", "siberian", "fold", "orange", "calico", "norwegian"], "enemies": [{"id": "elite", "slotId": 0, "stats": {"maxHp": 100}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "calico-early", "name": "双蝶追花 · early", "players": ["british", "siberian", "fold", "orange", "calico", "norwegian"], "enemies": [{"id": "elite", "slotId": 0, "stats": {"maxHp": 40}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "calico-rest", "name": "双蝶追花 · rest", "players": ["british", "siberian", "fold", "orange", "calico", "norwegian"], "enemies": [{"id": "guard", "slotId": 1}, {"id": "thug", "slotId": 2}, {"id": "sling", "slotId": 3}], "enhancements": []},
+  {"id": "calico-hunt", "name": "双蝶追花 · hunt", "players": ["british", "lihua", "orange", "american", "calico", "fold"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "calico-transfer", "name": "双蝶追花 · transfer", "players": ["british", "lihua", "orange", "american", "calico", "fold"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"maxHp": 74}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "calico-boost", "name": "双蝶追花 · boost", "players": ["british", "lihua", "orange", "american", "calico", "fold"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": ["huntAtk"]},
+  {"id": "calico-solo", "name": "双蝶追花 · solo", "players": ["british", "siberian", "fold", "siamese", "calico", "norwegian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "norwegian-six", "name": "松涛落掌 · 首放 · 侍卫受击", "players": ["norwegian", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "norwegian-repeat", "name": "松涛落掌 · 第五回合 · 再次落掌", "players": ["norwegian", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"atk": 4, "maxHp": 700}}, {"id": "thug", "slotId": 1, "stats": {"atk": 4}}, {"id": "sling", "slotId": 2, "stats": {"atk": 4}}], "enhancements": []},
+  {"id": "norwegian-ko", "name": "松涛落掌 · 残血 · 单掌击倒", "players": ["norwegian", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"maxHp": 28}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "norwegian-block", "name": "松涛落掌 · 全挡 · 只减护盾", "players": ["norwegian", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "elite", "slotId": 0, "stats": {"maxHp": 640}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "norwegian-break", "name": "松涛落掌 · 破盾 · 余伤扣血", "players": ["norwegian", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "elite", "slotId": 0, "stats": {"maxHp": 180}}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "norwegian-middle", "name": "松涛落掌 · 核心空位 · 命中中层", "players": ["norwegian", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "guard", "slotId": 1}, {"id": "thug", "slotId": 2}, {"id": "sling", "slotId": 3}], "enhancements": []},
+  {"id": "norwegian-explore", "name": "松涛落掌 · 探索四档 · 主动仍打核心", "players": ["norwegian", "british", "lihua", "tuxedo", "siamese", "russian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 3}], "enhancements": ["exploreOffense"]},
+  {"id": "norwegian-rest", "name": "松涛落掌 · 后排不可及 · 无施放", "players": ["norwegian", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "guard", "slotId": 3}], "enhancements": []},
+  {"id": "norwegian-far", "name": "松涛落掌 · 仅后排 · 射程可及", "players": ["norwegian", "british", "lihua", "tuxedo", "siamese", "russian"], "enemies": [{"id": "guard", "slotId": 3}], "enhancements": ["exploreOffense"]},
+  {"id": "norwegian-solo", "name": "松涛落掌 · 单猫", "players": ["norwegian"], "enemies": [{"id": "guard"}]},
+  {"id": "tuxedo-six", "name": "纸鸢探路 · 首放 · 核心在场", "players": ["tuxedo", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 2}], "enhancements": []},
+  {"id": "tuxedo-repeat", "name": "纸鸢探路 · 第五回合 · 再次施放", "players": ["tuxedo", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "guard", "slotId": 0, "stats": {"maxHp": 650, "atk": 4}}, {"id": "thug", "slotId": 1, "stats": {"maxHp": 650, "atk": 4}}, {"id": "sling", "slotId": 2, "stats": {"maxHp": 650, "atk": 4}}], "enhancements": []},
+  {"id": "tuxedo-rest", "name": "纸鸢探路 · 仅剩后排 · 望远收势", "players": ["tuxedo", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "guard", "slotId": 3}], "enhancements": []},
+  {"id": "tuxedo-middle", "name": "纸鸢探路 · 越过空位 · 打中层", "players": ["tuxedo", "british", "lihua", "fold", "orange", "russian"], "enemies": [{"id": "guard", "slotId": 1}, {"id": "thug", "slotId": 2}, {"id": "sling", "slotId": 3}], "enhancements": []},
+  {"id": "tuxedo-three", "name": "纸鸢探路 · 探索三档 · 仍打核心", "players": ["tuxedo", "british", "lihua", "fold", "siamese", "russian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 3}], "enhancements": []},
+  {"id": "tuxedo-far", "name": "纸鸢探路 · 探索四档 · 后排优先", "players": ["tuxedo", "norwegian", "lihua", "fold", "siamese", "russian"], "enemies": [{"id": "guard", "slotId": 0}, {"id": "thug", "slotId": 1}, {"id": "sling", "slotId": 3}], "enhancements": ["exploreOffense"]},
+  {"id": "tuxedo-solo", "name": "纸鸢探路 · 单猫", "players": ["tuxedo"], "enemies": [{"id": "guard"}]},
+  {
+    "id": "siberian-six",
+    "name": "尾藏初雪 · 庭院",
+    "players": ["siberian", "british", "lihua", "fold", "siamese", "russian"],
+    "enemies": [{"id": "guard"}, {"id": "thug"}, {"id": "sling"}]
+  },
+  {
+    "id": "siberian-repeat",
+    "name": "尾藏初雪 · 复放",
+    "players": ["siberian", "british", "lihua", "fold", "siamese", "russian"],
+    "enemies": [{"id": "guard", "stats": {"maxHp": 740}}, {"id": "thug"}, {"id": "sling"}]
+  },
+  {
+    "id": "siberian-break",
+    "name": "尾藏初雪 · 破盾",
+    "players": ["siberian", "british", "lihua", "fold", "siamese", "russian"],
+    "enemies": [{"id": "guard", "stats": {"maxHp": 620, "atk": 45}}, {"id": "thug"}, {"id": "sling"}]
+  },
+  {
+    "id": "siberian-guard",
+    "name": "尾藏初雪 · 警戒叠盾",
+    "players": ["siberian", "british", "orange", "bengal", "siamese", "russian"],
+    "enemies": [{"id": "guard"}, {"id": "thug"}, {"id": "sling"}]
+  },
+  {
+    "id": "british-six",
+    "name": "一肩鸣钟 · 庭院首撞",
+    "players": ["british", "orange", "lihua", "fold", "siamese", "russian"],
+    "enemies": [{"id": "guard"}, {"id": "thug"}, {"id": "sling"}]
+  },
+  {
+    "id": "british-repeat",
+    "name": "一肩鸣钟 · 长局复放",
+    "players": ["british", "orange", "lihua", "fold", "siamese", "russian"],
+    "enemies": [{"id": "guard", "stats": {"maxHp": 600}}, {"id": "thug"}, {"id": "sling"}]
+  },
+  {
+    "id": "british-ko",
+    "name": "一肩鸣钟 · 击倒",
+    "players": ["british", "orange", "lihua", "fold", "siamese", "russian"],
+    "enemies": [{"id": "guard", "stats": {"maxHp": 76}}, {"id": "thug"}, {"id": "sling"}]
+  },
+  {
+    "id": "british-block",
+    "name": "一肩鸣钟 · 全挡",
+    "players": ["british", "orange", "lihua", "fold", "siamese", "russian"],
+    "enemies": [{"id": "elite", "stats": {"maxHp": 640}}, {"id": "thug"}, {"id": "sling"}]
+  },
+  {
+    "id": "british-break",
+    "name": "一肩鸣钟 · 破盾",
+    "players": ["british", "orange", "lihua", "fold", "siamese", "russian"],
+    "enemies": [{"id": "elite", "stats": {"maxHp": 480}}, {"id": "thug"}, {"id": "sling"}]
+  },
+  {
+    "id": "siamese-v4",
+    "name": "暹罗猫 · 风铃探远与普攻",
+    "players": ["siamese"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 40, "def": 0 } }]
+  },
+  {
+    "id": "siamese-repeat",
+    "name": "暹罗猫 · 连续施放",
+    "players": ["siamese"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 120, "atk": 2, "def": 0 } }]
+  },
+  {
+    "id": "siamese-outside",
+    "name": "暹罗猫 · 测试射程外目标",
+    "players": ["siamese"],
+    "enemies": [{ "id": "guard", "rangeRequired": 4 }]
+  },
+  {
+    "id": "siamese-six",
+    "name": "暹罗猫 · 六猫三鼠",
+    "players": ["orange", "american", "lihua", "bengal", "siamese", "sphynx"],
+    "enemies": [{ "id": "guard" }, { "id": "thug" }, { "id": "sling" }]
+  },
+  {
+    "id": "russian-v4",
+    "name": "俄罗斯蓝猫 · 月瞳凝视与并爪",
+    "players": ["russian"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 40, "atk": 39, "def": 0 } }]
+  },
+  {
+    "id": "american-v4",
+    "name": "美国短毛猫 · 银纹卷风与普攻",
+    "players": ["american"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 40, "def": 0 } }]
+  },
+  {
+    "id": "lihua-v4",
+    "name": "狸花猫 · A 版动作检查",
+    "players": ["lihua"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 40, "def": 0 } }]
+  },
+  {
+    "id": "orange-v4",
+    "name": "橘猫 · V4 动作检查",
+    "players": ["orange"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 34, "def": 0 } }]
+  },
   {
     "id": "bengal-one",
-    "name": "斑纹纵跳 · 一段",
+    "name": "摘星落桂 · 一段",
     "players": ["bengal"],
     "enemies": [{ "id": "guard", "stats": { "maxHp": 10, "def": 0 } }]
   },
   {
     "id": "bengal-two",
-    "name": "斑纹纵跳 · 两段",
+    "name": "摘星落桂 · 两段",
     "players": ["bengal"],
     "enemies": [{ "id": "guard", "stats": { "maxHp": 35, "def": 0 } }]
+  },
+  {
+    "id": "bengal-repeat",
+    "name": "摘星落桂 · 复放",
+    "players": ["bengal"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 120, "def": 0, "atk": 1 } }]
+  },
+  {
+    "id": "bengal-six",
+    "name": "摘星落桂 · 六猫三鼠",
+    "players": ["bengal", "orange", "lihua", "american", "siamese", "sphynx"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 150 } }, { "id": "thug" }, { "id": "sling" }]
+  },
+  {
+    "id": "sphynx-six",
+    "name": "借你一暖 · 六猫三鼠",
+    "players": ["american", "sphynx", "orange", "lihua", "siamese", "russian"],
+    "enemies": [{ "id": "guard" }, { "id": "thug" }, { "id": "sling" }]
+  },
+  {
+    "id": "sphynx-repeat",
+    "name": "借你一暖 · 复放",
+    "players": ["american", "sphynx", "orange", "lihua", "siamese", "russian"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 640 } }, { "id": "thug" }, { "id": "sling" }]
+  },
+  {
+    "id": "fold-six",
+    "name": "一枕春芽 · 六猫三鼠",
+    "players": ["american", "fold", "orange", "lihua", "siamese", "russian"],
+    "enemies": [{ "id": "guard" }, { "id": "thug" }, { "id": "sling" }]
+  },
+  {
+    "id": "fold-rest",
+    "name": "一枕春芽 · 满血与仅治疗",
+    "players": ["american", "fold", "orange", "lihua", "siamese", "russian"],
+    "enemies": [{ "id": "guard" }, { "id": "elite" }, { "id": "medic" }]
+  },
+  {
+    "id": "fold-repeat",
+    "name": "一枕春芽 · 复放",
+    "players": ["american", "fold"],
+    "enemies": [{ "id": "thug", "stats": { "maxHp": 400, "atk": 22 } }]
+  },
+  {
+    "id": "fold-self",
+    "name": "一枕春芽 · 不自疗",
+    "players": ["fold"],
+    "enemies": [{ "id": "thug" }]
   },
   {
     "id": "feedback",
@@ -17,6 +212,18 @@
     "players": ["bengal", "american", "fold", "lihua", "russian", "sphynx"],
     "enemies": [{ "id": "elite" }, { "id": "king" }, { "id": "medic" }, { "id": "sling" }],
     "enhancements": ["openingShield", "lowHpShield", "roundHeal"]
+  },
+  {
+    "id": "courtyard",
+    "name": "秋日庭院 · 六猫三鼠",
+    "players": ["orange", "american", "lihua", "bengal", "russian", "sphynx"],
+    "enemies": [{ "id": "guard" }, { "id": "thug" }, { "id": "sling" }]
+  },
+  {
+    "id": "russian-repeat",
+    "name": "俄罗斯蓝猫 · 重复凝视",
+    "players": ["russian"],
+    "enemies": [{ "id": "guard", "stats": { "maxHp": 120, "atk": 2, "def": 0 } }]
   },
   {
     "id": "report-limit",

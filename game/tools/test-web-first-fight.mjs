@@ -14,7 +14,7 @@ const bench = preparation + "/BenchSlot:0";
 const front = preparation + "/BoardSlot:0";
 const rear = preparation + "/BoardSlot:4";
 const deployment = (slot) => preparation + `/Deployment:${slot}`;
-const boardCat = (slot) => ({ path: deployment(slot), x: 28, y: 103 });
+const boardCat = (slot) => ({ path: deployment(slot), x: 14, y: 66 });
 const dragOverlay = preparation + "/FormationDrag";
 const combat = "Combat";
 const openingSynergies = combat + "/OpeningSynergies";
@@ -47,18 +47,34 @@ async function openGame(page, origin, { progress = null, roll = 0.76, input = "t
     }
   });
   await page.evaluate(async () => {
-    const { Button, director, Label, resources, ScrollView, Sprite, SpriteFrame, UITransform } = await window.System.import("cc");
+    const { Button, director, JsonAsset, Label, resources, ScrollView, Sprite, SpriteFrame, Texture2D, UITransform } = await window.System.import("cc");
     const canvas = () => director.getScene()?.getChildByName("Canvas");
     const node = (path) => path.split("/").reduce(
       (parent, part) => parent?.children.find((child) => child.name === part && child.active), canvas());
     const bounds = (path) => node(path)?.getComponent(UITransform)?.getBoundingBoxToWorld();
     window.firstFightTest = {
       visible: (path) => Boolean(node(path)?.activeInHierarchy),
+      playingEffect: (path) => Boolean(node(path)?.getComponent(Sprite)?.enabledInHierarchy),
+      frameName: path => node(path)?.getComponent(Sprite)?.spriteFrame?.name,
+      position(path) {
+        const { x, y } = node(path).position;
+        return [x, y];
+      },
       interactable: (path) => node(path)?.getComponent(Button)?.interactable,
       label: (path) => node(path)?.getComponent(Label)?.string,
       fontSize: (path) => node(path)?.getComponent(Label)?.actualFontSize,
       children: (path, prefix) => node(path)?.children.filter(({ name }) => name.startsWith(prefix)).map(({ name }) => name),
       spriteIs(path, asset) {
+        const pose = /^units\/([^/]+)\/(idle|hit)\/1$/.exec(asset);
+        const motion = pose && resources.get("generated/presentation", JsonAsset)?.json[pose[1]]?.motion;
+        if (motion) {
+          const current = node(path)?.getComponent(Sprite)?.spriteFrame;
+          const clip = current?.name.split("-")[0];
+          const idle = asset.endsWith("idle/1");
+          if (idle ? !["idle", "listen"].includes(clip) : clip !== "hit") return false;
+          const sheet = motion.sheets.find(({ ranges }) => ranges[clip]);
+          return Boolean(sheet && current.texture === resources.get(`generated/${sheet.image}/texture`, Texture2D));
+        }
         const frame = resources.get(`generated/${asset}/spriteFrame`, SpriteFrame);
         return Boolean(frame && node(path)?.getComponent(Sprite)?.spriteFrame === frame);
       },
@@ -190,12 +206,13 @@ async function watchAttackFrames(page, attacker, attackerArt) {
           round,
           action: label(`${combat}/Action`),
           detail: label(`${combat}/Detail`),
-          pose: poses.find((pose) => spriteIs(body, `units/${attackerArt}/${pose}`)),
+            pose: ["american", "bengal"].includes(attackerArt) ? window.firstFightTest.frameName(body)?.split("-")[0]
+            : poses.find((pose) => spriteIs(body, `units/${attackerArt}/${pose}`)),
           offsetY: point(body, 0, 0)?.y - point(`${combat}/${attacker}`, 0, 0)?.y,
           targetHit: spriteIs(`${target}/Body`, "units/guard/hit/1"),
           health: label(`${target}/Health`),
           amount: label(`${target}/FloatingAmount`),
-          whorl: visible(`${combat}/WhorlContact`),
+          whorl: window.firstFightTest.playingEffect(`${combat}/Signature-whorl`),
         });
         if (round.endsWith("战斗结束")) return;
       }
@@ -207,9 +224,9 @@ async function watchAttackFrames(page, attacker, attackerArt) {
 
 const attackFrames = (page) => page.evaluate(() => window.firstFightTest.attackFrames);
 
-function assertContact(frame, health, amount, message) {
+function assertContact(frame, health, amount, message, pose = "attack/2") {
   assert.ok(frame, message);
-  assert.equal(frame.pose, "attack/2", `${message}应出现出手姿势`);
+  assert.equal(frame.pose, pose, `${message}应出现出手姿势`);
   assert.equal(frame.targetHit, true, `${message}应同时启动受击姿势`);
   assert.equal(frame.health, health, `${message}应同时更新血量`);
   assert.equal(frame.amount, amount, `${message}应同时显示飘字`);
@@ -244,7 +261,7 @@ async function runFirstFight(page, origin) {
   assert.equal(await label(shop + "/RecruitTitle"), "招募 · 三选一");
   assert.equal(await label(catDetails + "/Name"), "斯芬克斯猫");
   assert.equal(await label(catDetails + "/Role"), "后排护盾支援，会给生命比例最低的受伤队友套盾。");
-  assert.match(await label(catDetails + "/Skill:0"), /贴上来.*18 点护盾/);
+  assert.match(await label(catDetails + "/Skill:0"), /借你一暖.*18 点护盾/);
   const skillFontSize = await fontSize(catDetails + "/Skill:0");
   assert.ok(skillFontSize >= 20, `技能说明应可在手机上阅读，实际字号为 ${skillFontSize}`);
   assert.match(await label(catDetails + "/Synergies"), /亲和/);
@@ -254,6 +271,7 @@ async function runFirstFight(page, origin) {
   await tap(shop + "/Candidates/Offer:siamese");
   await shown(catDetails + "/Name");
   assert.equal(await label(catDetails + "/Name"), "暹罗猫");
+  assert.match(await label(catDetails + "/Skill:0"), /风铃探远.*射程 [+]1.*2 回合.*冷却 3 回合/);
   await tap(catDetails + "/CloseCatDetail");
   assert.deepEqual(await candidates(), originalOffers, "返回比较应保留整组候选及其顺序");
   assert.equal(await label(shop + "/Gold"), originalGold, "查看详情不应扣金币");
@@ -314,7 +332,7 @@ async function runFirstFight(page, origin) {
   assert.equal(await label(frontCat + "/Health"), "94 / 106");
   assert.equal(await visible(frontCat + "/Absorbed"), false, "纯扣血没有挡伤浮字");
 
-  await waitForLabel(combat + "/Action", "斯芬克斯猫 · 贴上来");
+  await waitForLabel(combat + "/Action", "斯芬克斯猫 · 借你一暖");
   assert.equal(await label(combat + "/Round"), "第 2 回合");
   assert.equal(await label(combat + "/Detail"), "护住美国短毛猫");
   await waitForLabel(combat + "/player:0/ShieldAmount", "18");
@@ -328,7 +346,7 @@ async function runFirstFight(page, origin) {
     assert.equal(await label(combat + "/Action"), "斯芬克斯猫的护盾");
     assert.match(await label(combat + "/Detail"), new RegExp(`^美国短毛猫 · 挡下 ${amount} 点伤害`));
     assert.ok(await fontSize(blockText) >= 24, "接盾猫身边应清楚显示当次挡伤");
-    assert.equal(await visible(frontCat + "/Effect"), true, "受盾保护时应有护盾碰撞特效");
+    assert.equal(await visible(combat + "/Signature-blockFront3"), true, "受盾保护时应有护盾碰撞特效");
     if (round === 2) {
       assert.equal(await spriteIs(frontCat + "/Body", "units/american/idle/1"), true, "全挡时美短应保持原姿势");
       assert.equal(await label(frontCat + "/FloatingAmount"), "", "全挡应清除上次扣血浮字");
@@ -347,12 +365,12 @@ async function runFirstFight(page, origin) {
   assert.ok(modal - board >= 150, `独立终局画面应至少停留 150 ms，实测 ${modal - board}`);
   console.log(`首战终局画面独立展示 ${Math.round(modal - board)} ms。`);
   const frames = await attackFrames(page);
-  const whorl = frames.find(({ action, detail }) => action.endsWith("旋涡") && detail === "老鼠侍卫 -23 HP");
-  assertContact(whorl, "83 / 120", "-23", "旋涡命中首帧");
-  assert.equal(whorl.whorl, true, "旋涡应在命中时显示专属效果");
+  const whorl = frames.find(({ action, detail }) => action.endsWith("银纹卷风") && detail === "老鼠侍卫 -23 HP");
+  assertContact(whorl, "83 / 120", "-23", "银纹卷风命中首帧", "whirl");
+  assert.equal(whorl.whorl, true, "银纹卷风应在命中时显示专属效果");
   const basic = frames.find(({ action, detail }) => action === "美国短毛猫 · 普攻" && detail === "老鼠侍卫 -17 HP");
-  assertContact(basic, "52 / 120", "-17", "美短普攻命中首帧");
-  assert.equal(basic.whorl, false, "普攻不显示旋涡效果");
+  assertContact(basic, "52 / 120", "-17", "美短普攻命中首帧", "swipe");
+  assert.equal(basic.whorl, false, "普攻不显示银纹卷风效果");
   assert.equal(completed.title, "战斗胜利");
   assert.equal(completed.rounds, "第 4 回合 · 战斗结束");
   assert.equal(completed.survivors, "己方存活 2 / 2");
@@ -361,7 +379,7 @@ async function runFirstFight(page, origin) {
   assert.equal(completed.rewards?.length, 3);
   assert.deepEqual(await page.evaluate(() => window.firstFightTest.observedSynergies), { opening: false, trigger: false },
     "亲和未激活时，斯芬克斯自己的护盾不会显示亲和开场提示或触发图标");
-  console.log(`完整播放通过：贴上来护住美短，第 2 回合挡下 12 点、第 3 回合挡下 6 点；${completed.highlight}。`);
+  console.log(`完整播放通过：借你一暖护住美短，第 2 回合挡下 12 点、第 3 回合挡下 6 点；${completed.highlight}。`);
 
   await tap(result + "/ReplayFight");
   await page.waitForFunction(({ combat, result }) =>
@@ -383,6 +401,15 @@ async function runFormation(page, origin, input) {
   await tap(shop + "/Candidates/Offer:sphynx");
   await tap(catDetails + "/ConfirmRecruit");
   await shown(bench + "/Portrait");
+  const paws = await page.evaluate(root => Array.from({ length: 6 }, (_, id) => {
+    const { position, visible } = window.firstFightTest;
+    const tile = root + "/player tile " + id;
+    const [x, y] = position(tile);
+    const [hitX, hitY] = position(root + "/BoardSlot:" + id);
+    return [x, y + 6, hitX - x, hitY - y, visible(tile + "/Paw")];
+  }), preparation);
+  assert.deepEqual(paws, [[-15,190], [-210,161], [144,136], [-252,58], [-66,16], [153,36]]
+    .map(([x, y]) => [x, y, 0, 22, true]));
   await tap(bench);
   await shown(catDetails + "/Name");
   assert.equal(await label(catDetails + "/Name"), "斯芬克斯猫");
@@ -485,7 +512,7 @@ async function runReport(page, origin, rounds) {
   assert.equal(await label(content + `/Round:${rounds}`), `第 ${rounds} 回合`);
   assert.ok(await fontSize(first) * designScale(page) >= 14, "战报正文显示至少 14 CSS px");
   assert.equal(await label(battleReport + "/Outcome"), rounds === 25 ? "战斗平局" : "战斗胜利");
-  if (rounds === 9) assert.match(await label(first), /国王重击[\s\S]*坐在旁边/);
+  if (rounds === 9) assert.match(await label(first), /国王重击[\s\S]*一枕春芽/);
   const scrollPosition = () => page.evaluate((path) => window.firstFightTest.scrollPosition(path), reportScroll);
   const [top, max] = await scrollPosition();
   assert.ok(Math.abs(top) < 2 && max > 0, "首次打开从顶部开始，可向下滚动");
@@ -538,6 +565,13 @@ async function runHunt(page, origin) {
   assert.equal(await visible(bench + "/Portrait"), true);
   await drag(bench, orangeSlot, checkHuntPreview);
   await shown(preparation + "/Deployment:1");
+  await page.waitForFunction(path => {
+    const test = window.firstFightTest;
+    const name = test.frameName(path);
+    if (!name?.startsWith("idle-")) return false;
+    test.firstOrangeIdle ??= name;
+    return name !== test.firstOrangeIdle;
+  }, deployment(1));
   assert.equal(await label(hunt + "/Status"), "2 档已激活");
   assert.equal(await label(hunt + "/Count"), "2/3 · 差 1 只");
   assert.equal(await label(hunt + "/Effect"), "成员攻击 +20%");
@@ -625,7 +659,7 @@ async function runFeedback(page, origin) {
   assert.equal(coversMark, false, "吸收浮字与捕猎标记应分别可读");
 
   for (const [detail, title] of [
-    ["孟加拉猫 +14.4 HP", "苏格兰折耳猫 · 坐在旁边"],
+    ["孟加拉猫 +14.4 HP", "苏格兰折耳猫 · 一枕春芽"],
     ["老鼠侍卫长 +21 HP", "老鼠医师 · 鼠医治疗"],
     ["孟加拉猫 +4.5 HP", "亲和羁绊 · 治疗"],
     ["孟加拉猫 +16.1 HP", "强化 · 回合末治疗"],
@@ -801,21 +835,22 @@ async function runBengalMotion(page, origin, hits) {
   const { errors, tap, label, waitForLabel } = await openGame(page, `${origin}?battleTest=${fixture}`);
   await watchAttackFrames(page, "player:0", "bengal");
   await waitForLabel(combat + "/Round", "第 1 回合 · 战斗结束");
-  const frames = (await attackFrames(page)).filter(({ action }) => action.endsWith("斑纹纵跳"));
+  const frames = (await attackFrames(page)).filter(({ action }) => action.endsWith("摘星落桂"));
   const firstIndex = frames.findIndex(({ detail }) => detail.startsWith("第 1 段"));
   const secondIndex = frames.findIndex(({ detail }) => detail.startsWith("第 2 段"));
-  assertContact(frames[firstIndex], hits === 1 ? "0 / 10" : "24 / 35", hits === 1 ? "-10" : "-11", `${hits} 段战况的首击`);
-  assert.ok(frames.slice(0, firstIndex).some(({ pose }) => pose === "attack/1"), "首击前应显示预备姿势");
+  assertContact(frames[firstIndex], hits === 1 ? "0 / 10" : "24 / 35", hits === 1 ? "-10" : "-11", `${hits} 段战况的首击`, hits === 1 ? "starSoft" : "starRise");
+  assert.ok(frames.slice(0, firstIndex).some(({ pose }) => pose === "starPrep"), "首击前应显示预备姿势");
   if (hits === 1) {
     assert.equal(secondIndex, -1, "首段击杀只显示一次命中");
   } else {
-    assertContact(frames[secondIndex], "0 / 35", "-24", "第二段命中首帧");
+    assertContact(frames[secondIndex], "0 / 35", "-24", "第二段命中首帧", "starLand");
     assert.ok(frames[secondIndex].offsetY < frames[firstIndex].offsetY, "第二段应朝目标再次发力");
     const between = frames.slice(firstIndex + 1, secondIndex);
-    assert.ok(between.some(({ pose }) => pose === "attack/1"), "两段之间应有再次发力的预备姿势");
-    assert.ok(between.every(({ pose }) => pose !== "idle/1"), "第二段之前不可回到待机");
+    assert.ok(between.some(({ offsetY }) => offsetY < frames[secondIndex].offsetY), "两段之间应腾空收爪");
+    assert.ok(between.every(({ pose }) => pose === "starRise"), "第二段之前不可回到待机");
   }
-  assert.ok(frames.slice((hits === 1 ? firstIndex : secondIndex) + 1).some(({ pose }) => pose === "attack/3"),
+  assert.ok(frames.slice((hits === 1 ? firstIndex : secondIndex) + 1).some(({ pose, offsetY }) =>
+    pose === (hits === 1 ? "starSoft" : "starLand") && Math.abs(offsetY) < 1),
     "最后一段命中后显示收招姿势");
   const terminal = await label(combat + "/Detail");
   assert.match(terminal, /孟加拉猫 90\/90（盾 10\.8）/);
@@ -825,6 +860,64 @@ async function runBengalMotion(page, origin, hits) {
   assert.equal(await label(combat + "/Detail"), terminal);
   assert.deepEqual(errors, []);
   console.log(`${fixture} 通过：${hits} 段动作与受击、生命及飘字同帧，收招和跳过终局正确。`);
+}
+
+async function runSheetMotion(page, origin, cat) {
+  const { errors, tap, shown } = await openGame(page, origin + "?battleTest=" + cat + "-v4");
+  const body = combat + "/player:0/Body";
+  await shown(body);
+  // Sample rendered frames, tolerating dropped frames on slower headless browsers.
+  await page.waitForFunction(({ path, cat }) => {
+    const test = window.firstFightTest;
+    const seen = test.motionFrames ??= {};
+    const frame = test.frameName(path);
+    if (!frame) return false;
+    const name = frame.split("-")[0];
+    const order = test.motionOrder ??= [];
+    if (order.at(-1) !== name) order.push(name);
+    (seen[name] ??= new Set()).add(frame);
+    return (cat !== "orange" || seen.stretch?.size >= 2) &&
+      [...(cat === "american" ? ["coil", "whirl"] : ["crouch", "leap"]), "hit", "windup", "swipe", "cheer", "idle"]
+      .every(key => seen[key]?.size >= 2) && name === "idle" && seen.idle.size >= 20;
+  }, { path: body, cat });
+  if (cat === "american") {
+    const order = await page.evaluate(() => window.firstFightTest.motionOrder);
+    assert.deepEqual(order.filter(k => ["coil", "whirl", "windup", "swipe"].includes(k)),
+      ["coil", "whirl", "windup", "swipe"]);
+  }
+  if (cat === "lihua") {
+    const order = await page.evaluate(() => window.firstFightTest.motionOrder);
+    assert.deepEqual(order.filter(k => ["stretch", "crouch", "leap", "windup", "swipe"].includes(k)),
+      ["crouch", "leap", "windup", "swipe"]);
+  }
+  await tap(combat + "/Play");
+  await page.waitForFunction(({ path, first }) => window.firstFightTest.frameName(path)?.startsWith(first),
+    { path: body, first: { orange: "stretch-", american: "coil-", lihua: "crouch-" }[cat] });
+  await tap(combat + "/SkipOrReport");
+  await page.waitForFunction(path => window.firstFightTest.frameName(path)?.startsWith("cheer-"), body);
+  await page.waitForFunction(path => window.firstFightTest.frameName(path)?.startsWith("idle-"), body);
+  assert.deepEqual(errors, []);
+  console.log(cat === "american" ? "美国短毛猫通过待机、银纹卷风、普攻、受击、胜利、重播与跳过检查。" :
+    cat === "orange" ? "橘猫 V4 通过：待机、伸展、腾扑、拍击、受击、胜利、重播与跳过。" :
+    "狸花猫 A 通过：待机、低扑、直爪、受击、胜利、重播与跳过。");
+}
+
+async function runCourtyard(page, origin) {
+  const { errors, shown, spriteIs } = await openGame(page, origin + "?battleTest=courtyard");
+  await shown(combat + "/Action");
+  assert.ok(await spriteIs(combat + "/Battlefield", "field/courtyard"));
+  const counts = await page.evaluate(root => ["player:", "enemy:", "player tile", "enemy tile", "Meadow"]
+    .map(prefix => window.firstFightTest.children(root, prefix).length), combat);
+  assert.deepEqual(counts, [6, 3, 0, 0, 0]);
+  const feet = await page.evaluate(root => ["player:", "enemy:"].map(side =>
+    window.firstFightTest.children(root, side).sort().map(id => window.firstFightTest.position(root + "/" + id))), combat);
+  assert.deepEqual(feet, [
+    [[-15, 4], [-210, -44], [144, -84], [-252, -210], [-66, -277], [153, -245]],
+    [[114, 140], [12, 240], [233, 208]],
+  ], "庭院脚底坐标应与站位基准一致");
+  await shown(combat + "/AttackTrail");
+  assert.deepEqual(errors, []);
+  console.log("庭院通过：六猫三鼠、隐藏格位、满员无补景、出手轨迹。");
 }
 
 async function main() {
@@ -857,6 +950,14 @@ async function main() {
       await runOnFreshPage(runBattleLoading);
       await runOnFreshPage(runFirstFight);
       return;
+    }
+    if (process.argv.includes("--first-fight")) return await runOnFreshPage(runFirstFight);
+    if (process.argv.includes("--courtyard")) return await runOnFreshPage(runCourtyard);
+    if (process.argv.includes("--american")) return await runOnFreshPage((page, origin) => runSheetMotion(page, origin, "american"));
+    if (process.argv.includes("--lihua")) return await runOnFreshPage((page, origin) => runSheetMotion(page, origin, "lihua"));
+    if (process.argv.includes("--orange")) {
+      await runOnFreshPage((page, origin) => runSheetMotion(page, origin, "orange"));
+      return await runOnFreshPage(runHunt);
     }
     if (process.argv.includes("--motion")) {
       await runOnFreshPage((page, origin) => runBengalMotion(page, origin, 2));
@@ -895,6 +996,10 @@ async function main() {
       await runOnFreshPage(runOpeningPacing);
       await runOnFreshPage(runBattleLoading);
       await runOnFreshPage(runCompactHud);
+      await runOnFreshPage(runCourtyard);
+      for (const cat of ["orange", "lihua", "american"]) {
+        await runOnFreshPage((page, origin) => runSheetMotion(page, origin, cat));
+      }
       await runOnFreshPage((page, origin) => runReport(page, origin, 9));
       for (const hits of [1, 2]) await runOnFreshPage((page, origin) => runBengalMotion(page, origin, hits));
     }

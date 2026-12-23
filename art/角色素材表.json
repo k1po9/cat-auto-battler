@@ -17,7 +17,7 @@
             "image": "战斗素材/01_狸花猫/idle.png",
             "durationMs": null,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           }
         ],
         "attack": [
@@ -45,13 +45,13 @@
             "image": "战斗素材/01_狸花猫/hit_01_flinch.png",
             "durationMs": 100,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           },
           {
             "image": "战斗素材/01_狸花猫/hit_02_settle.png",
             "durationMs": 140,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           }
         ]
       }
@@ -125,7 +125,7 @@
             "image": "战斗素材/03_三花猫/attack_01_coil.png",
             "durationMs": 100,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 444
           },
           {
             "image": "战斗素材/03_三花猫/attack_02_swipe.png",
@@ -145,7 +145,7 @@
             "image": "战斗素材/03_三花猫/hit_01_flinch.png",
             "durationMs": 90,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 444
           },
           {
             "image": "战斗素材/03_三花猫/hit_02_settle.png",
@@ -301,7 +301,7 @@
             "image": "战斗素材/06_英国短毛猫/hit_02_settle.png",
             "durationMs": 150,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           }
         ]
       }
@@ -331,7 +331,7 @@
             "image": "战斗素材/07_美国短毛猫/attack_02_swipe.png",
             "durationMs": 90,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           },
           {
             "image": "战斗素材/07_美国短毛猫/attack_03_retract.png",
@@ -351,7 +351,7 @@
             "image": "战斗素材/07_美国短毛猫/hit_02_settle.png",
             "durationMs": 120,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           }
         ]
       }
@@ -467,7 +467,7 @@
             "image": "战斗素材/10_暹罗猫/idle.png",
             "durationMs": null,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           }
         ],
         "attack": [
@@ -475,19 +475,19 @@
             "image": "战斗素材/10_暹罗猫/attack_01_coil.png",
             "durationMs": 90,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           },
           {
             "image": "战斗素材/10_暹罗猫/attack_02_swipe.png",
             "durationMs": 70,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 447
           },
           {
             "image": "战斗素材/10_暹罗猫/attack_03_retract.png",
             "durationMs": 100,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           }
         ],
         "hit": [
@@ -495,13 +495,13 @@
             "image": "战斗素材/10_暹罗猫/hit_01_flinch.png",
             "durationMs": 80,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           },
           {
             "image": "战斗素材/10_暹罗猫/hit_02_settle.png",
             "durationMs": 100,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 446
           }
         ]
       }
@@ -631,7 +631,7 @@
             "image": "战斗素材/13_孟加拉猫/attack_02_swipe.png",
             "durationMs": 90,
             "groundY": 445,
-            "visibleBottomY": 421
+            "visibleBottomY": 445
           },
           {
             "image": "战斗素材/13_孟加拉猫/attack_03_retract.png",
@@ -967,7 +967,7 @@
             "image": "战斗素材/20_西伯利亚猫/idle.png",
             "durationMs": null,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 444
           }
         ],
         "attack": [
@@ -987,7 +987,7 @@
             "image": "战斗素材/20_西伯利亚猫/attack_03_retract.png",
             "durationMs": 170,
             "groundY": 445,
-            "visibleBottomY": 445
+            "visibleBottomY": 444
           }
         ],
         "hit": [

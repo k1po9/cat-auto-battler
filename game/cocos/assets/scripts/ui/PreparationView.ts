@@ -11,8 +11,8 @@ const ACTIVE_SYNERGY = new Color(28, 102, 71);
 
 const catRoles: Readonly<Record<string, string>> = {
   lihua: "近身突击，用一次蓄力扑击打出高伤害。",
-  orange: "前排斗士，伸懒腰强化自己的攻击。",
-  american: "中近程输出，用旋涡重击够得到的敌人。",
+  orange: "前排斗士，施放「橘力全开」强化自己的攻击。",
+  american: "中近程输出，用「银纹卷风」重击射程内的单个敌人。",
   russian: "远程支援，削弱敌人的攻击，低血量时护住自己。",
   siamese: "中远程输出，临时伸长射程去够更远的敌人。",
   bengal: "突击手，开场先护住自己，再发动两段扑击。",
@@ -20,7 +20,9 @@ const catRoles: Readonly<Record<string, string>> = {
   fold: "近身治疗，给受伤最重的队友回血。",
   british: "前排护卫，用肩撞重击近处的敌人。",
   siberian: "抗打的前排，用护盾帮自己扛住攻击。",
-  tuxedo: "近身探路，探出头时能攻击更远的敌人。",
+  tuxedo: "近身探路，放飞纸鸢时能攻击更远的敌人。",
+  tortoiseshell: "近身拆甲，降低敌人的防御后再普攻。",
+  calico: "追扑同一目标两次，首击击倒就收爪。",
   norwegian: "耐打的中近程输出，用重掌打出高伤害。",
 };
 
@@ -29,6 +31,7 @@ function describeSkill(skill: GameAssets["data"]["skills"][number]): string {
   const duration = "rounds" in skill ? `，持续 ${skill.rounds} 回合` : "";
   switch (skill.kind) {
     case "damage": return `造成 ${skill.multipliers.map(percent).join(" + ")} 攻击力的伤害`;
+    case "def-change": return `目标防御 −${percent(Math.abs(skill.percent))}${duration}，随后普攻`;
     case "atk-change": return `${skill.target === "self" ? "自身" : "目标"}攻击 ${skill.percent > 0 ? "+" : "−"}${percent(Math.abs(skill.percent))}${duration}`;
     case "range": return `自身射程 +${skill.bonus}${duration}`;
     case "shield": return `为${skill.target === "self" ? "自己" : "生命比例最低的受伤队友"}提供 ${skill.amount} 点护盾${duration}`;
@@ -85,10 +88,18 @@ export class PreparationView {
       this.setMode(this.mode === "enemy" ? "formation" : "enemy");
     });
     this.message = text(root, "PrepareMessage", "", -106, 477, 21, INK);
+    this.message.enableOutline = true;
+    this.message.outlineColor = LIGHT;
+    this.message.outlineWidth = 3;
     const policies = run.selectedSynergyIds.map((id) => synergyNames[id]);
     const buffs = run.tempBuffs.map(({ id }) => assets.data.rewards.enhancements.find((item) => item.id === id)?.name);
     const status = [policies.length ? `选系 ${policies.join(" / ")}` : "", buffs.length ? `强化 ${buffs.join(" / ")}` : ""].filter(Boolean);
-    if (status.length) text(root, "ChapterBonuses", status.join("　·　"), 0, 429, 19, INK);
+    if (status.length) {
+      const bonuses = text(root, "ChapterBonuses", status.join("　·　"), 0, 429, 19, INK);
+      bonuses.enableOutline = true;
+      bonuses.outlineColor = LIGHT;
+      bonuses.outlineWidth = 3;
+    }
 
     this.detail = uiNode(root, "CatDetails", 0, -296);
     image(this.detail, "Paper", assets.sprites.get("ui/panel"), 0, 0, 672, 86);
@@ -148,6 +159,7 @@ export class PreparationView {
 
   setBattleLoading(loading: boolean): void {
     this.battleLoading = loading;
+    this.formation.pauseForBattle(loading);
     this.formation.setInputEnabled(!loading && this.mode === "formation");
     this.battleButton.caption.string = loading ? "载入战斗动作…" : "开战";
     this.battleButton.caption.color = loading ? INK : LIGHT;

@@ -1,0 +1,65 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-sphynx.png",
+      "ranges": {
+        "idle": [
+          0,
+          60
+        ]
+      }
+    },
+    {
+      "image": "listen-sphynx.png",
+      "ranges": {
+        "listen": [
+          0,
+          46
+        ]
+      }
+    },
+    {
+      "image": "windup-sphynx.png",
+      "ranges": {
+        "windup": [
+          0,
+          7
+        ],
+        "swipe": [
+          7,
+          9
+        ],
+        "hit": [
+          16,
+          14
+        ]
+      }
+    },
+    {
+      "image": "approach-sphynx.png",
+      "ranges": {
+        "approach": [
+          0,
+          14
+        ],
+        "cling": [
+          14,
+          22
+        ]
+      }
+    },
+    {
+      "image": "cheer-sphynx.png",
+      "ranges": {
+        "cheer": [
+          0,
+          44
+        ]
+      }
+    }
+  ]
+}

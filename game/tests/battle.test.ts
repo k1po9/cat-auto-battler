@@ -86,6 +86,39 @@ function fixedFight(
   });
 }
 
+test("风铃探远 extends reach before one separate basic attack and expires after round two", () => {
+  const layout = createBoardLayout("formal-2x3");
+  const resolver = createTurnBattleResolver({
+    configVersion: "test", player: [cat("siamese")], enemy: [unit("far", 500, 1, 1)], skills, rules,
+  });
+  const { events } = resolver.resolve({
+    fightIndex: 0, layout, player: [{ id: "siamese", slot: layout.slots[0], side: "player" }],
+    enemy: [{ id: "far", slot: layout.slots[3], side: "enemy" }],
+  });
+  const casts = events.filter(e => e.type === "skill").filter(e => e.skillId === "siamese.neck");
+  assert.deepEqual(casts.slice(0, 2).map(e => [e.round, e.skillName]), [[1, "风铃探远"], [5, "风铃探远"]]);
+  const changes = events.filter(e => e.type === "stats").filter(e => e.source.id === "siamese.neck");
+  assert.deepEqual(changes.slice(0, 2).map(e => [e.round, e.change, e.stats.range]), [[1, "apply", 3], [2, "expire", 2]]);
+  assert.equal(events[changes[0].sequence].type, "attack");
+  const hits = events.filter(e => e.type === "damage").filter(e => e.actorId === "player:0" && e.round <= 5);
+  assert.deepEqual(hits.map(e => e.round), [1, 2, 5]);
+  assert.ok(hits.every(e => !e.skillId));
+});
+
+test("月瞳凝视 applies one debuff before a separate attack and expires after two rounds", () => {
+  const { events } = fixedFight([cat("russian")], [unit("enemy", 200, 10, 1)]);
+  const casts = events.filter(e => e.type === "skill").filter(e => e.skillId === "russian.stare");
+  assert.deepEqual(casts.slice(0, 2).map(e => [e.round, e.skillName]), [[1, "月瞳凝视"], [5, "月瞳凝视"]]);
+  const changes = events.filter(e => e.type === "stats").filter(e => e.source.id === "russian.stare");
+  assert.deepEqual(changes.slice(0, 2).map(e => [e.round, e.change, e.targetId, e.stats.atk]),
+    [[1, "apply", "enemy:0", 8], [2, "expire", "enemy:0", 10]]);
+  const attack = events.find(e => e.type === "attack" && e.actorId === "player:0");
+  const hits = events.filter(e => e.type === "damage").filter(e => e.actorId === "player:0" && e.round === 1);
+  assert.equal(hits.length, 1);
+  assert.ok(attack && casts[0].sequence < changes[0].sequence && changes[0].sequence < attack.sequence &&
+    attack.sequence < hits[0].sequence && !hits[0].skillId);
+});
+
 test("Bengal's opening passive precedes the opening enhancement and absorbs first", () => {
   const record = fixedFight([cat("bengal")], [unit("enemy", 100, 17, 20)], { enhancementIds: ["openingShield"] });
   const shields = record.events.filter((event) => event.type === "shield").filter(({ round }) => round === 0);

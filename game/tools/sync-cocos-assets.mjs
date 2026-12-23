@@ -63,5 +63,16 @@ const [units] = await Promise.all([
     copy(source, art, key.includes(".") ? key : `${key}.png`),
   )),
 ]);
+for (const [id, unit] of units) {
+  const source = presentation.cats[id]?.motion;
+  if (!source) continue;
+  const file = new URL(source, art);
+  unit.motion = await json(file);
+  for (const sheet of unit.motion.sheets) {
+    const path = `units/${id}/motion/${sheet.image.replace(/\.png$/, "")}`;
+    await copy(sheet.image, file, path + ".png");
+    sheet.image = path;
+  }
+}
 await writeFile(new URL("presentation.json", output), `${JSON.stringify(Object.fromEntries(units), null, 2)}\n`);
 console.log(`Cocos data and artwork synced for ${units.map(([id]) => id).join(", ")}.`);

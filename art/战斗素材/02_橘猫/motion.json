@@ -1,0 +1,55 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-v4.png",
+      "ranges": {
+        "idle": [
+          0,
+          59
+        ]
+      }
+    },
+    {
+      "image": "windup-v4.png",
+      "ranges": {
+        "windup": [
+          0,
+          9
+        ],
+        "swipe": [
+          9,
+          10
+        ],
+        "crouch": [
+          19,
+          10
+        ],
+        "leap": [
+          29,
+          12
+        ],
+        "hit": [
+          41,
+          11
+        ]
+      }
+    },
+    {
+      "image": "stretch-v4.png",
+      "ranges": {
+        "stretch": [
+          0,
+          34
+        ],
+        "cheer": [
+          34,
+          25
+        ]
+      }
+    }
+  ]
+}

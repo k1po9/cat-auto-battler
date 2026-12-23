@@ -1,0 +1,69 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-tuxedo.png",
+      "ranges": {
+        "idle": [
+          0,
+          62
+        ]
+      }
+    },
+    {
+      "image": "listen-tuxedo.png",
+      "ranges": {
+        "listen": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "image": "windup-tuxedo.png",
+      "ranges": {
+        "windup": [
+          0,
+          10
+        ],
+        "swipe": [
+          10,
+          15
+        ],
+        "alert": [
+          25,
+          13
+        ],
+        "hit": [
+          38,
+          17
+        ]
+      }
+    },
+    {
+      "image": "peek-tuxedo.png",
+      "ranges": {
+        "peek": [
+          0,
+          12
+        ],
+        "range": [
+          12,
+          27
+        ]
+      }
+    },
+    {
+      "image": "cheer-tuxedo.png",
+      "ranges": {
+        "cheer": [
+          0,
+          38
+        ]
+      }
+    }
+  ]
+}

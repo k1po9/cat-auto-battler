@@ -1,0 +1,69 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-norwegian.png",
+      "ranges": {
+        "idle": [
+          0,
+          68
+        ]
+      }
+    },
+    {
+      "image": "listen-norwegian.png",
+      "ranges": {
+        "listen": [
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "image": "windup-norwegian.png",
+      "ranges": {
+        "windup": [
+          0,
+          9
+        ],
+        "swipe": [
+          9,
+          15
+        ],
+        "alert": [
+          24,
+          15
+        ],
+        "hit": [
+          39,
+          20
+        ]
+      }
+    },
+    {
+      "image": "lift-norwegian.png",
+      "ranges": {
+        "lift": [
+          0,
+          22
+        ],
+        "slam": [
+          22,
+          21
+        ]
+      }
+    },
+    {
+      "image": "cheer-norwegian.png",
+      "ranges": {
+        "cheer": [
+          0,
+          47
+        ]
+      }
+    }
+  ]
+}

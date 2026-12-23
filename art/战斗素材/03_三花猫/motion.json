@@ -1,0 +1,73 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-calico.png",
+      "ranges": {
+        "idle": [
+          0,
+          60
+        ]
+      }
+    },
+    {
+      "image": "listen-calico.png",
+      "ranges": {
+        "listen": [
+          0,
+          48
+        ]
+      }
+    },
+    {
+      "image": "windup-calico.png",
+      "ranges": {
+        "windup": [
+          0,
+          8
+        ],
+        "swipe": [
+          8,
+          13
+        ],
+        "hit": [
+          21,
+          15
+        ]
+      }
+    },
+    {
+      "image": "lift-calico.png",
+      "ranges": {
+        "tilt": [0, 17],
+        "firstPaw": [17, 3],
+        "singlePaw": [17, 1],
+        "withdraw": [23, 16],
+        "lift": [
+          0,
+          20
+        ],
+        "slam": [
+          20,
+          19
+        ]
+      }
+    },
+    {
+      "image": "alert-calico.png",
+      "ranges": {
+        "alert": [
+          0,
+          15
+        ],
+        "cheer": [
+          15,
+          40
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-siberian.png",
+      "ranges": {
+        "idle": [
+          0,
+          70
+        ]
+      }
+    },
+    {
+      "image": "listen-siberian.png",
+      "ranges": {
+        "listen": [
+          0,
+          51
+        ]
+      }
+    },
+    {
+      "image": "windup-siberian.png",
+      "ranges": {
+        "windup": [
+          0,
+          11
+        ],
+        "swipe": [
+          11,
+          15
+        ],
+        "alert": [
+          26,
+          16
+        ],
+        "hit": [
+          42,
+          16
+        ],
+        "guard": [
+          58,
+          11
+        ]
+      }
+    },
+    {
+      "image": "ruff-siberian.png",
+      "ranges": {
+        "ruff": [
+          0,
+          8
+        ],
+        "shield": [
+          8,
+          25
+        ]
+      }
+    },
+    {
+      "image": "cheer-siberian.png",
+      "ranges": {
+        "cheer": [
+          0,
+          41
+        ]
+      }
+    }
+  ]
+}

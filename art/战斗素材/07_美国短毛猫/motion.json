@@ -1,0 +1,60 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-american.png",
+      "ranges": {
+        "idle": [
+          0,
+          64
+        ]
+      }
+    },
+    {
+      "image": "listen-american.png",
+      "ranges": {
+        "listen": [
+          0,
+          46
+        ]
+      }
+    },
+    {
+      "image": "cheer-american.png",
+      "ranges": {
+        "cheer": [
+          0,
+          48
+        ]
+      }
+    },
+    {
+      "image": "windup-american.png",
+      "ranges": {
+        "windup": [
+          0,
+          8
+        ],
+        "swipe": [
+          8,
+          12
+        ],
+        "coil": [
+          20,
+          10
+        ],
+        "whirl": [
+          30,
+          15
+        ],
+        "hit": [
+          45,
+          16
+        ]
+      }
+    }
+  ]
+}

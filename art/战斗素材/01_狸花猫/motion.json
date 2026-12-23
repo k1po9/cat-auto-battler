@@ -1,0 +1,51 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-A.png",
+      "ranges": {
+        "idle": [
+          0,
+          56
+        ]
+      }
+    },
+    {
+      "image": "windup-A.png",
+      "ranges": {
+        "windup": [
+          0,
+          10
+        ],
+        "swipe": [
+          10,
+          11
+        ],
+        "crouch": [
+          21,
+          12
+        ],
+        "leap": [
+          33,
+          15
+        ],
+        "hit": [
+          48,
+          14
+        ]
+      }
+    },
+    {
+      "image": "cheer-A.png",
+      "ranges": {
+        "cheer": [
+          0,
+          36
+        ]
+      }
+    }
+  ]
+}

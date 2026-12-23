@@ -1,0 +1,69 @@
+{
+  "width": 264,
+  "height": 192,
+  "columns": 7,
+  "frameMs": 40,
+  "sheets": [
+    {
+      "image": "idle-russian.png",
+      "ranges": {
+        "idle": [
+          0,
+          68
+        ]
+      }
+    },
+    {
+      "image": "listen-russian.png",
+      "ranges": {
+        "listen": [
+          0,
+          42
+        ]
+      }
+    },
+    {
+      "image": "windup-russian.png",
+      "ranges": {
+        "windup": [
+          0,
+          7
+        ],
+        "swipe": [
+          7,
+          11
+        ],
+        "stare": [
+          18,
+          30
+        ]
+      }
+    },
+    {
+      "image": "paws-russian.png",
+      "ranges": {
+        "paws": [
+          0,
+          10
+        ],
+        "guard": [
+          10,
+          14
+        ],
+        "hit": [
+          24,
+          16
+        ]
+      }
+    },
+    {
+      "image": "cheer-russian.png",
+      "ranges": {
+        "cheer": [
+          0,
+          48
+        ]
+      }
+    }
+  ]
+}
