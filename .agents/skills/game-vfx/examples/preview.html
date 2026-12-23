@@ -1,0 +1,82 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>猫咪技能 · 动态分镜</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f3e9;color:#263e38;margin:auto;max-width:940px;padding:3vw;font:15px/1.55 system-ui}h1{margin:6px 0;font-size:clamp(24px,4vw,38px)}b,small{letter-spacing:1px;color:#517663}button,select{font:inherit;border:1px solid #cdcfc2;color:inherit;background:#fffdf6;padding:7px 12px;border-radius:12px;cursor:pointer}button.on,#play{background:#28574c;color:white}nav,section{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:center}canvas{display:block;width:100%;border-radius:21px}input[type=range]{width:100%;accent-color:#276457}output{font:700 18px monospace;margin-left:auto}article{padding:14px 18px;background:white;border-radius:16px}p{margin:6px 0}#tracks{position:relative;margin:10px 0 10px 65px}i{display:block;margin:5px 0;height:14px;border-radius:6px}em{position:absolute;left:-65px;font:12px system-ui}strong{position:absolute;height:100%;width:2px;top:0;background:#a14228}#key{min-height:42px}
+</style>
+<small>GAME VFX　/　MOTION STUDIES　01—03</small><h1>从起势看到接触</h1>
+<nav id="cats"><button>狸花 · 蹲好再扑</button><button>英短 · 肩撞</button><button>斯芬克斯 · 贴上来</button></nav>
+<canvas width="1440" height="650" id="view"></canvas>
+<section><button id="play">播放</button><button id="prev">−1 帧</button><button id="next">+1 帧</button><button id="hit">到结果帧</button><select id="speed"><option value="1">1× 原速</option><option value=".25">0.25× 慢放</option><option value="2">2×</option></select><output id="time"></output></section>
+<input id="seek" aria-label="毫秒" type="range" min="0" max="800" step="1">
+<section><select id="mode"><option>动作 + 特效</option><option>仅动作</option><option>仅特效</option></select><select id="bg"><option>草地</option><option>深底</option></select><label><input type=checkbox id="gray">灰度</label><label><input type=checkbox id="linear">出手匀速 A/B</label></section>
+<article><b id="key"></b><div id="tracks"></div><p id="hint"></p>
+<details><summary>出手曲线 · 横轴为时间，纵轴为水平进度</summary>
+<svg viewBox="0 0 350 130" width="100%" style="max-width:470px;display:block">
+<path d="M24 10V110H225" fill="none" stroke="#b3bba7"/><path d="M24 110L224 10" stroke-dasharray="4 4" stroke="#858577" fill="none"/>
+<path d="M24 110 Q124 110 224 10" stroke="#c27036" stroke-width="2" fill="none"/>
+<path d="M24 110 C90.6667 110 157.3333 10 224 10" stroke="#398872" stroke-width="2" fill="none"/>
+<circle id="dot" cx="24" cy="110" r="4" fill="#273832"/>
+<g font-size="10"><text x="240" y="30" fill="#c27036">加速 · 扑击 / 肩撞</text><text x="240" y="52" fill="#398872">平滑 · 授盾</text><text x="240" y="74" fill="#858577">虚线 · 匀速对照</text><text x="19" y="123">0</text><text x="211" y="123">100%</text></g></svg></details></article><h3>关键姿势 · 点击定位</h3><div id="frames" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px"></div><p>局部动作研究 · 每帧按 60 fps 步进，红线是事件，深色线是播放位置。示意造型和试制时长不代表正式资源或实机测量。护盾片段仅演示授予。</p>
+<script>
+const $=id=>document.getElementById(id),ctx=$('view').getContext('2d'),C=ctx,ink='#503d37',milk='#fff1cb',mint='#72bdaf',gold='#e99949',pi=Math.PI;
+let k=0,t=240,run=false,last=0,T=240;
+const clamp=v=>Math.max(0,Math.min(1,v)),u=(a,b)=>clamp((t-a)/(b-a)),smooth=x=>x*x*(3-2*x),out=x=>1-(1-x)**3;
+function save(x=0,y=0,a=1){C.save();C.translate(x,y);C.globalAlpha*=clamp(a)}
+function end(){C.restore()}
+function p(d,c,w=0,s=ink){let q=new Path2D(d);if(c){C.fillStyle=c;C.fill(q)}if(w){C.strokeStyle=s;C.lineWidth=w;C.stroke(q)}}
+function oval(x,y,a,b,c,w=0,s=ink){C.beginPath();C.ellipse(x,y,a,b,0,0,2*pi);C.fillStyle=c;C.fill();if(w){C.strokeStyle=s;C.lineWidth=w;C.stroke()}}
+function cat(x,y,id,f,lean,stretch,tail){
+save(x,y);C.scale(f,1);let c=['#d89b62','#8294ab','#e8a88e','#e9c79a'][id],d=['#805235','#405470','#995d55','#996f49'][id];
+save(-32,-30);C.rotate(tail);let h='M0 0 Q-39 3 -40 -26 T-59 -46';p(h,null,id===1?24:16,ink);p(h,null,id===1?6:6,c);if(!id)p('M-40 -30 l-1 -6',null,11,d);end();
+C.scale(stretch,lean);
+for(let i of [-23,21])oval(i,-11,13,11,d,3);
+oval(-6,-35,id===1?53:47,id===1?35:32,c,3.6);
+if(!id)for(let a of [-30,-14,2]){save(a,-62);p('M-6 0 Q0 20 4 22 L4 0Z',d);end()}
+oval(-33,-12,16,11,c,3);oval(32,-11,18,10,c,3);
+save(32,-51);C.rotate(.065*tail);
+let big=id===2;
+p(big?'M-32 0 Q-53 -64 -43 -57 L-9 -28 L13 -27 Q43 -65 42 -53 L34 1Z':'M-33 0 Q-37 -46 -27 -39 L-9 -26 L12 -25 Q32 -44 33 -34 L32 -2Z',c,3.5);
+p(big?'M-32 -17 L-40 -45 L-17 -25Z M21 -23 L36 -44 L31 -14Z':'M-28 -16 L-28 -32 L-16 -23Z M19 -21 L28 -31 L27 -15Z','#cb8072')
+oval(0,0,id===1?42:37,id===1?33:30,c,3.5);
+if(!id)p('M-12 -27 L-3 -13 L-4 -28 L4 -18 L7 -28',null,4,d);
+if(big)p('M-9 -20 Q-3 -16 7 -19 M-6 -14 Q1 -10 10 -14',null,2,d);
+oval(10,10,16,11,'#ffe1bc');for(let a of [-8,25]){oval(a,0,4.6,6.5,ink);oval(a+1,-2,1.4,1.5,'white')}
+p('M6 7 L13 7 L10 10Z M10 10 Q8 15 5 12 M10 10 Q12 15 15 12',null,2,ink);end();end()}
+function mouse(x,y,r){save(x,y);C.rotate(r*.19);oval(0,-33,39,33,'#9b8890',3);for(let i of [-21,20]){oval(i,-72,19,19,'#ae9ca2',3);oval(i,-72,12,12,'#edb2a3')}oval(-5,-49,36,30,'#bcaab1',3);oval(-30,-39,19,12,'#f6dbbf',2.5);oval(-46,-41,5,4,ink);for(let i of [-28,-5]){if(r>.2)p('M'+i+' -55 l5 4 -5 4',null,3);else oval(i,-51,3,5,ink)}oval(-19,-7,13,7,'#f1b6a2',2.5);end()}
+const layers=[[[0,480],[140,285],[240,355],[260,405]],[[0,650],[285,485],[350,590],[360,515]],[[0,390],[120,390],[205,530],[300,800]]]
+function draw(){
+T=[240,340,300][k];let a=[140,210,120][k],b=[285,420,300][k],e=[480,650,390][k],v=u(a,T),s=$('linear').checked?v:k===2?smooth(v):v*v,h=smooth(u(b,e)),q=smooth(u(0,a))*(1-v),r=t<T?0:1-smooth(u(T,T+135)),fx=$('mode').selectedIndex!==1,actor=$('mode').selectedIndex!==2,dark=$('bg').selectedIndex,heavy=k===1,shield=k===2;
+$('dot').setAttribute('cx',24+200*v);$('dot').setAttribute('cy',110-100*s);let x=154-q*12+(shield?35:heavy?302:286)*s*(1-h),y=218-(k===0?112*v*(1-v):0);
+C.setTransform(2,0,0,2,0,0);C.lineJoin=C.lineCap='round';C.fillStyle=dark?'#294140':'#dce6c0';C.fillRect(0,0,720,325);
+for(let i=0;i<42;i++){let xx=i*137%725,yy=i*83%320;save(xx,yy,.37);p('M-5 -5 Q0 4 0 0 L6 -5',null,2,dark?'#557367':'#afbf87');end()}
+if(actor){oval(x,218,68,10,'#362e282b');oval(555,218,60,10,'#362e282b')}
+if(fx&&!k&&t>=a&&t<285){save(x+17,y-33,(1-u(240,285))*u(140,175));C.scale(.35+.65*v,1);p('M0 0 Q-52 -50 -166 2 Q-99 -12 -68 4 L-106 8 Q-54 23 0 0Z',gold,3,'#784532');p('M-7 -1 Q-67 -26 -120 -6 Q-73 -15 -44 0Z',milk);end()}
+if(fx&&heavy&&t>=350&&t<590){save(485,216,1-u(425,590));C.scale(.1+out(u(350,485)),.1+out(u(350,410)));p('M-95 0 Q-90 -23 -64 -14 Q-56 -44 -23 -16 Q-5 -20 6 0Z','#d4af7e');end()}
+if(fx&&shield&&t>120&&t<390){save(x+42,169,1-u(300,390));C.scale((495-x-42)*s/257,.65+.35*s);p('M0 0 C100 -96 170 59 257 0',null,9,'#995d55');p('M0 0 C100 -96 170 59 257 0',null,5,milk);end()}
+let z=out(u(205,300)),alpha=1-u(390,530);
+if(fx&&shield&&t>205&&t<530){save(550,169,alpha*z);C.scale(z,z);oval(0,0,90,70,'#72bdaf88',5,'#31786f');end()}
+if(actor){if(shield)cat(555,218,3,-1,1,1,0);else mouse(555+r*6,218,r);cat(x,y,k,1,1-.18*q+.08*v*(1-v)-r*(heavy?.15:.04),1+.1*q+(heavy?-.11*r:.09*v*(1-v)),.37*Math.sin(t/98)*(1-h))}
+if(fx&&shield&&t>205&&t<530){save(550,169,alpha*z);C.scale(z,z);p('M-87 -15 Q-86 78 35 62 Q-66 90 -87 -15 M86 -4 Q89 48 45 56 Q74 38 86 -4',milk,3,'#31786f');end()}
+if(fx&&shield&&t>=300){save(554,65);p('M-13 -9 L0 -14 L13 -9 Q14 7 0 14 Q-14 7 -13 -9',mint,3,'#29564c');p('M-5 -6 L4 -8',null,3,milk);end()}
+if(fx&&!shield&&t>=(heavy?285:T)&&t<(heavy?485:355)){save(heavy?521:509,heavy?177:195,heavy?u(285,340)*(1-u(395,485)):1-u(275,355));C.scale(heavy?1.18-.23*r:.54+.21*r,heavy?.76+.38*r:1);p(heavy?'M-9 -50 Q45 -8 -6 44 Q7 -5 -9 -50Z':'M-25 11 L-4 -4 L-9 -32 L6 -14 L29 -26 L17 -3 L30 5 L4 9 L-6 24 L-3 7Z',milk,4,heavy?'#405470':'#a35328');end()}
+if(fx&&!shield&&t>=T+20&&t<T+(heavy?175:165)){let j=u(T+20,T+(heavy?175:165));for(let f of [-1,1]){save(505+out(j)*(f===1?38:-26),177+f*(27+out(j)*38)+20*j*j,1-j);C.rotate(f*j*3);oval(0,0,9,4,heavy?'#e8ae5b':gold,2);end()}}
+$('view').style.filter=$('gray').checked?'grayscale(1)':'';$('seek').value=t;$('time').textContent=Math.round(t)+' ms';$('play').textContent=run?'暂停':'播放';
+$('key').textContent=(t<a?'预备':t<T?'出手':t<b+40?'结果':t<e?'回收':'留白')+'　·　T = '+T+' ms';
+$('hint').textContent=['看掌尖停下时，尖楔是否还在向前穿。','看扁月的受力侧，邻格不应收到冲击。','友军只得到护盾，合拢后保留盾标。'][k];
+$('tracks').innerHTML=layers[k].map(([l,m],i)=>'<em>'+[['动作','纹楔','掌瓣','籽屑'],['动作','厚弧','压尘','绒屑'],['动作','暖褶','护瓣','盾标']][k][i]+'</em><i style="margin-left:'+l/8+'%;width:'+(m-l)/8+'%;background:'+['#557970','#df985e','#85b8ae','#c5b297'][i]+'"></i>').join('')+'<strong style="left:'+T/8+'%"></strong><strong style="background:#253831;left:'+t/8+'%"></strong>';
+[...$('cats').children].forEach((el,i)=>el.className=i===k?'on':'')}
+function board(){
+ const old=t,wrap=$('frames');wrap.replaceChildren();
+ const moments=[[0,140,215,240,300,480],[0,210,304,340,420,650],[0,120,225,300,390,530]][k];
+ moments.forEach((ms,i)=>{
+ t=ms;draw();const btn=document.createElement('button'),mini=document.createElement('canvas');
+ mini.width=600;mini.height=270;mini.getContext('2d').drawImage($('view'),0,0,600,270);mini.style.filter=$('view').style.filter;
+ btn.append(mini,['静止','蓄势','出手','结果','余韵','交接'][i]+' · '+ms+' ms');btn.onclick=()=>jump(ms);wrap.append(btn);
+ });t=old;draw()
+}
+function jump(n){run=false;t=Math.max(0,Math.min(800,n));draw()}
+;[...$('cats').children].forEach((el,i)=>el.onclick=()=>{k=i;jump([240,340,300][i]);board()});
+$('prev').onclick=()=>jump(t-1000/60);$('next').onclick=()=>jump(t+1000/60);$('hit').onclick=()=>jump(T);$('seek').oninput=e=>jump(+e.target.value);
+for(let id of ['mode','bg','gray','linear'])$(id).onchange=board;
+$('play').onclick=()=>{if(!run&&t>=800)t=0;run=!run;last=performance.now();draw()};
+function tick(now){if(run){t+=Math.max(0,now-last)*+$('speed').value;if(t>800)t=t%800;draw()}last=now;requestAnimationFrame(tick)}board();requestAnimationFrame(tick)
+</script></html>

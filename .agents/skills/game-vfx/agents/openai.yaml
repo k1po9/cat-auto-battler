@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game VFX · 游戏特效设计"
+  short_description: "从猫咪动作推导专属技能，编排分镜、特效层与战斗审美评审"
+  default_prompt: "使用 $game-vfx 为当前角色设计三种不同动作逻辑的技能演出，制作推荐方案的分层预演并评审。"
