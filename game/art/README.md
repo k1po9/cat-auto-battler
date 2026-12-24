@@ -34,4 +34,4 @@
 
 换图时编辑 [原始美术](../../art/README.md) 下的原件。若修改路径、时长或脚底基线，同时更新相应的素材表或表现配置。在 `game/` 运行 `npm run sync:cocos`，再打开 Cocos 预览。运行时副本位于 `cocos/assets/resources/generated/`。
 
-布阵和回放使用用户提供的[秋日庭院](../../art/战场/秋日庭院.png)（`field/courtyard`），章节选择沿用 `field/background`。猫咪采用 B 侧正视角，按[落脚点与尺寸基准](../../docs/08_布阵与阵容管理.md#落脚点与尺寸基准)核对可见轮廓、爪印和叶片。
+布阵和回放使用用户提供的[秋日庭院](../../art/战场/秋日庭院.png)（`field/courtyard`），章节选择沿用 `field/background`。猫咪采用 B 侧正视角，按[落脚点与尺寸基准](../../docs/02_玩法机制/03_布阵机制.md#落脚点与尺寸基准)核对可见轮廓、爪印和叶片。
